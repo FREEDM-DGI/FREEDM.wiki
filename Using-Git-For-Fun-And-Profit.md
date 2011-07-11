@@ -29,3 +29,14 @@ Git's branching model is very cool. You can make an unlimited number of local br
 
 `git checkout` switches the working directory to the specified branch. By using the `-b` flag, we are indicating we want to make a new branch and switch to it. After this, to switch to the partytime branch, all you need to do is `git checkout partytime`
 
+To add a file, you simply do `git add filename`. When you add a file, you stage it for your next commit, which means git takes a snapshot and waits for you to commit. More about that shortly.
+
+Now, lets pretend we've done a little bit of work on our branch and now we want to make a commit. To start with, we can see what we've done by doing `git status`. If you haven't done anything, it looks a lot like this:
+
+    # On branch local-dev
+    nothing to commit (working directory clean)
+
+If you've made changes, you'll see something very similar to SVN status. Git splits everything to two sections, changes that you've "staged" commit and changes that you haven't staged. If a file is tracked, it is only staged to be committed if you add it again. Once you have done `git add` on all the files you have changed, you just need to do `git commit` to make your commit. To prevent having to do `git add` a million times, you can use the shortcut `git commit -a` to stage all the files in tracking for a commit (and then do the commit).
+
+
+
