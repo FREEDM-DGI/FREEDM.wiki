@@ -20,8 +20,10 @@ This is includes a pretty straightforward tool for manipulating the repository. 
 ## TL;DR
 
 Look at these:
-    * http://book.git-scm.com/3_basic_branching_and_merging.html
-    * http://progit.org/book/ch1-3.html
+
+* http://book.git-scm.com/3_basic_branching_and_merging.html
+
+* http://progit.org/book/ch1-3.html
 
 
 First things first, you need to clone the repository to your machine by doing:
