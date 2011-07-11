@@ -1,0 +1,31 @@
+# What is Git?
+
+Git is a version control software a lot like SVN. It keeps track of revisions of your code to protect you from bad things happening. Git is the VCS solution the Linux kernel uses (and was written for that very purpose!). Git is different from SVN because its repositories are smaller, and the fact that the entire repository is stored locally when you work with it, so you only have to be online to “Push” back to the original repository. Git is also very awesome and is more conducive (In my opinion) to multiple people working on a code base. 
+
+# Getting Started
+
+To begin, make an account on github. I suggest using your university e-mail for simplicity's sake.
+ 
+## Unix Based
+
+Github provides a really good guide on setting up your machine to use git: http://help.github.com/linux-set-up-git/
+
+## Windows Based
+
+If you are on Windows, github has provided a pretty good guide to get started: http://help.github.com/win-set-up-git/
+This is includes a pretty straightforward tool for manipulating the repository. Ideally, you should use console commands, I'll cover the basics.
+
+# Development
+
+First things first, you need to clone the repository to your machine by doing:
+
+    git clone git@github.com:scj7t4/FREEDM.git
+
+Next, lets get comfortable with git. Doing `git branch -a` will list all the branches, both local and remote. The currently checked out branch will be marked with an asterisk. Any branch that begins with remote/origin can't be checked out under normal circumstances.
+
+Git's branching model is very cool. You can make an unlimited number of local branches, and if you need to you can push them to become remote branches. This allows for more experimentation and a higher number of local commits because there is no penalty for making them. If something doesn't work out, you just go back to an older revision, and no one has to know. So, to start with, lets make a branch for local development:
+
+    git checkout -b partytime
+
+`git checkout` switches the working directory to the specified branch. By using the `-b` flag, we are indicating we want to make a new branch and switch to it. After this, to switch to the partytime branch, all you need to do is `git checkout partytime`
+
