@@ -1,3 +1,3 @@
 Welcome to the FREEDM wiki!
 
-* [[What is Git?]] Gets you started with git
+* [[Using Git For Fun And Profit]] Gets you started with git
