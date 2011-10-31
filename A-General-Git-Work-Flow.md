@@ -41,20 +41,20 @@ When you are ready to put your changes back into the remote repository, first se
 
 If you haven't made any changes in master, this should happen without conflicts. Now, switch back to your branch.
 
-   git checkout newbranchname
+    git checkout newbranchname
 
 If there have been changes in master, when we would merge our branch back into master we would have to resolve conflicts. Instead of trying to resolve them in master, we will resolve them in our local branch. Make sure you have committed before doing this next step. To do this, we will do a rebase, which changes where our branch diverged from master. In our local branch, we issue:
 
-   git rebase master
+    git rebase master
 
 This does a special type of merge that will figure out what conflicts exist (if any) of your branch against the current master vs. your branch. Once you resolve those conflicts and commit, any merge you do against master you do should have no conflicts. If you've been a good git user though you've made a lot of commits on your local branch. To make it so your merge doesn't cause a million-billion commits to the remote repository, you can do a squash merge:
 
-   git checkout master
-   git merge --squash newbranchname
+    git checkout master
+    git merge --squash newbranchname
 
 This will group all the changes you've made in new branch and let you group them all the changes into one commit that you will merge into master.
 
-   git push
+    git push
 
 Hooray!
 
