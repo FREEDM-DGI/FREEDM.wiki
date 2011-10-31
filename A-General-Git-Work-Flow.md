@@ -9,7 +9,9 @@ Before you begin work, it is recommended you first make sure your local reposito
 This will tell Git to go to the remote origin and see if there are any changes. If there are it will make a note of them. When you do git status, you might see something like this:
 
 > \# On branch master
+
 > \# Your branch is behind 'origin/master' by 5 commits, and can be fast-forwarded.
+
 > \#
 
 If you want to bring the remote changes into your local master, you can then execute:
