@@ -26,7 +26,7 @@ To bring them into your master. Alternatively, you can issue git pull which is e
 
 Now that your master is up to date, you can create a local branch you will make all your changes in. I suggest making a helpful name to describe what your goal is in a branch. Branching is cheap and you should do it frequently if your goals change or you want to try something you aren't sure about.
 
-   git checkout -b newbranchname
+    git checkout -b newbranchname
 
 The above will check out a branch. The -b option indicates you want to create the branch before making it.
 
