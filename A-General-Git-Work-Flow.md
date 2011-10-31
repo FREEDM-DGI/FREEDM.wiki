@@ -20,7 +20,7 @@ If you want to bring the remote changes into your local master, you can then exe
 
 To bring them into your master. Alternatively, you can issue git pull which is equivalent to:
 
-   git fetch && get merge
+    git fetch && get merge
 
 ## Preparing To Do Work
 
