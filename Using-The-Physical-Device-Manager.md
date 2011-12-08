@@ -1,0 +1,1 @@
+![The Physical Device Manager And Related Classes](http://i.imgur.com/qY3oa.png)
