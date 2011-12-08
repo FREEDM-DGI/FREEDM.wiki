@@ -1,6 +1,6 @@
-![The Physical Device Manager And Related Classes](http://i.imgur.com/qY3oa.png)
+![The Physical Device Manager And Related Classes](http://i.imgur.com/QsKCU.png)
 
-[Full Image (12-8-2011)](http://i.imgur.com/qY3oa.png)
+[Full Image (12-8-2011)](http://i.imgur.com/QsKCU.png)
 
 ## PDM Architecture
 
