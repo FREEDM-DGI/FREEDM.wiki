@@ -44,6 +44,8 @@ Devices are accessed through the CPhysicalDeviceManager instance. The physical d
 * GetDevice - Fetches a device by device identifier
 * GetDevicesOfType - Fetches all devices of the specified type
 
+You can read more about manipulating the Physical Device Manager from its page in our doxygen: [CPhysicalDeviceManager](http://scj7t4.github.com/FREEDM/classfreedm_1_1broker_1_1CPhysicalDeviceManager.html)
+
 ### GetDevice
 
 If you know the identifier of the device you want to access, you can manipulate it. Assuming m_phymanager is a member variable of the Physical Device Manager.
