@@ -60,3 +60,15 @@ There are a couple caveats with this approach: a bad device identifier can cause
 ### GetDevicesOfType
 
 This is the recommended method of accessing devices. Devices accessed through this function are returned as a list, and are of the type specifically specified by the template parameter. Once you access the correct item in the list, they can manipulated as above.
+
+Assuming m_phymanager is a reference to a Physical Device Manager and DeviceType is a supported device type, the following code will manipulate all devices of DeviceType:
+
+    CPhysicalDeviceManager::PhysicalDevice<DeviceType>::Container container;
+    CPhysicalDeviceManager::PhysicalDevice<DeviceType>::iterator it, end;
+    
+    container = m_phymanager.GetDevicesOfType<DeviceType>();
+    for( it = container.begin(), end = container.end(); it != end; it++ )
+        (*it)->Set("key",value)
+        (*it)->Get("key")
+
+Replace DeviceType with the class name of a supported device type to manipulate different categories of devices.
