@@ -35,4 +35,26 @@ Devices can be added by the "add-devices" program options / configuration option
 
 In order to use the LineClient and PSCAD devices, one must enable the USE_DEVICE_PSCAD compiler option. See the [[CMake Tutorial]] article for information on how to enable the USE_DEVICE_PSCAD. As of 12-8-2011, this option is off by default. Additionally, when using the USE_DEVICE_PSCAD option, the "lineclient-host" and "lineclient-port" options must be set and the LineServer must be running before starting DGI instances.
 
+As of 12-8-2011, all devices created will be CDeviceDESD (Not pictured above)
+
 ## Accessing Devices
+
+Devices are accessed through the CPhysicalDeviceManager instance. The physical device manager is available to any object which has access to a CPhysicalDeviceManager member variable. Modules which support access to this include State Collection and Load Balancing. Within a module that supports accessing PhysicalDevice manager, there are two methods of accessing devices:
+
+* GetDevice - Fetches a device by device identifier
+* GetDevicesOfType - Fetches all devices of the specified type
+
+### GetDevice
+
+If you know the identifier of the device you want to access, you can manipulate it. Assuming m_phymanager is a member variable of the Physical Device Manager.
+
+    m_phymanager->GetDevice("dev0")->Set("key",value);
+    m_phymanager->GetDevice("dev0")->Get("key");
+
+Get device returns a pointer to the device, or NULL if the device could not be found. Key is tied directly to a specific PSCAD setting and value always expects a double.
+
+There are a couple caveats with this approach: a bad device identifier can cause segmentation faults, and the device returned by GetDevice is the very generic IPhysicalDevice type.
+
+### GetDevicesOfType
+
+This is the recommended method of accessing devices. Devices accessed through this function are returned as a list, and are of the type specifically specified by the template parameter. Once you access the correct item in the list, they can manipulated as above.
