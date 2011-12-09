@@ -10,6 +10,6 @@ Download my version of the astyle configuration file, astylerc, from the reposit
 
 I suggest you to read different styling options found under their [website](http://astyle.sourceforge.net) and see if there is anything that needs changes. Just keep me posted. The configuration file lists what I think as a reasonable set of styling options. Issue the following command to reformat your source code.  
 
-    astyle <source-code-to-format>
+    astyle <source-code-to-reformat>
 
 That's pretty much it. Let me know if you have questions or comments.  
