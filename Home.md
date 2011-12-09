@@ -11,4 +11,6 @@ Welcome to the FREEDM wiki!
 * [Doxygen Documentation](http://scj7t4.github.com/FREEDM/index.html)
 * [[Shared PeerNode Structure]] tells about the base peernode structure used by group management.
 * [[Using The Physical Device Manager]] explains how the physical device manager works with devices, and how to manipulate them.
+* [[Configuring FREEDM]] explains how to configure DGI over multiple computers
+* [[Rapid Launch]] explains how to use Python's Fabric to launch DGI networks quickly
 
