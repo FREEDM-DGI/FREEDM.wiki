@@ -2,7 +2,7 @@ Here is a small tool I found on internet that you might find useful in reformatt
 
 1. First thing first. You need to install astyle using your default package manager. I use ubuntu, so for me, it's the following:
 
-{sudo apt-get install astyle}
+`sudo apt-get install astyle`
 
 2. Download my version of the astyle configuration file, astylerc, from the repository and copy it to your home folder as a hidden file. Since the style file is being tracked, you can just issue the following command from your local git repository. This is a one time deal, unless someone propose a new change and updates the configuration file.
 
