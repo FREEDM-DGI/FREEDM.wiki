@@ -12,6 +12,6 @@ Welcome to the FREEDM wiki!
 * [[Shared PeerNode Structure]] tells about the base peernode structure used by group management.
 * [[Using The Physical Device Manager]] explains how the physical device manager works with devices, and how to manipulate them.
 * [[Configuring FREEDM]] explains how to configure DGI over multiple computers
-* [[Rapid Launch]] explains how to use Python's Fabric to launch DGI networks quickly
+* [[Using Fabric]] explains how to use Python's Fabric to launch DGI networks quickly
 * [[Code Formatting with Astyle]] explains how to use astyle to reformat your old code
 
