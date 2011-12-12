@@ -8,7 +8,7 @@ Download the version of the astyle configuration file, astylerc, from the reposi
 
      cp astylerc ~/.astylerc
 
-It is suggested that you to read different styling options found under their [website](http://astyle.sourceforge.net) and see if there is anything that needs changes. The configuration file lists a set of reasonable styling options for this code base. Issue the following command to reformat your source code.  
+The configuration file lists a set of reasonable styling options for this code base. Issue the following command to reformat your source code. Additional styling options can be found under their [website](http://astyle.sourceforge.net).   
 
     astyle <source-code-to-reformat>
 
