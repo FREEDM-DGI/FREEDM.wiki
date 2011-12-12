@@ -37,6 +37,8 @@ if you need to enable the LineClient interface, which is used to interact with P
 
 ## Configuring FREEDM
 
+### Hostnames
+
 FREEDM modules address messages using Universally Unique Identifiers (Referred to as UUIDs). Currently, the DGI generates the UUID from the hostname of the machine. One can always check the hostname of the machine using the unix `hostname` command.
 
 Since UUIDs are generated from hostnames, it is important that the result of the `hostname` command is an identifier that can be reached by all participating nodes. A variation in hostname will cause a different UUID to be generated, which can cause the simulation to behave incorrectly. FREEDM provides two commands within the PosixBroker for verifying hostname configuration.
@@ -63,3 +65,43 @@ If this is not the case, one can still configure the hostnames statically, using
     192.168.56.103 BrokerNode2
 
 /etc/hosts will need to be set on each individual machine.
+
+### Using freedm.cfg
+
+Here is a sample freedm.cfg:
+
+    ###############################################################################
+    # Example configuration file for PosixBroker
+    # This currently has all available options that make sense in a configuration
+    # file. This should be updated as documentation of a fully-specific configuration
+    # file.
+    #
+    # Use of a file like this will save errors specifying on command line for each
+    # experiment.
+    ###############################################################################
+    
+    # Add some hosts to the peer list
+    
+    add-host=BrokerNode1:1870
+    add-device=Device1
+    add-device=Device2
+
+    # This defaults to listen on any interface on TCP port 1870
+    address=0.0.0.0
+    port=1870
+
+    # Verbosity, 0=Fatal Error, 7=Debug. Higher is more output
+    verbose=6
+
+    #Hostname to use for the lineclient to connect.
+    lineclient-host=IFace
+    #The port to use for the lineclient to connect.
+    lineclient-port=4001
+
+### Directives
+
+* add-host - Adds a peer to communicate with. Repeat use of directive for each peer that the DGI should communicate with. The local machine should not be specified.
+* add-device - Directive specifies the identifiers for the devices that should be used. When interacting with PSCAD, these are the identifier for the device in PSCAD
+* address / port - Bind the Broker on to a specific interface / port. By default it will listen to port 1870 on all interfaces.
+* verbose - Specifies the level of output that should appear on screen. 0 only shows fatal errors where as 7 shows more than you could ever possibly want. 4, 5, 6 tend to be the recommended settings.
+* lineclient-host / lineclient-port - The hostname / port of the machine running the LineClient server. Only works if the LineClient was enabled at compile time.
