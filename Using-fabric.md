@@ -72,3 +72,13 @@ When enable is set to true, the script will start the line server on the machine
 
 ### Options Section
 path specifies where the DGI base dir can be found on each machine. keyfile specifies the private key to use to authenticate with the hosts and lineserver.
+
+## Invoking Fabric
+
+From the fabric directory under broker, invoke the following command, assuming python is the command to launch python2 on your system:
+
+    $ python fabric.py
+
+The script will test the connections by querying the endpoints for their uuids. From there, if you have enabled the Line Server, it will invoke that and wait for a key press. Lastly, it will launch all the DGI instances you have configured.
+
+You can terminate the script at any point by pressing CTRL+C. The script will attempt to perform a `killall PosixBroker` on the target machines before exiting.
