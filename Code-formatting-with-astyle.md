@@ -4,7 +4,7 @@ First thing first. Install astyle using the default package manager for your ope
 
      sudo apt-get install astyle
 
-Download the version of the astyle configuration file, astylerc, from the repository and copy it to your home folder as a hidden file. Since the style file is being tracked, you can just issue the following command from your local git repository. This is a one time deal, unless someone propose a new change and updates the configuration file.  
+Download the version of the astyle configuration file, astylerc, from the repository and copy it to your home folder as a hidden file. Since the style file is being tracked, you can just issue the following command from your local git repository. This is a one time deal, unless someone proposes a new change and updates the configuration file.  
 
      cp astylerc ~/.astylerc
 
