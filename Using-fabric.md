@@ -57,6 +57,7 @@ freedm.py uses the file dgi.cfg to configure itself. Here is a sample configurat
     host=192.168.56.102
     [lineserver]
     enable=false
+    host=lineserverhost
     [options]
     path=~/FREEDM
     keyfile=/home/scj7t4/.ssh/id_dgi
@@ -67,7 +68,7 @@ freedm.py assumes all broker instances can be found under that same path on thei
 Each node that will start a DGI instance is given a section. The script will look for hosts sequentially, starting with host0,host1,host2 etc. until it cannot find a section. Each host only has one configuration option which is the hostname that the script should SSH into.
 
 ### Lineserver Section
-When enable is set to true, the script will start the line server on the machine specified by host. After doing so, it will wait for key press before launching DGIs.
+When enable is set to true, the script will start the line server on the machine specified by host. After doing so, it will wait for key press before launching DGIs. Note that this will use SSH to launch the LineServer process.
 
 ### Options Section
 path specifies where the DGI base dir can be found on each machine. keyfile specifies the private key to use to authenticate with the hosts and lineserver.
