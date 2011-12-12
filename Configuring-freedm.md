@@ -105,3 +105,7 @@ Here is a sample freedm.cfg:
 * address / port - Bind the Broker on to a specific interface / port. By default it will listen to port 1870 on all interfaces.
 * verbose - Specifies the level of output that should appear on screen. 0 only shows fatal errors where as 7 shows more than you could ever possibly want. 4, 5, 6 tend to be the recommended settings.
 * lineclient-host / lineclient-port - The hostname / port of the machine running the LineClient server. Only works if the LineClient was enabled at compile time.
+
+## Launching DGI
+
+Once DGI is configured, it can be launched by invoking ./PosixBroker, or through by [[Using Fabric]]
