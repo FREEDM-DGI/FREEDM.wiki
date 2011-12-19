@@ -27,9 +27,9 @@ ROUTES:
 --set lib path
 
 cmake CMakeLists.txt in FREEDM/PSCAD-Interface
+configure hostname.cfg
 make
 cd src
-modify simserv.cfg
 ./driver
 
 cmake CMakeLists.txt in FREEDM/Broker
@@ -38,3 +38,6 @@ make
 cd src
 ./PosixBroker
 
+ISSUES PENDING:
+--PSCAD version will affect psocket.c
+--PSCAD may not have the header files needed for psocket.c
