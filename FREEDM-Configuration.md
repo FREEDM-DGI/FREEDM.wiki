@@ -69,6 +69,30 @@ This section gives an outline of the steps required to install a FREEDM-DGI comp
 The recommended method to install Boost is through the package manager. Install the package for libboost-all-dev of version 1.46 or newer. If a package is unavailable, refer to the [Boost documentation](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html) on the manual installation procedure. [Section 1](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html#get-boost) and [Section 5](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html#prepare-to-use-a-boost-library-binary) are both relevant. For manual installations, remember to prepare binaries for the system requirements stated earlier and remember to set the system path variable to include the Boost directory.
 
 ## hostname.cfg
+hostname.cfg is a simple file of the following format:
+
+    PSCAD=
+    DGI-1=
+    DGI-2=
+    DGI-3=
+
+Configuration of this file is the hardest part of the installation procedure. This section should be well understood.
+
+Each line of hostname.cfg is an identifier for one of the linux machines in the FREEDM Simulation Enviroment. The PSCAD line identifies the hostname and port number of the machine running the simulation Interface. Each DGI-# line identifies a single instance of the Broker. A line should never be omitted, and a new entry should never be added, without contacting Missouri S&T for further support.
+
+The content of each entry should be the hostname of a linux machine. The hostname that should be used is the result of the linux 'hostname' command. Therefore, for each linux machine involved in the simulation enviroment, run the 'hostname' command and record the result. Add the hostnames to the file as follows:
+
+    PSCAD=hostname-result0:4000
+    DGI-1=hostname-result1:1870
+    DGI-2=hostname-result2:1870
+    DGI-3=hostname-result3:1870
+
+The colon (:) is required and should have no extraneous characters before or after it. The number after the colon indicates the port number that will be used for that Interface / Broker instance. These port numbers can be changed, and they do not have to be identical. The Broker hostnames can be inserted after any of the DGI-# identifiers, the order does not matter. The Interface hostname **must** be inserted after the PSCAD identifier.
+
+Note that the PSCAD port number is misleading: the Interface will use N+1 port numbers, where N is the number of Broker instances, starting with the number entered into this file. For this example, the Interface machine will use ports 4000, 4001, 4002, and 4003. The first port number is dedicated to the PSCAD Simulation, and additional ports are used for each Broker instance. This is mentioned in case of unexpected port conflicts.
+
+Once hostname.cfg has been modified, it should be copied to each of the linux machines. For Broker machines, it should be placed in FREEDM/Broker. For the Interface machine, it should be placed in FREEDM/PSCAD-Interface. Note that an empty version of hostname.cfg is already in these directories to indicate the format of the file and where the file should be placed. It is not recommended that multiple hostname.cfg files be typed by hand, as errors in this file would be bad.
+
 
 ## cmake and make
 
