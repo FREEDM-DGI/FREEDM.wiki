@@ -137,6 +137,14 @@ If more extensive modifications are required, beyond the automatic configuration
 The Interface code has been designed to mirror the Broker code. Therefore, the installation procedure for the two components is identical. First obtain the required boost libraries and header files. Navigate to the Interface base directory at FREEDM/PSCAD-Interface. All commands should be executed from this base directory. Replace hostname.cfg with a version suited to the intended simulation environment. Run cmake on CMakeLists.txt. Run make. Refer to the section on Broker Installation for more detailed instructions and possible cmake errors.
 
 # PSCAD Simulation Configuration
+Configuration of the PSCAD Simulation is the second hardest part of the installation procedure. The integration of PSCAD with TCP Sockets is difficult to debug. A number of common symptoms and possible solutions to internet connection issues with PSCAD are listed at the end of this section.
+
+## FIREWALL BLOCK
+## FIREWALL BLOCK (AGAIN)
+## ADMIN PRIVILEGES
+## SIMULATION STALL
+## psocket.c:7:19: error: netdb.h: No such file or directory
+## psocket.c:8:24: error: sys/socket.h: No such file or directory
 
 # Running a PSCAD Simulation
 
@@ -145,8 +153,3 @@ The Interface code has been designed to mirror the Broker code. Therefore, the i
 ERRORS:
 3) Error(2):	Exception in main():Permission denied
   invalid port number (1-2000 range)
-
-Message
-psocket.c:7:19: error: netdb.h: No such file or directory
-Message
-psocket.c:8:24: error: sys/socket.h: No such file or directory
