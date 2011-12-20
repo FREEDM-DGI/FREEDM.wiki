@@ -139,11 +139,27 @@ The Interface code has been designed to mirror the Broker code. Therefore, the i
 # PSCAD Simulation Configuration
 Configuration of the PSCAD Simulation is the second hardest part of the installation procedure. The integration of PSCAD with TCP Sockets is difficult to debug. A number of common symptoms and possible solutions to internet connection issues with PSCAD are listed at the end of this section.
 
-![PSCAD-RECV](http://i.imgur.com/Y0syc.png)
-![PSCAD-RECV Parameters](http://i.imgur.com/CGbhq.png)
+Two components named pscad_send and pscad_recv exist in the PSCAD Simulation, located at FREEDM/PSCAD-Interface/pscad. The first step is to locate these components in the simulation:
 
 ![PSCAD-SEND](http://i.imgur.com/VHiAa.png)
+
+![PSCAD-RECV](http://i.imgur.com/Y0syc.png)
+
+The status output pin on both components should be disconnected. The data input pin to pscad_send are the PSCAD signals that are transmitted outside of the model to the Interface at each pscad_send time step. The data output pin from pscad_recv are the signals received from the Interface that correspond to the Broker commands. The initial input to pscad_recv has a 1-to-1 correspondence with these signals, and sets their initial value in the PSCAD model. This allows PSCAD to operate prior to receiving commands.
+
+Open the pscad_send parameters:
+
 ![PSCAD-SEND Parameters](http://i.imgur.com/zcQW0.png)
+
+Number of Inputs 
+
+Open the pscad_recv parameters:
+
+![PSCAD-RECV Parameters](http://i.imgur.com/CGbhq.png)
+
+These parameters are identical to pscad_send and should be configured in the same way. Note that the IP Address and Port Number parameters are meant to be identical to those listed in pscad_send.
+
+
 
 
 ## FIREWALL BLOCK
