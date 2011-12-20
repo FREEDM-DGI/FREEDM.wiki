@@ -216,8 +216,16 @@ If additional output is required for debug purposes, the following commands can 
 
 The driver command in particular is an excellent way to test that PSCAD is able to communicate with the Interface.
 
-# Obtaining Support
+## Common errors
+The following errors are possible when running PosixBroker:
 
-ERRORS:
-3) Error(2):	Exception in main():Permission denied
-  invalid port number (1-2000 range)
+### Broken Pipe
+This error message occurs when the Broker is unable to connect to the Interface server. The Interface is either not running or hostname.cfg does not include the correct hostname / port number for the Interface server.
+
+### Exception in main():Port in use
+This error occurs when the Broker attempts to use a port number that its machine has already reserved. Modify the hostname.cfg entry for the machine that causes the error to use a different port number.
+
+### Exception in main():Permission denied
+This error occurs when the Broker uses a system-restricted port (0-1023). Modify the hostname.cfg entry for the machine that causes the error to use a larger port number outside of the restricted range.
+
+# Obtaining Support
