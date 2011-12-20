@@ -96,6 +96,13 @@ Once hostname.cfg has been modified, it should be copied to each of the linux ma
 ## cmake and make
 Navigate to FREEDM/Broker and run the command `cmake CMakeLists.txt`. This will configure the Broker for compilation. Once cmake has finished, run the command `make` from the same directory, which will produce the PosixBroker executable. There are a large number of possible error messages that can be produced by cmake, which are covered in the remainder of this section. Errors are not expected to occur with make.
 
+### Unable to find the requested Boost libraries.
+    Unable to find the Boost header files.  Please set BOOST_ROOT to the root
+    directory containing Boost or BOOST_INCLUDEDIR to the directory containing
+    Boost's headers.
+
+This error occurs when the system path directory is not set to include the Boost directory, and cmake cannot locate the required binaries and header files to continue. Either set the system path to include the Boost directory, or set BOOST_ROOT as indicated by the error message.
+
 ### Failed to open _
 This error indicates that either a file could not be read or wrote. It occurs most often when the user has insufficient privilege to either read or write to the FREEDM subdirectories. Try to run cmake with elevated privileges.
 
@@ -129,19 +136,6 @@ The Interface code has been designed to mirror the Broker code. Therefore, the i
 # Obtaining Support
 
 ERRORS:
-1) hostname.cfg errors
-CMake Error at CMakeLists.txt:39 (message):
-  Failed to generate freedm.cfg
-...entries are not in there
-...entry for current hostname is not there
-......must match terminal 'hostname' output in DGI-N= field
-  Get full list from configure.pl source code
-2) boost libraries are not installed
-  Unable to find the requested Boost libraries.
-
-  Unable to find the Boost header files.  Please set BOOST_ROOT to the root
-  directory containing Boost or BOOST_INCLUDEDIR to the directory containing
-  Boost's headers.
 3) Error(2):	Exception in main():Permission denied
   invalid port number (1-2000 range)
 
