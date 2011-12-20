@@ -139,7 +139,11 @@ The Interface code has been designed to mirror the Broker code. Therefore, the i
 # PSCAD Simulation Configuration
 Configuration of the PSCAD Simulation is the second hardest part of the installation procedure. The integration of PSCAD with TCP Sockets is difficult to debug. A number of common symptoms and possible solutions to internet connection issues with PSCAD are listed at the end of this section.
 
-Two components named pscad_send and pscad_recv exist in the PSCAD Simulation, located at FREEDM/PSCAD-Interface/pscad. The first step is to locate these components in the simulation:
+## Simulation
+The PSCAD Simulation is included at FREEDM/PSCAD-Interface/pscad/simulation.psc. The simulation can be moved from this folder, but must always be in the same directory as the file psocket.c. The component files in the same directory are not required for the simulation to run and can be safely ignored. The include folder will be discussed in a separate section.
+
+## Component Parameters
+Two components named pscad_send and pscad_recv exist in the Simulation.:
 
 ![PSCAD-SEND](http://i.imgur.com/VHiAa.png)
 
@@ -161,8 +165,11 @@ Open the pscad_recv parameters:
 
 These parameters are identical to pscad_send and should be configured in the same way. Note that the IP Address and Port Number parameters are meant to be identical to those listed in pscad_send.
 
+## GFortan Configuration
+FREEDM/PSCAD-Interface/pscad/include contains two header files that are not included in the default GFortran installation. These header files must be moved to the compiler's include folder for the simulation to compile. This include folder can be found at ProgramFiles/GFortran/version/include/. Move the content of the pscad include folder into the GFortran include folder.
 
-
+## Common Errors
+Note that it is impossible to run the PSCAD Simulation in isolated. Refer to the simulation section of this tutorial for further details. Therefore, these error messages may be encountered during a later part of the guide.
 
 ## FIREWALL BLOCK
 ## FIREWALL BLOCK (AGAIN)
