@@ -151,7 +151,9 @@ Open the pscad_send parameters:
 
 ![PSCAD-SEND Parameters](http://i.imgur.com/zcQW0.png)
 
-Number of Inputs 
+Number of Inputs refers to the number of signals merged into the data input pin. Time Step refers to the period between two consecutive outbound packets. Time Delay refers to a period of inactivity prior to sending packets which allows the PSCAD model to stabilize at its initial condition. The values for these fields may not match the included image, but should not be changed, as ideal values have been chosen for the included Simulation.
+
+IP Address refers to the IPv4 address of the linux machine that runs the Interface code. This is the same machine referred to as PSCAD in hostname.cfg. The IP Address is separated into four octets, and in this sample image the IP Address corresponds to 131.151.88.141. Change the IP Address fields to match the address of the Interface machine. Also change the Port Number field to the port number listed in hostname.cfg for the PSCAD entry.
 
 Open the pscad_recv parameters:
 
