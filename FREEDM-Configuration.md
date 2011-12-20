@@ -139,6 +139,13 @@ The Interface code has been designed to mirror the Broker code. Therefore, the i
 # PSCAD Simulation Configuration
 Configuration of the PSCAD Simulation is the second hardest part of the installation procedure. The integration of PSCAD with TCP Sockets is difficult to debug. A number of common symptoms and possible solutions to internet connection issues with PSCAD are listed at the end of this section.
 
+![PSCAD-RECV](http://i.imgur.com/Y0syc.png)
+![PSCAD-RECV Parameters](http://i.imgur.com/CGbhq.png)
+
+![PSCAD-SEND](http://i.imgur.com/VHiAa.png)
+![PSCAD-SEND Parameters](http://i.imgur.com/zcQW0.png)
+
+
 ## FIREWALL BLOCK
 ## FIREWALL BLOCK (AGAIN)
 ## ADMIN PRIVILEGES
