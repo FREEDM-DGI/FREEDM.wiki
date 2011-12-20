@@ -1,5 +1,23 @@
+This tutorial covers the installation and use of the FREEDM-DGI. It contains the following sections:
+
+- **System Overview** : FREEDM-DGI architecture, system requirements, and an installation outline.
+- **DGI Broker Installation** : configuration and compilation of a single DGI agent.
+- **PSCAD Interface Installation** : configuration and compilation of the interface between DGI and PSCAD.
+- **PSCAD Simulation Configuration** : configuration of PSCAD to allow interaction with the simulation interface.
+- **Running a PSCAD Simulation** : startup order and expected simulation results.
+
+# System Overview
+## FREEDM Architecture
+The FREEDM Simulation Enviroment consists of five machines. Three linux machines run an instance of the DGI Agent known as the FREEDM/Broker code. One windows machine runs an instance of the PSCAD Simulation. One additional linux machine runs an instance of the Simulation Server known as the FREED/PSCAD-Interface code. This architecture is represented in the following diagram:
+
+The DGI Agents (Broker) communicate over an Ethernet connection that authenticates peers based on hostname. All Broker instances must use the same hostname list to prevent the system from entering a state where peers are unable to identify and communicate with each other.
+
+The PSCAD Simulation (Simulation) communicates over an Ethernet connection to the Simulation Server (Interface). Signals from the Simulation are tabulated at the Interface where they reside until a query is received from a Broker instance. All communication between the Broker and the Simulation occurs at the Interface; there is no direct socket connection from Broker to Simulation.
+
+At a minimum four machines, real or virtual, must be available to run the FREEDM-DGI. Each Broker instance must have its own machine; multiple instances of the DGI Agent on a single machine will be unable to communicate with each other. The Interface can reside either on one of the Broker machines or on its own machine, but use of a shared machine is unsupported. The Simulation must reside on a separate windows machine.
+
 ## System Requirements
-This section lists system requirements for installation of the FREEDM-DGI. Because the FREEDM-DGI is a distributed system, it is not necessary that all requirements be met on a single machine. **Universal Requirements** must be met on each machine, **Broker Requirements** must be met on machines that use the *FREEDM/Broker* branch of code, **PSCAD-Interface Requirements** must be met on machines that use the *FREEDM/PSCAD-Interface* branch of code, and **Fabric Requirements** refer to an optional unsupported branch of code that manages the distributed systems through a single terminal.
+This section lists system requirements for the FREEDM-DGI. Because the FREEDM-DGI is a distributed system, not all requirements must be met on a single machine. Universal Requirements must be met on each machine, Broker Requirements must be met on machines that use the FREEDM/Broker branch of code, Interface Requirements must be met on machines that use the FREEDM/PSCAD-Interface branch of code, Simulation Requirements must be met on machines that run the PSCAD Simulation, and Fabric Requirements refer to an optional unsupported branch of code that manages the distributed systems through a single terminal. This tutorial will not cover the use of Fabric, which is discussed in more detail [here](https://github.com/scj7t4/FREEDM/wiki/Using-fabric).
 
 ### Universal Requirements:
 
@@ -15,13 +33,19 @@ This section lists system requirements for installation of the FREEDM-DGI. Becau
   - Boost.Serialization
   - Boost.ProgramOptions
 
-### PSCAD-Interface Requirements:
+### Interface Requirements:
 
-- PSCAD V4.4 Educational Edition
 - Boost 1.46 with binaries:
   - Boost.System
   - Boost.Thread
   - Boost.ProgramOptions
+
+### Simulation Requirements:
+
+- PSCAD V4.4 Educational Edition
+- GFortran Compiler
+- sys/socket.h
+- netdb.h
 
 ### Fabric Requirements:
 
@@ -30,19 +54,28 @@ This section lists system requirements for installation of the FREEDM-DGI. Becau
 - SSH access
 
 ## Installation Outline
-This section gives an outline of the steps required to install each FREEDM-DGI component. Additional details on *hostname.cfg* and *cmake* are provided in later sections.
+This section gives an outline of the steps required to install a FREEDM-DGI component. It is meant to be used as a reference once the remainder of the tutorial has been understood:
 
-### Broker
-    cd FREEDM/Broker
+    navigate to the base directory (FREEDM/Broker or FREEDM/PSCAD-Interface)
     edit hostname.cfg
     cmake CMakeLists.txt
     make
+    navigate to the src directory (FREEDM/Broker/src or FREEDM/PSCAD-Interface/src)
+    run the executable (FREEDM/Broker/src/PosixBroker or FREEDM/PSCAD-Interface/src/driver)
 
-### PSCAD-Interface
-    cd FREEDM/PSCAD-Interface
-    edit hostname.cfg
-    cmake CMakeLists.txt
-    make
+# DGI Broker Installation
+## Boost 1.46
+
+## hostname.cfg
+
+## cmake and make
+
+# PSCAD Interface Installation
+The Interface code has been designed to mirror the Broker code. Therefore, the installation procedure for the two components is identical. First obtain the required boost libraries and header files. Navigate to the Interface base directory at FREEDM/PSCAD-Interface. All commands should be executed from this base directory. Replace hostname.cfg with a version suited to the intended simulation environment. Run cmake on CMakeLists.txt. Run make. Refer to the section on Broker Installation for more detailed instructions and possible cmake errors.
+
+# PSCAD Simulation Configuration
+
+# Running a PSCAD Simulation
 
 ERRORS:
 1) hostname.cfg errors
