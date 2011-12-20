@@ -171,12 +171,24 @@ FREEDM/PSCAD-Interface/pscad/include contains two header files that are not incl
 ## Common Errors
 Note that it is impossible to run the PSCAD Simulation in isolated. Refer to the simulation section of this tutorial for further details. Therefore, these error messages may be encountered during a later part of the guide.
 
-## FIREWALL BLOCK
-## FIREWALL BLOCK (AGAIN)
-## ADMIN PRIVILEGES
-## SIMULATION STALL
-## psocket.c:7:19: error: netdb.h: No such file or directory
-## psocket.c:8:24: error: sys/socket.h: No such file or directory
+### User Source File does not exist
+psocket.c is not in the same directory as simulation.psc - verify the files have been kept together, or obtain a new version of psocket.c from the repository.
+
+### psocket.c:7:19: error: netdb.h: No such file or directory
+netdb.h has not been moved from the pscad/include folder to the GFortran/version/include folder - move the file
+
+### psocket.c:8:24: error: sys/socket.h: No such file or directory
+socket.h has not been moved from the pscad/include/sys folder to the GFortran/version/include/src folder - move the file
+
+### The simulation stalls or stops responding
+The TCP Sockets are set to block until a connection is made to the Interface. If the simulation stalls, either the Interface code is not running or the pscad_send and pscad_recv components have not been configured to use the correct Interface IPv4 address. Run the Interface, or correct the IP Address and Port Number fields.
+
+## Common Solutions
+Check that Windows Firewall has not blocked PSCAD. PSCAD is not designed to work with TCP Sockets, and therefore it is blocked the first time it attempts to run a simulation. Adding the simulation.psc file to the firewall white list is necessary if the firewall prompt does not appear the first time you run the simulation.
+
+Check that Windows Firewall has not re-blocked PSCAD. Because PSCAD is not designed to work with TCP Sockets, each PSCAD simulation is considered a separate program. If you move or rename the simulation, the firewall exception will no longer be valid, and the firewall will re-block PSCAD as a different program.
+
+Verify that the problem is not with another component of the simulation environment. Two files are generated in the temporary folder created by PSCAD during simulation: pscad_send.txt and pscad_recv.txt. If these files show a series of GET and SET messages followed by some amount of data, and the timestamp at the top of the file corresponds to the current time, the simulation is working and another component has failed. Otherwise, these files may include debug information useful to determine why the PSCAD Simulation will not work.
 
 # Running a PSCAD Simulation
 
