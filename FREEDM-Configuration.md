@@ -9,9 +9,9 @@ This tutorial covers the installation and use of the FREEDM-DGI. It contains the
 
 # System Overview
 ## FREEDM Architecture
-The FREEDM Simulation Enviroment consists of five machines. Three linux machines run an instance of the DGI Agent known as the FREEDM/Broker code. One windows machine runs an instance of the PSCAD Simulation. One additional linux machine runs an instance of the Simulation Server known as the FREED/PSCAD-Interface code. This architecture is represented in the following diagram:
+The FREEDM Simulation Environment consists of five machines. Three linux machines run an instance of the DGI Agent known as the FREEDM/Broker code. One windows machine runs an instance of the PSCAD Simulation. One additional linux machine runs an instance of the Simulation Server known as the FREED/PSCAD-Interface code. This architecture is represented in the following diagram:
 
-![Simulation Enviroment](https://lh6.googleusercontent.com/hGcOZAQAlv1Niduz7iDvHaKvd_2tpGaFgYFioDuo0V2NDqBpdBDb8a6Nmq7dVDEQzIjx3fxQmWfQfC6HK561TVRICksv6JJapdE=w1600)
+![Simulation Environment](https://lh6.googleusercontent.com/hGcOZAQAlv1Niduz7iDvHaKvd_2tpGaFgYFioDuo0V2NDqBpdBDb8a6Nmq7dVDEQzIjx3fxQmWfQfC6HK561TVRICksv6JJapdE=w1600)
 
 The DGI Agents (Broker) communicate over an Ethernet connection that authenticates peers based on hostname. All Broker instances must use the same hostname list to prevent the system from entering a state where peers are unable to identify and communicate with each other.
 
@@ -80,9 +80,9 @@ hostname.cfg is a simple file of the following format:
 
 Configuration of this file is the hardest part of the installation procedure. This section should be well understood.
 
-Each line of hostname.cfg is an identifier for one of the linux machines in the FREEDM Simulation Enviroment. The PSCAD line identifies the hostname and port number of the machine running the simulation Interface. Each DGI-# line identifies a single instance of the Broker. A line should never be omitted, and a new entry should never be added, without contacting Missouri S&T for further support.
+Each line of hostname.cfg is an identifier for one of the linux machines in the FREEDM Simulation Environment. The PSCAD line identifies the hostname and port number of the machine running the simulation Interface. Each DGI-# line identifies a single instance of the Broker. A line should never be omitted, and a new entry should never be added, without contacting Missouri S&T for further support.
 
-The content of each entry should be the hostname of a linux machine. The hostname that should be used is the result of the linux 'hostname' command. Therefore, for each linux machine involved in the simulation enviroment, run the 'hostname' command and record the result. Add the hostnames to the file as follows:
+The content of each entry should be the hostname of a linux machine. The hostname that should be used is the result of the linux 'hostname' command. Therefore, for each linux machine involved in the simulation environment, run the 'hostname' command and record the result. Add the hostnames to the file as follows:
 
     PSCAD=hostname-result0:4000
     DGI-1=hostname-result1:1870
@@ -127,6 +127,9 @@ This error occurs if you run cmake in FREEDM/Broker and the hostname of the curr
 This error occurs if you run cmake in FREEDM/PSCAD-Interface and the entry for PSCAD in hostname.cfg does not match the hostname of the machine running cmake. Change the PSCAD entry to reflect the hostname of the current machine, or run cmake on the machine with a hostname that corresponds to the PSCAD= entry.
 
 ## later modifications
+If the hostname.cfg has to be changed to reflect a change in the simulation environment, rerun `cmake CMakeLists.txt` from the base directory. It is not necessary to rerun `make`. This should be done on each of the linux machines, including the Interface.
+
+If more extensive modifications are required, beyond the automatic configuration generation of cmake, manual modification of the files FREEDM/Broker/src/freedm.cfg FREEDM/PSCAD-Interface/src/simserv.cfg and FREEDM/PSCAD-Interface/src/simserv.xml is possible but unsupported. Some details on such modification are included in a separate [guide][https://github.com/scj7t4/FREEDM/wiki/Configuring-freedm]. Note that cmake will always override these files, so custom modifications will be lost the next time cmake is invoked.
 
 # PSCAD Interface Installation
 The Interface code has been designed to mirror the Broker code. Therefore, the installation procedure for the two components is identical. First obtain the required boost libraries and header files. Navigate to the Interface base directory at FREEDM/PSCAD-Interface. All commands should be executed from this base directory. Replace hostname.cfg with a version suited to the intended simulation environment. Run cmake on CMakeLists.txt. Run make. Refer to the section on Broker Installation for more detailed instructions and possible cmake errors.
