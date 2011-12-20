@@ -1,6 +1,48 @@
-1) install cmake
-2) install perl (default on most machines)
-3) install boost
+## System Requirements
+This section lists system requirements for installation of the FREEDM-DGI. Because the FREEDM-DGI is a distributed system, it is not necessary that all requirements be met on a single machine. **Universal Requirements** must be met on each machine, **Broker Requirements** must be met on machines that use the *FREEDM/Broker* branch of code, **PSCAD-Interface Requirements** must be met on machines that use the *FREEDM/PSCAD-Interface* branch of code, and **Fabric Requirements** refer to an optional unsupported branch of code that manages the distributed systems through a single terminal.
+
+### Universal Requirements:
+
+- GCC C++ Compiler
+- CMake 2.6
+- Perl
+
+### Broker Requirements:
+
+- Boost 1.46 with binaries:
+  - Boost.System
+  - Boost.Thread
+  - Boost.Serialization
+  - Boost.ProgramOptions
+
+### PSCAD-Interface Requirements:
+
+- PSCAD V4.4 Educational Edition
+- Boost 1.46 with binaries:
+  - Boost.System
+  - Boost.Thread
+  - Boost.ProgramOptions
+
+### Fabric Requirements:
+
+- Fabric 1.3.1
+- Python 2.7
+- SSH access
+
+## Installation Outline
+This section gives an outline of the steps required to install each FREEDM-DGI component. Additional details on *hostname.cfg* and *cmake* are provided in later sections.
+
+### Broker
+    cd FREEDM/Broker
+    edit hostname.cfg
+    cmake CMakeLists.txt
+    make
+
+### PSCAD-Interface
+    cd FREEDM/PSCAD-Interface
+    edit hostname.cfg
+    cmake CMakeLists.txt
+    make
 
 ERRORS:
 1) hostname.cfg errors
@@ -26,18 +68,7 @@ ROUTES:
 --bjam it
 --set lib path
 
-cmake CMakeLists.txt in FREEDM/PSCAD-Interface
-configure hostname.cfg
-make
-cd src
-./driver
-
-cmake CMakeLists.txt in FREEDM/Broker
-configure hostname.cfg
-make
-cd src
-./PosixBroker
-
-ISSUES PENDING:
---PSCAD version will affect psocket.c
---PSCAD may not have the header files needed for psocket.c
+Message
+psocket.c:7:19: error: netdb.h: No such file or directory
+Message
+psocket.c:8:24: error: sys/socket.h: No such file or directory
