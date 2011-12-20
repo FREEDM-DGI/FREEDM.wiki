@@ -70,6 +70,8 @@ This section gives an outline of the steps required to install a FREEDM-DGI comp
 
 ## cmake and make
 
+## later modifications
+
 # PSCAD Interface Installation
 The Interface code has been designed to mirror the Broker code. Therefore, the installation procedure for the two components is identical. First obtain the required boost libraries and header files. Navigate to the Interface base directory at FREEDM/PSCAD-Interface. All commands should be executed from this base directory. Replace hostname.cfg with a version suited to the intended simulation environment. Run cmake on CMakeLists.txt. Run make. Refer to the section on Broker Installation for more detailed instructions and possible cmake errors.
 
