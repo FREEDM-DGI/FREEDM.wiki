@@ -1,7 +1,7 @@
 Welcome to the FREEDM wiki!
 
 ## FREEDM v1.0
-* [[FREEDM Configuration]]
+* [[FREEDM Configuration]] This is the only tutorial to use for installation of FREEDM v1.0
 
 ## Using Git
 * [[Using Git For Fun And Profit]] Gets you started with git
