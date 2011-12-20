@@ -207,6 +207,15 @@ The following commands will run each executable:
 
 It is never necessary to restart the Interface driver. It should also not be necessary to restart the Broker instances. The linux machines can run in the background and still respond as expected to new runs of the PSCAD Simulation.
 
+PosixBroker produces the most output that can be used to debug the system. Driver produces no output. The simulation outputs POutput (the signal sent to the Interface) and PCommand (the packet content received from the Broker).
+
+If additional output is required for debug purposes, the following commands can be used:
+
+    ./PosixBroker -v 6
+    ./driver -v 7
+
+The driver command in particular is an excellent way to test that PSCAD is able to communicate with the Interface.
+
 # Obtaining Support
 
 ERRORS:
