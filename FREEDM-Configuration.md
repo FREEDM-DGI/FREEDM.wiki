@@ -11,7 +11,7 @@ This tutorial covers the installation and use of the FREEDM-DGI. It contains the
 ## FREEDM Architecture
 The FREEDM Simulation Enviroment consists of five machines. Three linux machines run an instance of the DGI Agent known as the FREEDM/Broker code. One windows machine runs an instance of the PSCAD Simulation. One additional linux machine runs an instance of the Simulation Server known as the FREED/PSCAD-Interface code. This architecture is represented in the following diagram:
 
-![Simulation Enviroment](https://docs.google.com/open?id=0B9BlCa9indV6OWM3OTM5NTktOTIzMi00MWQwLWIyYjQtYjdkMzQ3NWJjNTY2)
+![Simulation Enviroment](https://lh6.googleusercontent.com/hGcOZAQAlv1Niduz7iDvHaKvd_2tpGaFgYFioDuo0V2NDqBpdBDb8a6Nmq7dVDEQzIjx3fxQmWfQfC6HK561TVRICksv6JJapdE=w1600)
 
 The DGI Agents (Broker) communicate over an Ethernet connection that authenticates peers based on hostname. All Broker instances must use the same hostname list to prevent the system from entering a state where peers are unable to identify and communicate with each other.
 
