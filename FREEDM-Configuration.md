@@ -93,8 +93,29 @@ Note that the PSCAD port number is misleading: the Interface will use N+1 port n
 
 Once hostname.cfg has been modified, it should be copied to each of the linux machines. For Broker machines, it should be placed in FREEDM/Broker. For the Interface machine, it should be placed in FREEDM/PSCAD-Interface. Note that an empty version of hostname.cfg is already in these directories to indicate the format of the file and where the file should be placed. It is not recommended that multiple hostname.cfg files be typed by hand, as errors in this file would be bad.
 
-
 ## cmake and make
+Navigate to FREEDM/Broker and run the command `cmake CMakeLists.txt`. This will configure the Broker for compilation. Once cmake has finished, run the command `make` from the same directory, which will produce the PosixBroker executable. There are a large number of possible error messages that can be produced by cmake, which are covered in the remainder of this section. Errors are not expected to occur with make.
+
+### Failed to open _
+This error indicates that either a file could not be read or wrote. It occurs most often when the user has insufficient privilege to either read or write to the FREEDM subdirectories. Try to run cmake with elevated privileges.
+
+### WARNING: Invalid Hostname
+A hostname entry in hostname.cfg is invalid. Valid hostnames consist of the following set of characters: a-z, A-Z, 0-9, period (.), hyphen (-). A valid hostname should be 1-63 characters long and should not begin or end with a hyphen (-). Check that all entries in hostname.cfg have a valid hostname.
+
+### WARNING: Invalid Port Number
+A port entry in hostname.cfg is invalid. This means the port number is either non-numeric, 0, or >65535. Check that all entries in hostname.cfg are ended with a colon followed by a number in the range of [1,65535].
+
+### ERROR: _ corrupt in file hostname.cfg
+The hostname, the port number, or both has been omitted from a hostname.cfg entry. Make sure the format of the file is _=hostname:port where _ refers to the variable string produced by this error message.
+
+### ERROR: Duplicate hostname _ in hostname.cfg
+The hostname _ has been used for two DGI-# entries in hostname.cfg. It is impossible for two Broker instances to use the same hostname, so remove the duplicate hostnames from the file.
+
+### ERROR: This hostname _ not in configuration file
+This error occurs if you run cmake in FREEDM/Broker and the hostname of the current machine is not found in hostname.cfg. It is impossible to compile the FREEDM-DGI code on a machine not in hostname.cfg since the compilation procedure produces a series of configuration files that depend on the current machine's index in the hostname.cfg file. Either add the hostname of the current machine to hostname.cfg under one of the DGI-# entries, or use cmake only on those machines that are included in the file.
+
+### ERROR: This hostname _ does not match PSCAD
+This error occurs if you run cmake in FREEDM/PSCAD-Interface and the entry for PSCAD in hostname.cfg does not match the hostname of the machine running cmake. Change the PSCAD entry to reflect the hostname of the current machine, or run cmake on the machine with a hostname that corresponds to the PSCAD= entry.
 
 ## later modifications
 
@@ -123,13 +144,6 @@ CMake Error at CMakeLists.txt:39 (message):
   Boost's headers.
 3) Error(2):	Exception in main():Permission denied
   invalid port number (1-2000 range)
-
-ROUTES:
--install boost package (libboost-all-dev) 1.44.0 or newer
--download boost source
---configure it
---bjam it
---set lib path
 
 Message
 psocket.c:7:19: error: netdb.h: No such file or directory
