@@ -191,6 +191,21 @@ Check that Windows Firewall has not re-blocked PSCAD. Because PSCAD is not desig
 Verify that the problem is not with another component of the simulation environment. Two files are generated in the temporary folder created by PSCAD during simulation: pscad_send.txt and pscad_recv.txt. If these files show a series of GET and SET messages followed by some amount of data, and the timestamp at the top of the file corresponds to the current time, the simulation is working and another component has failed. Otherwise, these files may include debug information useful to determine why the PSCAD Simulation will not work.
 
 # Running a PSCAD Simulation
+There are three different executable in the FREEDM Simulation Environment:
+
+    FREEDM/Broker/src/PosixBroker
+    FREEDM/PSCAD-Interface/src/driver
+    FREEDM/PSCAD-Interface/pscad/simulation
+
+The Interface **driver** must be executed first. If it is not running, the Broker code will not work and the Simulation will freeze after a certain amount of time. **PosixBroker** and **simulation** can be executed in either order, and it is possible for one to run without the other. It is also not necessary for all PosixBroker instances to be running at the same time.
+
+The following commands will run each executable:
+
+    ./PosixBroker
+    ./driver
+    Select 'Compile and Run'
+
+It is never necessary to restart the Interface driver. It should also not be necessary to restart the Broker instances. The linux machines can run in the background and still respond as expected to new runs of the PSCAD Simulation.
 
 # Obtaining Support
 
