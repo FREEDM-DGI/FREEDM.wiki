@@ -1,5 +1,8 @@
 Welcome to the FREEDM wiki!
 
+## FREEDM v1.0
+* [[FREEDM Configuration]]
+
 ## Using Git
 * [[Using Git For Fun And Profit]] Gets you started with git
 * [[A General Git Work Flow]] A work flow that will cause very few heart-aches.
