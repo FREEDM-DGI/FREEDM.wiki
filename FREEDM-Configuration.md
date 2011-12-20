@@ -7,6 +7,8 @@ This tutorial covers the installation and use of the FREEDM-DGI. It contains the
 - **Running a PSCAD Simulation** : startup order and expected simulation results.
 - **Obtaining Support** : contact information for installation questions.
 
+This tutorial assumes the FREEDM-DGI has already been downloaded. Obtain the code [here](https://github.com/scj7t4/FREEDM/zipball/testing). Note that the **master branch is unsupported**. You should acquire FREEDM-DGI from the above link and nowhere else.
+
 # System Overview
 ## FREEDM Architecture
 The FREEDM Simulation Environment consists of five machines. Three linux machines run an instance of the DGI Agent known as the FREEDM/Broker code. One windows machine runs an instance of the PSCAD Simulation. One additional linux machine runs an instance of the Simulation Server known as the FREED/PSCAD-Interface code. This architecture is represented in the following diagram:
@@ -129,7 +131,7 @@ This error occurs if you run cmake in FREEDM/PSCAD-Interface and the entry for P
 ## later modifications
 If the hostname.cfg has to be changed to reflect a change in the simulation environment, rerun `cmake CMakeLists.txt` from the base directory. It is not necessary to rerun `make`. This should be done on each of the linux machines, including the Interface.
 
-If more extensive modifications are required, beyond the automatic configuration generation of cmake, manual modification of the files FREEDM/Broker/src/freedm.cfg FREEDM/PSCAD-Interface/src/simserv.cfg and FREEDM/PSCAD-Interface/src/simserv.xml is possible but unsupported. Some details on such modification are included in a separate [guide][https://github.com/scj7t4/FREEDM/wiki/Configuring-freedm]. Note that cmake will always override these files, so custom modifications will be lost the next time cmake is invoked.
+If more extensive modifications are required, beyond the automatic configuration generation of cmake, manual modification of the files FREEDM/Broker/src/freedm.cfg FREEDM/PSCAD-Interface/src/simserv.cfg and FREEDM/PSCAD-Interface/src/simserv.xml is possible but unsupported. Some details on such modification are included in a separate [guide](https://github.com/scj7t4/FREEDM/wiki/Configuring-freedm). Note that cmake will always override these files, so custom modifications will be lost the next time cmake is invoked.
 
 # PSCAD Interface Installation
 The Interface code has been designed to mirror the Broker code. Therefore, the installation procedure for the two components is identical. First obtain the required boost libraries and header files. Navigate to the Interface base directory at FREEDM/PSCAD-Interface. All commands should be executed from this base directory. Replace hostname.cfg with a version suited to the intended simulation environment. Run cmake on CMakeLists.txt. Run make. Refer to the section on Broker Installation for more detailed instructions and possible cmake errors.
