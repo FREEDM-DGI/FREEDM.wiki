@@ -5,6 +5,7 @@ This tutorial covers the installation and use of the FREEDM-DGI. It contains the
 - **PSCAD Interface Installation** : configuration and compilation of the interface between DGI and PSCAD.
 - **PSCAD Simulation Configuration** : configuration of PSCAD to allow interaction with the simulation interface.
 - **Running a PSCAD Simulation** : startup order and expected simulation results.
+- **Obtaining Support** : contact information for installation questions.
 
 # System Overview
 ## FREEDM Architecture
@@ -78,6 +79,8 @@ The Interface code has been designed to mirror the Broker code. Therefore, the i
 # PSCAD Simulation Configuration
 
 # Running a PSCAD Simulation
+
+# Obtaining Support
 
 ERRORS:
 1) hostname.cfg errors
