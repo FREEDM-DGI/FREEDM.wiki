@@ -66,6 +66,7 @@ This section gives an outline of the steps required to install a FREEDM-DGI comp
 
 # DGI Broker Installation
 ## Boost 1.46
+The recommended method to install Boost is through the package manager. Install the package for libboost-all-dev of version 1.46 or newer. If a package is unavailable, refer to the [Boost documentation](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html) on the manual installation procedure. [Section 1](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html#get-boost) and [Section 5](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html#prepare-to-use-a-boost-library-binary) are both relevant. For the manual installation, remember to prepare binaries for the system requirements stated earlier in this tutorial and to set the system path variable to point to the root Boost directory.
 
 ## hostname.cfg
 
