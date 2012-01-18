@@ -7,7 +7,7 @@ This tutorial covers the installation and use of the FREEDM-DGI. It contains the
 - **Running a PSCAD Simulation** : startup order and expected simulation results.
 - **Obtaining Support** : contact information for installation questions.
 
-This tutorial assumes the FREEDM-DGI has already been downloaded. Obtain the code [here](https://github.com/scj7t4/FREEDM/zipball/testing). Note that the **master branch is unsupported**. You should acquire FREEDM-DGI from the above link and nowhere else. If you choose to checkout the repository from github, be aware that the branch for FREEDM-DGI v1.0 is [testing](https://github.com/scj7t4/FREEDM/tree/testing) not master.
+This tutorial assumes the FREEDM-DGI has already been downloaded. Obtain the code [here](https://github.com/scj7t4/FREEDM/zipball/v1.0.0). Note that the **master branch is unsupported**. You should acquire FREEDM-DGI from the above link and nowhere else. If you choose to checkout the repository from github, be aware that the branch for FREEDM-DGI v1.0 is [release](https://github.com/scj7t4/FREEDM/tree/release) not master.
 
 # System Overview
 ## FREEDM Architecture
