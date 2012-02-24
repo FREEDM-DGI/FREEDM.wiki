@@ -22,3 +22,18 @@ To create a realtime scheduler, I've added a layer between the modules and the i
 * **Sleeps and Thread Relinquishment** - The behavior remains similar to how it did before, except the async_wait call is replaced by a schedule call. When the timer expires, it calls the ScheduledTask method, rather than directly calling the scheduled task. This method enters the readied task into a per-module "ready queue." Once the scheduler enters that modules phase (or it is already in it) a worker method will process the ready queue in FIFO order, calling the scheduled methods.
 * **Message Processing** - This also remains similar, except now instead of the dispatcher directly calling the module who should receive the incoming message the call to the module is placed in that module's ready queue. Then, as before, when the scheduler enters that module's phase, a worker method handles the actual call to the receive method.
 
+## Phase Behavior
+
+![Example Processing Schedule](http://i.imgur.com/5EJh0.png)
+
+Phases proceed in a round robin fashion. However, there are some observations to make a for this implementation. Consider the diagram above.
+
+* **A** The group management phase begins. It spends some time authoring messages for the check function, requests them to be sent and then idles. Send, which is handled by the broker operates outside of the module scheduler and begins work immediately.
+* **B** Since group management has no work to do while waiting for replies, the system is idle.
+* **C** Message(s) arrive. Since one of them is addressed to group management and it is currently GroupManagement's phase, the worker immediately fulfills the request.
+* **D** Processing the message makes GroupManagement over-run its phase.
+* **E** There is a "No-man's" land where the group management task is completing work outside of its phase, but the scheduler is ready to switch phases to state collection. When the phase change is complete, the state collection module is not penalized for the No-man's land.
+* **F** The scheduler has changed phases, but the broker does work on a received message before calling state collection's readied method. Note that the message is put into the ready queue for its intended process, so the message processing time is only spent by the Broker and communication stack
+* **G** Finally, the state collection module begins.
+
+
