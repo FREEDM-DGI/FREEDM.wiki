@@ -2,7 +2,7 @@ Welcome to the FREEDM wiki!
 
 ## FREEDM v1.0
 * [[FREEDM Configuration]] This is the only tutorial to use for installation of FREEDM v1.0
-
+* [[How-to-run-FREEDM-with-RTDS-simulation]]
 ## In Development
 * [[Keeping It Real Time]] Shows how the RT scheduler could work.
 
