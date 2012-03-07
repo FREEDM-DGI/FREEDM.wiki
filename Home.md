@@ -20,4 +20,4 @@ Welcome to the FREEDM wiki!
 * [[Configuring FREEDM]] explains how to configure DGI over multiple computers
 * [[Using Fabric]] explains how to use Python's Fabric to launch DGI networks quickly
 * [[Code Formatting with Astyle]] explains how to use astyle to reformat your old code
-
+* [[Run-with-RTDS]] explains how to run FREEDM code using RTDS simulation
