@@ -1,6 +1,8 @@
 This tutorial describes the use of [CMake](http://www.cmake.org/).
 
+
 # Compile the FREEDM DGI into an Executable
+
 The entry point for CMake is _FREEDM/Broker/CMakeLists.txt_, which generates a makefile used to compile the FREEDM DGI. This file requires [Boost](http://www.boost.org/) headers and the binaries as described in the guide [FREEDM Configuration](https://github.com/scj7t4/FREEDM/wiki/FREEDM-Configuration).
 
 The makefile used to build the FREEDM DGI must be generated using CMake. It can only be generated from the FREEDM DGI root directory, which is located at _FREEDM/Broker/_
@@ -11,7 +13,7 @@ The makefile is generated using the following command inside the _FREEDM/Broker/
 
 `cmake CMakeLists.txt`
 
-If an error occurs, verify that you have followed the previous steps or contact a project contributor for assistance. Otherwise you will receive a message similar to:
+If an error occurs, verify that Boost is installed correctly or contact a project contributor for assistance. Otherwise you will receive a message similar to:
 
 > Build files have been written to: /home/tprfh7/FREEDM/Broker/src
 
@@ -21,7 +23,9 @@ A makefile will be created at _FREEDM/Broker/Makefile_ which can be used to comp
 
 When compilation completes, an executable will be created at _FREEDM/Broker/src/PosixBroker_ which can be used to run the FREEDM DGI. The executable must be run from the _src_ directory or it will not work properly.
 
+
 # Configure the FREEDM DGI Compilation Process
+
 Several compilation options exist that affect how the FREEDM DGI is built. These options can be displayed with their current values using the following command inside of _FREEDM/Broker/_
 
 `cmake CMakeLists.txt -LH`
@@ -40,7 +44,9 @@ All options are set through the CMake command line argument **-DOPTION\_NAME=VAL
 
 Option settings are stored in the file _FREEDM/Broker/CMakeCache.txt_ and remembered between calls to CMake. This means that once you enable an option, that option will remained enabled until you either disable it or delete the cache file. Extending the previous example, _USE\_DEVICE\_PSCAD_ will be _ON_ each time you call CMake even if you omit the _-DUSE\_DEVICE\_PSCAD=ON_. The only way to disable this option is an explicit call to _-DUSE\_DEVICE\_PSCAD=OFF_.
 
-# Adding a new Boolean CMake Option
+
+# Adding a New Boolean CMake Option
+
 Open _FREEDM/Broker/CMakeLists.txt_ in a text editor and navigate to the list of current options. The sample line below shows the line for the _USE\_DEVICE\_PSCAD_ option:
 
 > option(USE_DEVICE_PSCAD "Enable the PSCAD simulation interface" OFF)
