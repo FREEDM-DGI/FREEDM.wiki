@@ -32,11 +32,13 @@ First things first, you need to clone the repository to your machine by doing:
 
 Next, lets get comfortable with git. Doing `git branch -a` will list all the branches, both local and remote. The currently checked out branch will be marked with an asterisk. Any branch that begins with remote/origin can't be checked out under normal circumstances.
 
-Git's branching model is very cool. You can make an unlimited number of local branches, and if you need to you can push them to become remote branches. This allows for more experimentation and a higher number of local commits because there is no penalty for making them. If something doesn't work out, you just go back to an older revision, and no one has to know. So, to start with, lets make a branch for local development:
+Git's branching model is very cool. You can make an unlimited number of local branches, and if you need to you can push them to become remote branches. This allows for more experimentation and a higher number of local commits because there is no penalty for making them. If something doesn't work out, you just go back to an older revision, and no one has to know. So, to start with, lets make a new branch off of master for local development:
 
     git checkout -b partytime
 
-`git checkout` switches the working directory to the specified branch. By using the `-b` flag, we are indicating we want to make a new branch and switch to it. After this, to switch to the partytime branch, all you need to do is `git checkout partytime`. To create a branch without checking it out do `git branch newname`, which will make a new Branch from the current HEAD.
+`git checkout` switches the working directory to the specified branch. By using the `-b` flag, we are indicating we want to make a new branch and switch to it. After this, to switch to the partytime branch, all you need to do is `git checkout partytime`. To create a branch without checking it out do `git branch newname`, which will make a new branch from the current HEAD.  If you want to make a new branch based off a branch other than HEAD, add that branch as an additional argument.  For example, to check out a side branch from our github:
+
+    git checkout -b localbranchname origin/remotebranchname
 
 To add a file, you simply do `git add filename`. When you add a file, you stage it for your next commit, which means git takes a snapshot and waits for you to commit. More about that shortly.
 
