@@ -72,7 +72,7 @@ This section gives an outline of the steps required to install a FREEDM-DGI comp
 
 # DGI Broker Installation
 ## Boost 1.46
-The recommended method to install Boost is through the package manager. Install the package for libboost-all-dev of version 1.46 or newer. If a package is unavailable, refer to the [Boost documentation](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html) on the manual installation procedure. [Section 1](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html#get-boost) and [Section 5](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html#prepare-to-use-a-boost-library-binary) are both relevant. For manual installations, remember to prepare binaries for the system requirements stated earlier and remember to set the system path variable to include the Boost directory.
+The recommended method to install Boost is through your system's package manager. In Ubuntu, install the package for libboost-all-dev of version 1.46.1 or newer. If a package is unavailable, refer to the [Boost documentation](http://www.boost.org/doc/libs/1_46_1/more/getting_started/unix-variants.html) on the manual installation procedure. [Section 1](http://www.boost.org/doc/libs/1_46_1/more/getting_started/unix-variants.html#get-boost) and [Section 5](http://www.boost.org/doc/libs/1_46_1/more/getting_started/unix-variants.html#prepare-to-use-a-boost-library-binary) are both relevant. For manual installations, remember to prepare binaries for the system requirements stated earlier, and remember to set the system path variable to include the Boost directory by adding `export BOOST_ROOT=/usr/local/boost/` to ~/.bashrc (assuming Boost is installed to that location).
 
 ## hostname.cfg
 hostname.cfg is a simple file of the following format:
@@ -99,8 +99,8 @@ Note that the PSCAD port number is misleading: the Interface will use N+1 port n
 
 Once hostname.cfg has been modified, it should be copied to each of the linux machines. For Broker machines, it should be placed in FREEDM/Broker. For the Interface machine, it should be placed in FREEDM/PSCAD-Interface. Note that an empty version of hostname.cfg is already in these directories to indicate the format of the file and where the file should be placed. It is not recommended that multiple hostname.cfg files be typed by hand, as errors in this file would be bad.
 
-## cmake and make
-Navigate to FREEDM/Broker and run the command `cmake CMakeLists.txt`. This will configure the Broker for compilation. Once cmake has finished, run the command `make` from the same directory, which will produce the PosixBroker executable. There are a large number of possible error messages that can be produced by cmake, which are covered in the remainder of this section. Errors are not expected to occur with make.
+## CMake and make
+Navigate to FREEDM/Broker and run the command `cmake CMakeLists.txt`. This will configure the Broker for compilation. Once CMake has finished, run the command `make` from the same directory, which will produce the PosixBroker executable in FREEDM/Broker/src. There are a large number of possible error messages that can be produced by CMake, which are covered in the remainder of this section. Errors are not expected to occur with make.
 
 ### Unable to find the requested Boost libraries.
     Unable to find the Boost header files.  Please set BOOST_ROOT to the root
