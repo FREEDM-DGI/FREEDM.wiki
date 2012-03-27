@@ -1,22 +1,24 @@
-This tutorial describes the use of [cmake](http://www.cmake.org/). It is separated into sections for ease of reference:
+This tutorial describes the use of [CMake](http://www.cmake.org/). It is separated into sections for ease of reference:
 
 # Compile the FREEDM DGI into an Executable
-The entry point for cmake is _FREEDM/Broker/CMakeLists.txt_ which generates a makefile used to compile the FREEDM DGI. This file requires [boost](http://www.boost.org/) headers and the following boost binaries:
+The entry point for CMake is _FREEDM/Broker/CMakeLists.txt_, which generates a makefile used to compile the FREEDM DGI. This file requires [Boost](http://www.boost.org/) headers and the following boost Binaries:
 
 * Boost.System
 * Boost.Thread
 * Boost.ProgramOptions
 * Boost.Serialization
 
-Refer to the [boost documentation](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html) for details on how to configure boost and build the required binaries.
+Refer to the [Boost documentation](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html) for details on how to configure Boost and build the required binaries, or install Boost using your system's package manager.
 
-`Download and Build the boost binaries`
+`Download and Build the Boost Binaries`
 
-Once boost has been configured, the BOOST\_ROOT enviroment variable must be set to the boost libraries root directory. If boost was installed in _/usr/local/boost/_ then the following command will set this variable:
+Once Boost has been configured, the BOOST\_ROOT environment variable must be set to the Boost libraries' root directory. If Boost was installed in _/usr/local/boost/_, then the following command will set this variable:
 
 `export BOOST_ROOT=/usr/local/boost/`
 
-The makefile used to build the FREEDM DGI must be generated using cmake. It can only be generated from the FREEDM DGI root directory, which is located at _FREEDM/Broker/_
+Consider adding the command to _~/.bashrc_ so that it is exported each time you open your terminal.
+
+The makefile used to build the FREEDM DGI must be generated using CMake. It can only be generated from the FREEDM DGI root directory, which is located at _FREEDM/Broker/_
 
 `Navigate to FREEDM/Broker/`
 
@@ -32,7 +34,7 @@ A makefile will be created at _FREEDM/Broker/Makefile_ which can be used to comp
 
 `make`
 
-When compilation completes, an executable will be created at _FREEDM/Broker/src/PosixBroker_ which can be used to run the FREEDM DGI.
+When compilation completes, an executable will be created at _FREEDM/Broker/src/PosixBroker_ which can be used to run the FREEDM DGI. The executable must be run from the _src_ directory or it will not work properly.
 
 # Configure the FREEDM DGI Compilation Process
 Several compilation options exist that affect how the FREEDM DGI is built. These options can be displayed with their current values using the following command inside of _FREEDM/Broker/_
@@ -45,13 +47,13 @@ The sample line of output below names an option **USE_DEVICE_PSCAD** and lists i
 
 > USE_DEVICE_PSCAD:BOOL=OFF
 
-To enable this option, cmake will have to be used to generate a new makefile. The command would be:
+To enable this option, CMake will have to be used to generate a new makefile. The command would be:
 
 `cmake CMakeLists.txt -DUSE_DEVICE_PSCAD=ON`
 
-All options are set through the cmake command line argument **-DOPTION\_NAME=VALUE**. _OPTION\_NAME_ is determined through the call to `cmake CMakeLists.txt -LH` demonstrated above. _VALUE_ will most often be either **ON** or **OFF** depending on whether the option should be enabled or disabled.
+All options are set through the CMake command line argument **-DOPTION\_NAME=VALUE**. _OPTION\_NAME_ is determined through the call to `cmake CMakeLists.txt -LH` demonstrated above. _VALUE_ will most often be either **ON** or **OFF** depending on whether the option should be enabled or disabled.
 
-Option settings are stored in the file _FREEDM/Broker/CMakeCache.txt_ and remembered between calls to cmake. This means that once you enable an option, that option will remained enabled until you either disable it or delete the cache file. Extending the previous example, _USE\_DEVICE\_PSCAD_ will be _ON_ each time you call cmake even if you omit the _-DUSE\_DEVICE\_PSCAD=ON_. The only way to disable this option is an explicit call to _-DUSE\_DEVICE\_PSCAD=OFF_.
+Option settings are stored in the file _FREEDM/Broker/CMakeCache.txt_ and remembered between calls to CMake. This means that once you enable an option, that option will remained enabled until you either disable it or delete the cache file. Extending the previous example, _USE\_DEVICE\_PSCAD_ will be _ON_ each time you call CMake even if you omit the _-DUSE\_DEVICE\_PSCAD=ON_. The only way to disable this option is an explicit call to _-DUSE\_DEVICE\_PSCAD=OFF_.
 
 # Adding a new Boolean CMake Option
 Open _FREEDM/Broker/CMakeLists.txt_ in a text editor and navigate to the list of current options. The sample line below shows the line for the _USE\_DEVICE\_PSCAD_ option:
@@ -68,7 +70,7 @@ If the _NEW\_OPTION_ should be visible inside the FREEDM DGI code, open the file
 
 > \#cmakedefine USE_DEVICE_PSCAD
 
-This line will be translated by cmake into either _\#define USE\_DEVICE\_PSCAD_ if the option is enabled or _/\* USE\_DEVICE\_PSCAD \*/_ if the option is disabled. Therefore it is sufficient to add the following line to this file to complete the implementation of _NEW\_OPTION_:
+This line will be translated by CMake into either _\#define USE\_DEVICE\_PSCAD_ if the option is enabled or _/\* USE\_DEVICE\_PSCAD \*/_ if the option is disabled. Therefore it is sufficient to add the following line to this file to complete the implementation of _NEW\_OPTION_:
 
 `#cmakedefine NEW_OPTION`
 
