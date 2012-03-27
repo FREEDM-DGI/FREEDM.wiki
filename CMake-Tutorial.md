@@ -8,15 +8,15 @@ The entry point for CMake is _FREEDM/Broker/CMakeLists.txt_, which generates a m
 * Boost.ProgramOptions
 * Boost.Serialization
 
-Refer to the [Boost documentation](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html) for details on how to configure Boost and build the required binaries, or install Boost using your system's package manager.
+Refer to the [Boost documentation](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html) for details on how to configure Boost and build the required binaries, or install Boost using your system's package manager (e.g. apt-get or yum).
 
 `Download and Build the Boost Binaries`
 
-Once Boost has been configured, the BOOST\_ROOT environment variable must be set to the Boost libraries' root directory. If Boost was installed in _/usr/local/boost/_, then the following command will set this variable:
+Once Boost has been installed, the BOOST\_ROOT environment variable must be set to the Boost libraries' root directory. If Boost was installed in _/usr/local/boost/_, then the following command will set this variable:
 
 `export BOOST_ROOT=/usr/local/boost/`
 
-Consider adding the command to _~/.bashrc_ so that it is exported each time you open your terminal.
+Consider adding the command to _~/.bashrc_ so that it is exported each time you open your terminal. You may not need to export this variable if you installed Boost via a package manager.
 
 The makefile used to build the FREEDM DGI must be generated using CMake. It can only be generated from the FREEDM DGI root directory, which is located at _FREEDM/Broker/_
 
