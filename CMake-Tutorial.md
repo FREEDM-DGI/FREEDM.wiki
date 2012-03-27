@@ -8,7 +8,7 @@ The entry point for CMake is _FREEDM/Broker/CMakeLists.txt_, which generates a m
 * Boost.ProgramOptions
 * Boost.Serialization
 
-Refer to the [Boost documentation](http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html) for details on how to configure Boost and build the required binaries, or install Boost using your system's package manager (e.g. apt-get or yum).
+Refer to the [Boost documentation](http://www.boost.org/doc/libs/1_46_1/more/getting_started/unix-variants.html) for details on how to configure Boost and build the required binaries, or install Boost using your system's package manager (e.g. apt-get or yum).
 
 `Download and Build the Boost Binaries`
 
