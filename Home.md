@@ -9,6 +9,7 @@ Welcome to the FREEDM wiki!
 ## Using Git
 * [[Using Git For Fun And Profit]] Gets you started with git
 * [[A General Git Work Flow]] A work flow that will cause very few heart-aches.
+* [Git Workflow Presentation](https://docs.google.com/presentation/d/1xkzZtB6TdljOmJN1C4SgU_VMdfKsSfza6E8jPOZHJsQ/edit) Stephen's presentation showing a good git workflow
 
 ## Compiling FREEDM
 * [[CMake Tutorial]] A guide to the compilation and configuration of the FREEDM DGI.
