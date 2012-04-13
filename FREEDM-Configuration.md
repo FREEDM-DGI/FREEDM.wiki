@@ -28,15 +28,15 @@ This tutorial assumes the FREEDM-DGI has already been downloaded. Obtain the cod
 
 # System Overview
 ## FREEDM Architecture
-The FREEDM Simulation Environment consists of five machines. Three linux machines run an instance of the DGI Agent known as the FREEDM/Broker code. One windows machine runs an instance of the PSCAD Simulation. One additional linux machine runs an instance of the Simulation Server known as the FREED/PSCAD-Interface code. This architecture is represented in the following diagram:
+The FREEDM Simulation Environment consists of at least 3 machines. Three linux machines run an instance of the DGI Agent known as the FREEDM/Broker code. For PSCAD, One windows machine runs an instance of the PSCAD Simulation and one additional linux machine runs an instance of the Simulation Server known as the FREED/PSCAD-Interface code. This architecture is represented in the following diagram:
 
 ![Simulation Environment](http://i.imgur.com/a4eiS.png)
+
+For RTDS based simulations, the DGI instead interact with a FPGA using the RTDS driver, which is selected at compile time. 
 
 The DGI Agents (Broker) communicate over an Ethernet connection that authenticates peers based on hostname. All Broker instances must use the same hostname list to prevent the system from entering a state where peers are unable to identify and communicate with each other.
 
 The PSCAD Simulation (Simulation) communicates over an Ethernet connection to the Simulation Server (Interface). Signals from the Simulation are tabulated at the Interface where they reside until a query is received from a Broker instance. All communication between the Broker and the Simulation occurs at the Interface; there is no direct socket connection from Broker to Simulation.
-
-At a minimum four machines, real or virtual, must be available to run the FREEDM-DGI. Each Broker instance must have its own machine; multiple instances of the DGI Agent on a single machine will be unable to communicate with each other. The Interface can reside either on one of the Broker machines or on its own machine, but use of a shared machine is unsupported. The Simulation must reside on a separate windows machine.
 
 ## System Requirements
 This section lists system requirements for the FREEDM-DGI. Because the FREEDM-DGI is a distributed system, not all requirements must be met on a single machine. Universal Requirements must be met on each machine, Broker Requirements must be met on machines that use the FREEDM/Broker branch of code, Interface Requirements must be met on machines that use the FREEDM/PSCAD-Interface branch of code, Simulation Requirements must be met on machines that run the PSCAD Simulation, and Fabric Requirements refer to an optional unsupported branch of code that manages the distributed systems through a single terminal. This tutorial will not cover the use of Fabric, which is discussed in more detail [here](https://github.com/scj7t4/FREEDM/wiki/Using-fabric).
@@ -80,44 +80,54 @@ This section gives an outline of the steps required to install a FREEDM-DGI comp
 
 **Changed from 1.0: The PosixBroker binary is now created in FREEDM/Broker and the generated config files are placed in FREEDM/Broker/config**
 
-    navigate to the base directory (FREEDM/Broker or FREEDM/PSCAD-Interface)
-    edit hostname.cfg
-    cmake CMakeLists.txt
+    navigate to the base directory (FREEDM/Broker)
+    cmake CMakeLists.txt -DUSE_DEVICE_(PSCAD|RTDS)=On
+    cp config/samples/freedm.cfg config/
+    cp config/samples/FPGA.xml config/
+    cp config/samples/logger.cfg config/
+    <Edit config files to your needs>
     make
-    navigate to where the binary was created (FREEDM/Broker or FREEDM/PSCAD-Interface/src)
-    run the executable (FREEDM/Broker/PosixBroker or FREEDM/PSCAD-Interface/src/driver)
+    navigate to where the binary was created (FREEDM/Broker)
+    run the executable (FREEDM/Broker/PosixBroker)
 
 # DGI Broker Installation
 ## Boost 1.46
 The recommended method to install Boost is through your system's package manager. In Ubuntu, install the package for libboost-all-dev of version 1.46.1 or newer. If a package is unavailable, refer to the [Boost documentation](http://www.boost.org/doc/libs/1_46_1/more/getting_started/unix-variants.html) on the manual installation procedure. [Section 1](http://www.boost.org/doc/libs/1_46_1/more/getting_started/unix-variants.html#get-boost) and [Section 5](http://www.boost.org/doc/libs/1_46_1/more/getting_started/unix-variants.html#prepare-to-use-a-boost-library-binary) are both relevant. For manual installations, remember to prepare binaries for the system requirements stated earlier, and remember to set the system path variable to include the Boost directory by adding `export BOOST_ROOT=/usr/local/boost/` to ~/.bashrc (assuming Boost is installed to that location).
 
-## hostname.cfg
-hostname.cfg is a simple file of the following format:
+## freedm.cfg
+freedm.cfg is the main configuration file for the FREEDM software. Configuration of this file is the hardest part of the installation procedure. This section should be well understood. A sample configuration file is available in FREEDM/Broker/config/samples and should be copied to FREEDM/Broker/config and modified.
 
-    PSCAD=
-    DGI-1=
-    DGI-2=
-    DGI-3=
+##Adding Peers
+Each add-host direction is an identifier for one of the linux machines running the DGI software in the FREEDM Simulation Environment. The client-host and client-port line identifies the hostname and port number of the machine running the simulation Interface (either PSCAD or RTDS).
 
-Configuration of this file is the hardest part of the installation procedure. This section should be well understood.
+The content of each add-host entry should be the hostname of a linux machine. The hostname that should be used is the result of the linux 'hostname' command. Therefore, for each linux machine involved in the simulation environment, run the 'hostname' command and record the result. These results should be placed in the freedm.cfg file like so:
 
-Each line of hostname.cfg is an identifier for one of the linux machines in the FREEDM Simulation Environment. The PSCAD line identifies the hostname and port number of the machine running the simulation Interface. Each DGI-# line identifies a single instance of the Broker. A line should never be omitted, and a new entry should never be added, without contacting Missouri S&T for further support.
+    add-host=hostname-result1:1870
+    add-host=hostname-result2:1870
+    add-host=hostname-result3:1870
 
-The content of each entry should be the hostname of a linux machine. The hostname that should be used is the result of the linux 'hostname' command. Therefore, for each linux machine involved in the simulation environment, run the 'hostname' command and record the result. Add the hostnames to the file as follows:
+The colon (:) is required and should have no extraneous characters before or after it. The number after the colon indicates the port number that will be used for that Interface / Broker instance. These port numbers can be changed, and they do not have to be identical.
 
-    PSCAD=hostname-result0:4000
-    DGI-1=hostname-result1:1870
-    DGI-2=hostname-result2:1870
-    DGI-3=hostname-result3:1870
+The client-host and client-port directives define the interfaces which the RTDS and PSCAD drivers connect to. Typically the same hostname is specified in each freedm.cfg but the port number is different for each machine. For further information, please see our directions for configuring PSCAD and RTDS. (LINK!)
 
-The colon (:) is required and should have no extraneous characters before or after it. The number after the colon indicates the port number that will be used for that Interface / Broker instance. These port numbers can be changed, and they do not have to be identical. The Broker hostnames can be inserted after any of the DGI-# identifiers, the order does not matter. The Interface hostname **must** be inserted after the PSCAD identifier.
+Editing freedm.cfg needs to be done on each machine. The add-host entries for a machine may contain itself without issue.
 
-Note that the PSCAD port number is misleading: the Interface will use N+1 port numbers, where N is the number of Broker instances, starting with the number entered into this file. For this example, the Interface machine will use ports 4000, 4001, 4002, and 4003. The first port number is dedicated to the PSCAD Simulation, and additional ports are used for each Broker instance. This is mentioned in case of unexpected port conflicts.
+##Defining Devices
+The add-device directive inserts a new device into a DGI's device pool. Devices can have a specified type that helps define their behavior in software. If the type is omitted, the device is assumed to be an SST:
 
-Once hostname.cfg has been modified, it should be copied to each of the linux machines. For Broker machines, it should be placed in FREEDM/Broker. For the Interface machine, it should be placed in FREEDM/PSCAD-Interface. Note that an empty version of hostname.cfg is already in these directories to indicate the format of the file and where the file should be placed. It is not recommended that multiple hostname.cfg files be typed by hand, as errors in this file would be bad.
+    add-device=SST2 #This device is an SST
+    add-device=BAT1:DRER #This device is a DRER
+
+The add-device directive should first specify be a globally unique identifier for a device. Optionally it may then have a colon and a type for that device.
+
+## Debug Output
+The verbose directive sets the global output level of the logger. We recommend a setting of 4 or 5 for this. Higher numbers can mean lots of output which can be overwhelming. In this version we offer a per-file logger for debugging purposes during development. The per file logger is configured in FREEDM/Broker/config/logger.cfg
 
 ## CMake and make
-Navigate to FREEDM/Broker and run the command `cmake CMakeLists.txt`. This will configure the Broker for compilation. Once CMake has finished, run the command `make` from the same directory, which will produce the PosixBroker executable in FREEDM/Broker/src. There are a large number of possible error messages that can be produced by CMake, which are covered in the remainder of this section. Errors are not expected to occur with make.
+
+Before running cmake you should decide if you intend to use the RTDS or PSCAD driver.
+
+Navigate to FREEDM/Broker and run the command `cmake . -DUSE_DEVICE_(RTDS|PSCAD)`. This will configure the Broker for compilation. Once CMake has finished, run the command `make` from the same directory, which will produce the PosixBroker executable in FREEDM/Broker/src. There are a large number of possible error messages that can be produced by CMake, which are covered in the remainder of this section. Errors are not expected to occur with make.
 
 ### Unable to find the requested Boost libraries.
     Unable to find the Boost header files.  Please set BOOST_ROOT to the root
