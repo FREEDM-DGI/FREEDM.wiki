@@ -1,7 +1,10 @@
 Welcome to the FREEDM wiki!
 
-## FREEDM v1.0
-* [[FREEDM Configuration]] This is the only tutorial to use for installation of FREEDM v1.0
+## FREEDM Current Release
+* [[FREEDM Configuration]] Tutorial for the current release
+
+## FREEDM Old Docs
+* [[FREEDM Configuration (1.0)]] This is the only tutorial to use for installation of FREEDM v1.0
 
 ## In Development
 * [[Keeping It Real Time]] Shows how the RT scheduler could work.
