@@ -1,13 +1,6 @@
 # FREEDM Configuration
 
-This tutorial covers the installation and use of the FREEDM-DGI. It contains the following sections:
-
-- **System Overview**: FREEDM-DGI architecture, system requirements, and an installation outline.
-- **DGI Broker Installation**: configuration and compilation of a single DGI agent.
-- **PSCAD Interface Installation**: configuration and compilation of the interface between DGI and PSCAD.
-- **PSCAD Simulation Configuration**: configuration of PSCAD to allow interaction with the simulation interface.
-- **Running a PSCAD Simulation**: startup order and expected simulation results.
-- **Obtaining Support**: contact information for installation questions.
+This tutorial covers the installation and use of the FREEDM-DGI.
 
 ## Download
 **[FREEDM DGI 1.1 Download](https://github.com/scj7t4/FREEDM/zipball/1.1.0)**
@@ -91,17 +84,17 @@ This section lists system requirements for the FREEDM-DGI. Because the FREEDM-DG
 ## Installation Outline
 This section gives an outline of the steps required to install a FREEDM-DGI component. It is meant to be used as a reference once the remainder of the tutorial has been understood:
 
-**Changed from 1.0: The PosixBroker binary is now created in FREEDM/Broker and the generated config files are placed in FREEDM/Broker/config**
+**Changed from 1.0: The PosixBroker binary is now created in FREEDM/Broker and all config files must be placed in FREEDM/Broker/config**
 
     navigate to the base directory (FREEDM/Broker)
-    cmake CMakeLists.txt -DUSE_DEVICE_(PSCAD|RTDS)=On
+    cmake CMakeLists.txt -DUSE_DEVICE_(PSCAD|RTDS)=On -DUSE_DEVICE_(RTDS|PSCAD)=Off
     cp config/samples/freedm.cfg config/
     cp config/samples/FPGA.xml config/
     cp config/samples/logger.cfg config/
     <Edit config files to your needs>
     make
     navigate to where the binary was created (FREEDM/Broker)
-    run the executable (FREEDM/Broker/PosixBroker)
+    run the executable (./PosixBroker)
 
 # DGI Broker Installation
 ## Boost 1.46
@@ -121,15 +114,15 @@ The content of each add-host entry should be the hostname of a linux machine. Th
 
 The colon (:) is required and should have no extraneous characters before or after it. The number after the colon indicates the port number that will be used for that Interface / Broker instance. These port numbers can be changed, and they do not have to be identical.
 
-The client-host and client-port directives define the interfaces which the RTDS and PSCAD drivers connect to. Typically the same hostname is specified in each freedm.cfg but the port number is different for each machine. For further information, please see our directions for configuring PSCAD and RTDS. (LINK!)
+The client-host and client-port directives define the interfaces which the RTDS and PSCAD drivers connect to. Typically the same hostname is specified in each freedm.cfg but the port number is different for each machine. For further information, please see our directions for configuring PSCAD and RTDS.
 
 Editing freedm.cfg needs to be done on each machine. The add-host entries for a machine may contain itself without issue.
 
 ##Defining Devices
 The add-device directive inserts a new device into a DGI's device pool. Devices can have a specified type that helps define their behavior in software. If the type is omitted, the device is assumed to be an SST:
 
-    add-device=SST2 #This device is an SST
-    add-device=BAT1:DRER #This device is a DRER
+    add-device=SST2 #This device is an SST named SST2
+    add-device=BAT1:DRER #This device is a DRER named BAT1
 
 The add-device directive should first specify be a globally unique identifier for a device. Optionally it may then have a colon and a type for that device.
 
