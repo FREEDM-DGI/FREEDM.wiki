@@ -24,3 +24,6 @@ To compile, turn USE_DEVICE_RTDS option on by either editing CMakeList.txt in th
 
 Compile with make afterwards.
 
+Common Errors:
+Broken Pipe:  This error occurs if the FPGA side is not running, or listening to the right port.
+It could also be caused by wrong "client-host" and "client-port" details in freedm.cfg file under the Broker/config directory.
