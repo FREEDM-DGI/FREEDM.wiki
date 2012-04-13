@@ -81,6 +81,7 @@ This section lists system requirements for the FREEDM-DGI. Because the FREEDM-DG
 - Python 2.7
 - SSH access
 
+# DGI Broker Installation
 ## Installation Outline
 This section gives an outline of the steps required to install a FREEDM-DGI component. It is meant to be used as a reference once the remainder of the tutorial has been understood:
 
@@ -96,7 +97,6 @@ This section gives an outline of the steps required to install a FREEDM-DGI comp
     navigate to where the binary was created (FREEDM/Broker)
     run the executable (./PosixBroker)
 
-# DGI Broker Installation
 ## Boost 1.46
 The recommended method to install Boost is through your system's package manager. In Ubuntu, install the package for libboost-all-dev of version 1.46.1 or newer. If a package is unavailable, refer to the [Boost documentation](http://www.boost.org/doc/libs/1_46_1/more/getting_started/unix-variants.html) on the manual installation procedure. [Section 1](http://www.boost.org/doc/libs/1_46_1/more/getting_started/unix-variants.html#get-boost) and [Section 5](http://www.boost.org/doc/libs/1_46_1/more/getting_started/unix-variants.html#prepare-to-use-a-boost-library-binary) are both relevant. For manual installations, remember to prepare binaries for the system requirements stated earlier, and remember to set the system path variable to include the Boost directory by adding `export BOOST_ROOT=/usr/local/boost/` to ~/.bashrc (assuming Boost is installed to that location).
 
