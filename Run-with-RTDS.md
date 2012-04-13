@@ -32,9 +32,10 @@ Caution: If you have compiled with the PSCAD option before, you must explicitly 
 
 Or, again, by turning it off in Broker/CMakeLists.txt and then running "cmake ."
 
+See the [[CMake-Tutorial]] for further assistance with CMake.
+
 # Common Errors
-Connection Refused:  This error occurs if the FPGA side is not running, or listening to the right port.
-It could also be caused by wrong "client-host" and "client-port" details in freedm.cfg file under the Broker/config directory.
 
+## Connection Refused 
 
-***
+This error occurs if the FPGA side is not running, or not listening on the right port. It could also be caused by incorrect "client-host" and "client-port" details in freedm.cfg.
