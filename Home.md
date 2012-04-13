@@ -3,6 +3,7 @@ Welcome to the FREEDM wiki!
 ## FREEDM Current Release
 * [[FREEDM Configuration]] Tutorial for the current release
 * [[Setting Up PSCAD]] Details how to use the PSCAD Driver
+* [[Run-with-RTDS]] Explains how to run FREEDM code using the RTDS simulation
 
 ## FREEDM Old Docs
 * [[FREEDM Configuration (1.0)]] This is the only tutorial to use for installation of FREEDM v1.0
@@ -26,4 +27,3 @@ Welcome to the FREEDM wiki!
 * [[Configuring FREEDM]] explains how to configure DGI over multiple computers
 * [[Using Fabric]] explains how to use Python's Fabric to launch DGI networks quickly
 * [[Code Formatting with Astyle]] explains how to use astyle to reformat your old code
-* [[Run-with-RTDS]] explains how to run FREEDM code using RTDS simulation
