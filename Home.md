@@ -2,6 +2,7 @@ Welcome to the FREEDM wiki!
 
 ## FREEDM Current Release
 * [[FREEDM Configuration]] Tutorial for the current release
+* [[Setting Up PSCAD]] Details how to use the PSCAD Driver
 
 ## FREEDM Old Docs
 * [[FREEDM Configuration (1.0)]] This is the only tutorial to use for installation of FREEDM v1.0
