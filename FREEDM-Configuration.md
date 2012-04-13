@@ -3,7 +3,7 @@
 
 Note that we've changed some of the organization of the project since the last release! Please re-read the document carefully to avoid any problems. We recommend you setup FREEDM 1.1.0 in a directory independent of the 1.0 release.
 
-This release includes an experimental driver for RTDS that no longer requires the CLineServer. At the time of release there are issues preventing its use at this time but it should be available in a supplementary release shortly. However, The PSCAD-Interface code remains unchanged since the last release and any interfacing solutions involving modifications to the PSCAD-Interface should still work (Your mileage may vary).
+This release includes an experimental driver for RTDS that no longer requires the CLineServer. However, if you run into issues, The PSCAD-Interface code remains unchanged since the last release and any interfacing solutions involving modifications to the PSCAD-Interface should still work (Your mileage may vary).
 
 ### What is new in this release
 * Stability Improvements for State Collection And Load Balancing
