@@ -1,13 +1,34 @@
 # FREEDM Configuration
+
+This tutorial covers the installation and use of the FREEDM-DGI. It contains the following sections:
+
+- **System Overview**: FREEDM-DGI architecture, system requirements, and an installation outline.
+- **DGI Broker Installation**: configuration and compilation of a single DGI agent.
+- **PSCAD Interface Installation**: configuration and compilation of the interface between DGI and PSCAD.
+- **PSCAD Simulation Configuration**: configuration of PSCAD to allow interaction with the simulation interface.
+- **Running a PSCAD Simulation**: startup order and expected simulation results.
+- **Obtaining Support**: contact information for installation questions.
+
 ## Before You Begin
 
-Note that we've changed some of the organization of the project since the last release! Please re-read the document carefully to avoid any problems. We recommend you setup FREEDM 1.1 in a directory independent of the 1.0 release.
+Note that we've changed some of the organization of the project since the last release. Please re-read this document carefully to avoid any problems. We recommend you setup FREEDM 1.1 in a directory independent of the 1.0 release.
 
-This release includes an experimental driver for RTDS that no longer requires the CLineServer. However, if you run into issues, the PSCAD-Interface code remains unchanged since the last release and any interfacing solutions involving modifications to the PSCAD-Interface should still work (Your mileage may vary).
+This release includes an experimental driver for RTDS that no longer requires the CLineServer. However, if you run into issues, the PSCAD-Interface code remains unchanged since the last release and any interfacing solutions involving modifications to the PSCAD-Interface should still work. (Your mileage may vary.)
 
-### Notice!
+## Download
+[FREEDM DGI 1.1 Download](https://github.com/scj7t4/FREEDM/zipball/1.1.0). 
 
-We've discovered an issue where Ubuntu machines are not able to compile FREEDM. If during compilation you get the error:
+Note that the **master branch is unsupported**. You should acquire FREEDM-DGI from the above link and nowhere else. If you choose to checkout the repository from github, be aware that the branch for FREEDM-DGI v1.1 is [release](https://github.com/scj7t4/FREEDM/tree/release), not master.
+
+## What is new in this release
+* Stability Improvements for State Collection and Load Balancing
+* Prototype Real-Time Round Robin Scheduling Service (See [[Keeping It Real-Time]] and [[Timer Settings in the Real time code]] for information on the scheduler and how to adjust the RT parameters)
+* Experimental RTDS Interface code
+* Enhanced debugging
+
+## Notice!
+
+Some machines require the -lpthread flag to compile FREEDM, whereas others require that this flag is not present. If during compilation you get this error:
 
     Linking CXX executable PosixBroker
     /usr/bin/ld: src/libbroker.a(GroupManagement.cpp.o): undefined reference to symbol 'pthread_mutexattr_settype@@GLIBC_2.2.5'
@@ -18,28 +39,7 @@ We've discovered an issue where Ubuntu machines are not able to compile FREEDM. 
     make[1]: *** [CMakeFiles/PosixBroker.dir/all] Error 2
     make: *** [all] Error 2
 
-Open the file CMakeList.txt, locate the line `set(COMMON_FLAGS "-g -lpthread")` and set it to `set(COMMON_FLAGS "-g")`
-
-### What is new in this release
-* Stability Improvements for State Collection And Load Balancing
-* Prototype Real-Time Round Robin Scheduling Service (See [[Keeping It Real-Time]] and [[Timer Settings in the Real time code]] for information on the scheduler and how to adjust the RT parameters)
-* Experimental RTDS Interface Code
-* More/Better device types and configuration options
-* Enhanced debugging!
-
-## Introduction
-This tutorial covers the installation and use of the FREEDM-DGI. It contains the following sections:
-
-- **System Overview** : FREEDM-DGI architecture, system requirements, and an installation outline.
-- **DGI Broker Installation** : configuration and compilation of a single DGI agent.
-- **PSCAD Interface Installation** : configuration and compilation of the interface between DGI and PSCAD.
-- **PSCAD Simulation Configuration** : configuration of PSCAD to allow interaction with the simulation interface.
-- **Running a PSCAD Simulation** : startup order and expected simulation results.
-- **Obtaining Support** : contact information for installation questions.
-
-This section has been updated on January 18th. The content of the ZIP is unchanged but the links may be different.
-
-This tutorial assumes the FREEDM-DGI has already been downloaded. Obtain the code [here](https://github.com/scj7t4/FREEDM/zipball/1.1.0). Note that the **master branch is unsupported**. You should acquire FREEDM-DGI from the above link and nowhere else. If you choose to checkout the repository from github, be aware that the branch for FREEDM-DGI v1.1 is [release](https://github.com/scj7t4/FREEDM/tree/release) not master.
+ Open the file FREEDM/Broker/CMakeLists.txt, locate the line `set(COMMON_FLAGS "-g -lpthread")`, and change it to `set(COMMON_FLAGS "-g")`
 
 # System Overview
 ## FREEDM Architecture
