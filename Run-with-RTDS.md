@@ -13,7 +13,7 @@ Set “client-host” and “client-port” to specify the IP address and port n
 
 FPGA.xml lets the DGI know the specifics about the data going and coming from FPGA, such how many values there will be, what they represent and the order they will come in.  This allows the DGI to create local tables to hold the data.  The <state> section is for data coming from FPGA, and <command> section is for data going to the FPGA.
 
-The example FPGA.xml has four values each for both the `<state> and <command>` sections, corresponding to the four devices in the example freedm.cfg file.  Each value has an index, deviceID, and key.  deviceID needs to match the names of the devices used in freedm.cfg.  Key is the signal name, such as powerLevel, current, etc.  Devices are allowed to have multiple keys.  However, for the FREEDM 1.1 release, the only supported key type is powerLevel.
+The example FPGA.xml has four values each for both the `<state>` and `<command>` sections, corresponding to the four devices in the example freedm.cfg file.  Each value has an index, deviceID, and key.  deviceID needs to match the names of the devices used in freedm.cfg.  Key is the signal name, such as powerLevel, current, etc.  Devices are allowed to have multiple keys.  However, for the FREEDM 1.1 release, the only supported key type is powerLevel.
 
 # CMake
 
@@ -24,13 +24,13 @@ To compile:
     make clean
     make
 
-You might prefer to instead turn on USE_DEVICE_RTDS in Broker/CMakeLists.txt, after which you can simply run "cmake ."
+You might prefer to instead turn on USE_DEVICE_RTDS in Broker/CMakeLists.txt, after which you can simply run `cmake .` instead of `cmake . DUSE_DEVICE_RTDS=On`
 
 Caution: If you have compiled with the PSCAD option before, you must explicitly turn this off:
 
     cmake . DUSE_DEVICE_RTDS=On DUSE_DEVICE_PSCAD=Off
 
-Or, again, by turning it off in Broker/CMakeLists.txt and then running "cmake ."
+Or, again, by turning it off in Broker/CMakeLists.txt and then running `cmake .`
 
 See the [[CMake-Tutorial]] for further assistance with CMake.
 
