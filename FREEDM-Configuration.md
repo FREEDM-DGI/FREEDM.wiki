@@ -1,4 +1,4 @@
-
+# FREEDM Configuration
 ## Before You Begin
 
 Note that we've changed some of the organization of the project since the last release! Please re-read the document carefully to avoid any problems. We recommend you setup FREEDM 1.1.0 in a directory independent of the 1.0 release.
