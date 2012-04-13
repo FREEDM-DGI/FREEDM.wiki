@@ -1,5 +1,12 @@
 # PSCAD Interface Installation
-The Interface code has been designed to mirror the Broker code. Therefore, the installation procedure for the two components is identical. First obtain the required boost libraries and header files. Navigate to the Interface base directory at FREEDM/PSCAD-Interface. All commands should be executed from this base directory. Replace hostname.cfg with a version suited to the intended simulation environment. Run cmake on CMakeLists.txt. Run make. Refer to the section on Broker Installation for more detailed instructions and possible cmake errors.
+The Interface code has been designed to mimic the Broker code. Therefore, the installation procedure for the two components is identical. First obtain the required boost libraries and header files. Navigate to the Interface base directory at FREEDM/PSCAD-Interface. The PSCAD interface can be built by invoking
+
+    cmake .
+    make
+
+# Configuring FREEDM
+
+Make sure that your freedm.cfg's client-host directive is set to the computer which will be running the PSCAD-Interface server. The default port for the client-port directive is port 4000. However, each DGI will need to be assigned a unique port to connect to the PSCAD-Interface with. The simpliest way to do this is to have the first machine connect to port 4000, the second to 4001, and so on. Additionally verify the the device used in each FREEDM.cfg is a unique identifier for a single device in your simulation.
 
 # PSCAD Simulation Configuration
 Configuration of the PSCAD Simulation is the second hardest part of the installation procedure. The integration of PSCAD with TCP Sockets is difficult to debug. A number of common symptoms and possible solutions to internet connection issues with PSCAD are listed at the end of this section.
