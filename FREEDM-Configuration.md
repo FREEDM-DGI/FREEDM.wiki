@@ -9,19 +9,19 @@ This tutorial covers the installation and use of the FREEDM-DGI. It contains the
 - **Running a PSCAD Simulation**: startup order and expected simulation results.
 - **Obtaining Support**: contact information for installation questions.
 
+## Download
+**[FREEDM DGI 1.1 Download](https://github.com/scj7t4/FREEDM/zipball/1.1.0)**
+
+Note that the **master branch is unsupported**. You should acquire FREEDM-DGI from the above link and nowhere else. If you choose to checkout the repository from github, be aware that the branch for FREEDM-DGI v1.1 is [release](https://github.com/scj7t4/FREEDM/tree/release), not master.
+
 ## Before You Begin
 
 Note that we've changed some of the organization of the project since the last release. Please re-read this document carefully to avoid any problems. We recommend you setup FREEDM 1.1 in a directory independent of the 1.0 release.
 
 This release includes an experimental driver for RTDS that no longer requires the CLineServer. However, if you run into issues, the PSCAD-Interface code remains unchanged since the last release and any interfacing solutions involving modifications to the PSCAD-Interface should still work. (Your mileage may vary.)
 
-## Download
-**[FREEDM DGI 1.1 Download](https://github.com/scj7t4/FREEDM/zipball/1.1.0)**
-
-Note that the **master branch is unsupported**. You should acquire FREEDM-DGI from the above link and nowhere else. If you choose to checkout the repository from github, be aware that the branch for FREEDM-DGI v1.1 is [release](https://github.com/scj7t4/FREEDM/tree/release), not master.
-
-## What is new in this release
-* Stability Improvements for State Collection and Load Balancing
+## What's New in This Release
+* Stability improvements for State Collection and Load Balancing
 * Prototype Real-Time Round Robin Scheduling Service (See [[Keeping It Real-Time]] and [[Timer Settings in the Real time code]] for information on the scheduler and how to adjust the RT parameters)
 * Experimental RTDS Interface code
 * Enhanced debugging
