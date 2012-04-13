@@ -81,6 +81,7 @@ This section gives an outline of the steps required to install a FREEDM-DGI comp
 **Changed from 1.0: The PosixBroker binary is now created in FREEDM/Broker and the generated config files are placed in FREEDM/Broker/config**
 
     navigate to the base directory (FREEDM/Broker or FREEDM/PSCAD-Interface)
+    touch config/logger.cfg
     edit hostname.cfg
     cmake CMakeLists.txt
     make
