@@ -172,14 +172,9 @@ This error occurs if you run cmake in FREEDM/Broker and the hostname of the curr
 ### ERROR: This hostname _ does not match PSCAD
 This error occurs if you run cmake in FREEDM/PSCAD-Interface and the entry for PSCAD in hostname.cfg does not match the hostname of the machine running cmake. Change the PSCAD entry to reflect the hostname of the current machine, or run cmake on the machine with a hostname that corresponds to the PSCAD= entry.
 
-## later modifications
-If the hostname.cfg has to be changed to reflect a change in the simulation environment, rerun `cmake CMakeLists.txt` from the base directory. It is not necessary to rerun `make`. This should be done on each of the linux machines, including the Interface.
-
-If more extensive modifications are required, beyond the automatic configuration generation of cmake, manual modification of the files FREEDM/Broker/src/freedm.cfg FREEDM/PSCAD-Interface/src/simserv.cfg and FREEDM/PSCAD-Interface/src/simserv.xml is possible but unsupported. Some details on such modification are included in a separate [guide](https://github.com/scj7t4/FREEDM/wiki/Configuring-freedm). Note that cmake will always override these files, so custom modifications will be lost the next time cmake is invoked.
-
 # Configuring Device Drivers
 
-By this point you should have selected either PSCAD or RTDS for your device driving solution. Please continue from [[Run-with-RTDS]] or [[Setting Up PSCAD]] to continue.
+By this point you should have selected either PSCAD or RTDS for your device driving solution. Please continue from [[Run with RTDS]] or [[Setting Up PSCAD]] to continue.
 
 # Obtaining Support
 The FREEDM-DGI authors are not required to respond to personal requests for help via e-mail. If there is an issue with the installation or use of the FREEDM-DGI software, open an issue on the github issue tracker to receive support. The issue tracker can be located [here](https://github.com/scj7t4/FREEDM/issues). Direct e-mail communication with a FREEDM-DGI author may not be acknowledged and is discouraged. Use the issue tracker for maximum support.
