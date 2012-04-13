@@ -1,7 +1,7 @@
 This article provides a discussion on using various timer settings currently available in the code. To start with, three timer settings proved to be critical in order to avoid crashes running the code:
 
 **PHASE_DURATION** available in FREEDM/Broker/include/CBroker.hpp
-This setting determines the duration of each phase before a new phase is scheduled. It is currently set to 50 milliseconds. Extending this duration will not impact the expected result. However, the smaller it is set to, the less task each module gets to perform, resulting in hardly any useful activity of DGI. It is recommended to refer to the real time wiki at https://github.com/scj7t4/FREEDM/wiki/Keeping-It-Real-Time
+This setting determines the duration of each phase before a new phase is scheduled. It is currently set to 50 milliseconds. Extending this duration will not impact the expected result. However, the smaller it is set to, the less task each module gets to perform, resulting in hardly any useful activity of DGI. It is recommended to refer to the RT scheduler wiki at [[Keeping It Real Time]]. 
 
 
 **LOAD_TIMEOUT** available in FREEDM/Broker/src/lb/LoadBalance.hpp
