@@ -1,19 +1,24 @@
-Linking CXX executable PosixBroker
-/usr/bin/ld: src/libbroker.a(GroupManagement.cpp.o): undefined reference to symbol 'pthread_mutexattr_settype@@GLIBC_2.2.5'
-/usr/bin/ld: note: 'pthread_mutexattr_settype@@GLIBC_2.2.5' is defined in DSO /lib/x86_64-linux-gnu/libpthread.so.0 so try adding it to the linker command line
-/lib/x86_64-linux-gnu/libpthread.so.0: could not read symbols: Invalid operation
-collect2: ld returned 1 exit status
-make[2]: *** [PosixBroker] Error 1
-make[1]: *** [CMakeFiles/PosixBroker.dir/all] Error 2
-make: *** [all] Error 2
-
-
 # FREEDM Configuration
 ## Before You Begin
 
 Note that we've changed some of the organization of the project since the last release! Please re-read the document carefully to avoid any problems. We recommend you setup FREEDM 1.1.0 in a directory independent of the 1.0 release.
 
 This release includes an experimental driver for RTDS that no longer requires the CLineServer. However, if you run into issues, The PSCAD-Interface code remains unchanged since the last release and any interfacing solutions involving modifications to the PSCAD-Interface should still work (Your mileage may vary).
+
+### Notice!
+
+We've discovered an issue where Ubuntu machines are not able to compile FREEDM. If during compilation you get the error:
+
+    Linking CXX executable PosixBroker
+    /usr/bin/ld: src/libbroker.a(GroupManagement.cpp.o): undefined reference to symbol   'pthread_mutexattr_settype@@GLIBC_2.2.5'
+    /usr/bin/ld: note: 'pthread_mutexattr_settype@@GLIBC_2.2.5' is defined in DSO /lib/x86_64-linux-gnu/libpthread.so.0 so try adding it to the linker command line
+    /lib/x86_64-linux-gnu/libpthread.so.0: could not read symbols: Invalid operation
+    collect2: ld returned 1 exit status
+    make[2]: *** [PosixBroker] Error 1
+    make[1]: *** [CMakeFiles/PosixBroker.dir/all] Error 2
+    make: *** [all] Error 2
+
+Open the file CMakeList.txt, locate the line `set(COMMON_FLAGS "-g -lpthread")` and set it to `set(COMMON_FLAGS "-g")`
 
 ### What is new in this release
 * Stability Improvements for State Collection And Load Balancing
