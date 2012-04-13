@@ -27,6 +27,6 @@ Compile with make afterwards.
 Caution: if you have compiled with the PSCAD option before, you have to remove CMakeCache.txt and then do a new cmake.  Simply redo cmake itself with RTDS on will not generate the right makefile for the rtds option. 
 
 Common Errors:
-Broken Pipe:  This error occurs if the FPGA side is not running, or listening to the right port.
+Connection Refused:  This error occurs if the FPGA side is not running, or listening to the right port.
 It could also be caused by wrong "client-host" and "client-port" details in freedm.cfg file under the Broker/config directory.
 
