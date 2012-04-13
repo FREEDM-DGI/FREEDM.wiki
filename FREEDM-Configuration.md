@@ -10,7 +10,7 @@ This release includes an experimental driver for RTDS that no longer requires th
 We've discovered an issue where Ubuntu machines are not able to compile FREEDM. If during compilation you get the error:
 
     Linking CXX executable PosixBroker
-    /usr/bin/ld: src/libbroker.a(GroupManagement.cpp.o): undefined reference to symbol   'pthread_mutexattr_settype@@GLIBC_2.2.5'
+    /usr/bin/ld: src/libbroker.a(GroupManagement.cpp.o): undefined reference to symbol 'pthread_mutexattr_settype@@GLIBC_2.2.5'
     /usr/bin/ld: note: 'pthread_mutexattr_settype@@GLIBC_2.2.5' is defined in DSO /lib/x86_64-linux-gnu/libpthread.so.0 so try adding it to the linker command line
     /lib/x86_64-linux-gnu/libpthread.so.0: could not read symbols: Invalid operation
     collect2: ld returned 1 exit status
