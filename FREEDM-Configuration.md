@@ -16,7 +16,7 @@ Note that we've changed some of the organization of the project since the last r
 This release includes an experimental driver for RTDS that no longer requires the CLineServer. However, if you run into issues, the PSCAD-Interface code remains unchanged since the last release and any interfacing solutions involving modifications to the PSCAD-Interface should still work. (Your mileage may vary.)
 
 ## Download
-[FREEDM DGI 1.1 Download](https://github.com/scj7t4/FREEDM/zipball/1.1.0). 
+**[FREEDM DGI 1.1 Download](https://github.com/scj7t4/FREEDM/zipball/1.1.0)**
 
 Note that the **master branch is unsupported**. You should acquire FREEDM-DGI from the above link and nowhere else. If you choose to checkout the repository from github, be aware that the branch for FREEDM-DGI v1.1 is [release](https://github.com/scj7t4/FREEDM/tree/release), not master.
 
