@@ -1,9 +1,9 @@
 # FREEDM Configuration
 ## Before You Begin
 
-Note that we've changed some of the organization of the project since the last release! Please re-read the document carefully to avoid any problems. We recommend you setup FREEDM 1.1.0 in a directory independent of the 1.0 release.
+Note that we've changed some of the organization of the project since the last release! Please re-read the document carefully to avoid any problems. We recommend you setup FREEDM 1.1 in a directory independent of the 1.0 release.
 
-This release includes an experimental driver for RTDS that no longer requires the CLineServer. However, if you run into issues, The PSCAD-Interface code remains unchanged since the last release and any interfacing solutions involving modifications to the PSCAD-Interface should still work (Your mileage may vary).
+This release includes an experimental driver for RTDS that no longer requires the CLineServer. However, if you run into issues, the PSCAD-Interface code remains unchanged since the last release and any interfacing solutions involving modifications to the PSCAD-Interface should still work (Your mileage may vary).
 
 ### Notice!
 
