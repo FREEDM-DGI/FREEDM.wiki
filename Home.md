@@ -8,6 +8,7 @@ Welcome to the FREEDM wiki!
 
 ## In Development
 * [[Keeping It Real Time]] Shows how the RT scheduler could work.
+* [[Timer Settings In The Real Time Code]] A note about use of timers. 
 
 ## Using Git
 * [[Using Git For Fun And Profit]] Gets you started with git
