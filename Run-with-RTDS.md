@@ -1,7 +1,7 @@
 How to run FREEDM code when communicating with RTDS
 
 
-In the Broker/src/samples directory, there are three example configuration files.  
+In the Broker/config/samples directory, there are three example configuration files.  
 
 freedm.cfg is for configure the whole DGI, such as what peer DGIs to link to and what devices it needs to create.  UUIDs are auto generated, so don’t worry about that.
 
@@ -10,7 +10,7 @@ add-device=gendev0:DRER    “gendev0” is the device id, and DRER is the devic
 
 “client-host” and “client-port” specifies the ip address and port number of the FPGA this DGI is connecting to.  
 
-“xml” gives the name of the file that specifies the data structure used for the communication between DGI and FPGA.  In our example, we created a file and named it FPGA.xml
+“fpga-message” gives the name of the file that specifies the data structure used for the communication between DGI and FPGA.  In our example, we created a file and named it FPGA.xml
 
 FPGA.xml lets the DGI know the specifics about the data going and coming from FPGA, such how many values there will be, what they represent and what's the order, so DGI can create local tables to hold the data.  <State> section is for data coming from FPGA, and <command> section is for data going to FPGA.  
 
@@ -18,7 +18,7 @@ The example FPGA.xml has 4 values each for <state> and <command>.  Each value ha
 
 Do not worry about the third file, network.xml for now.
 
-Create your own versions of freedm.cfg file and a FPGA.xml file in your Broker/src folder.
+Create your own versions of freedm.cfg file and a FPGA.xml file in your Broker/config folder.
 
 To compile, turn USE_DEVICE_RTDS option on by either editing CMakeList.txt in the Broker directory (change option USE_DEVICE_RTDS to ON), or through the command line at compile time by typing "cmake . USE_DEVICE_RTDS = ON".
 
