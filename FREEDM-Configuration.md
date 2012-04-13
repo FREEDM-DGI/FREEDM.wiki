@@ -71,12 +71,14 @@ This section lists system requirements for the FREEDM-DGI. Because the FREEDM-DG
 ## Installation Outline
 This section gives an outline of the steps required to install a FREEDM-DGI component. It is meant to be used as a reference once the remainder of the tutorial has been understood:
 
+**Changed from 1.0: The PosixBroker binary is now created in FREEDM/Broker and the generated config files are placed in FREEDM/Broker/config**
+
     navigate to the base directory (FREEDM/Broker or FREEDM/PSCAD-Interface)
     edit hostname.cfg
     cmake CMakeLists.txt
     make
-    navigate to the src directory (FREEDM/Broker/src or FREEDM/PSCAD-Interface/src)
-    run the executable (FREEDM/Broker/src/PosixBroker or FREEDM/PSCAD-Interface/src/driver)
+    navigate to where the binary was created (FREEDM/Broker or FREEDM/PSCAD-Interface/src)
+    run the executable (FREEDM/Broker/PosixBroker or FREEDM/PSCAD-Interface/src/driver)
 
 # DGI Broker Installation
 ## Boost 1.46
