@@ -179,7 +179,7 @@ If more extensive modifications are required, beyond the automatic configuration
 
 # Configuring Device Drivers
 
-By this point you should have selected either PSCAD or RTDS for your device driving solution. Please continue from [[Setting Up RTDS]] or [[Setting Up PSCAD]] to continue.
+By this point you should have selected either PSCAD or RTDS for your device driving solution. Please continue from [[Run-with-RTDS]] or [[Setting Up PSCAD]] to continue.
 
 # Obtaining Support
 The FREEDM-DGI authors are not required to respond to personal requests for help via e-mail. If there is an issue with the installation or use of the FREEDM-DGI software, open an issue on the github issue tracker to receive support. The issue tracker can be located [here](https://github.com/scj7t4/FREEDM/issues). Direct e-mail communication with a FREEDM-DGI author may not be acknowledged and is discouraged. Use the issue tracker for maximum support.
