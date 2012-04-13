@@ -3,7 +3,14 @@
 
 Note that we've changed some of the organization of the project since the last release! Please re-read the document carefully to avoid any problems. We recommend you setup FREEDM 1.1.0 in a directory independent of the 1.0 release.
 
-This release includes an experimental driver for RTDS that no longer requires the CLineServer. At the time of release there are issues preventing its use at this time but it should be available in a supplementary release shortly.
+This release includes an experimental driver for RTDS that no longer requires the CLineServer. At the time of release there are issues preventing its use at this time but it should be available in a supplementary release shortly. However, The PSCAD-Interface code remains unchanged since the last release and any interfacing solutions involving modifications to the PSCAD-Interface should still work (Your mileage may vary).
+
+### What is new in this release
+* Stability Improvements for State Collection And Load Balancing
+* Prototype Real-Time Round Robin Scheduling Service (See [[Keeping It Real-Time]] and [[Timer Settings in the Real time code]] for information on the scheduler and how to adjust the RT parameters)
+* Experimental RTDS Interface Code
+* More/Better device types and configuration options
+* Enhanced debugging!
 
 ## Introduction
 This tutorial covers the installation and use of the FREEDM-DGI. It contains the following sections:
