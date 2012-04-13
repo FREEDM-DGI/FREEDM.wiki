@@ -28,7 +28,7 @@ At a minimum three machines (and an FPGA), real or virtual, must be available to
 ## FREEDM Architecture (PSCAD)
 The FREEDM Simulation Environment consists of five machines. Three linux machines run an instance of the DGI Agent known as the FREEDM/Broker code. One windows machine runs an instance of the PSCAD Simulation. One additional linux machine runs an instance of the Simulation Server known as the FREED/PSCAD-Interface code. This architecture is represented in the following diagram:
 
-![Simulation Environment](http://i.imgur.com/a4eiS.png)
+![Simulation Environment (PSCAD)](http://i.imgur.com/a4eiS.png)
 
 The DGI Agents (Broker) communicate over an Ethernet connection that authenticates peers based on hostname. All Broker instances must use the same hostname list to prevent the system from entering a state where peers are unable to identify and communicate with each other.
 
@@ -60,7 +60,7 @@ This section lists system requirements for the FREEDM-DGI. Because the FREEDM-DG
   - Boost.Thread
   - Boost.ProgramOptions
 
-### Simulation Requirements:
+### Simulation Requirements (PSCAD):
 
 - PSCAD V4.4 Educational Edition
 - GFortran Compiler
@@ -80,8 +80,8 @@ This section gives an outline of the steps required to install a FREEDM-DGI comp
     edit hostname.cfg
     cmake CMakeLists.txt
     make
-    navigate to the src directory (FREEDM/Broker/src or FREEDM/PSCAD-Interface/src)
-    run the executable (FREEDM/Broker/src/PosixBroker or FREEDM/PSCAD-Interface/src/driver)
+    navigate to the binary (FREEDM/Broker or FREEDM/PSCAD-Interface/src (:wPSCAD))
+    run the executable (FREEDM/Broker/PosixBroker or FREEDM/PSCAD-Interface/src/driver (PSCAD))
 
 # DGI Broker Installation
 ## Boost 1.46
