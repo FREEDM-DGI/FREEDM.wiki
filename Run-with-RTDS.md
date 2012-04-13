@@ -24,15 +24,9 @@ To compile:
     make clean
     make
 
-You might prefer to instead turn on USE_DEVICE_RTDS in Broker/CMakeLists.txt, after which you can simply run `cmake .` instead of `cmake . DUSE_DEVICE_RTDS=On`
-
 Caution: If you have compiled with the PSCAD option before, you must explicitly turn this off:
 
     cmake . DUSE_DEVICE_RTDS=On DUSE_DEVICE_PSCAD=Off
-
-Or, again, by turning it off in Broker/CMakeLists.txt and then running `cmake .`
-
-See the [[CMake-Tutorial]] for further assistance with CMake.
 
 # Common Errors
 
