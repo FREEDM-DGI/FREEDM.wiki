@@ -1,3 +1,7 @@
+# Before You Begin
+
+Note that we've changed some of the organization of the project since the last release! Please re-read the document carefully to avoid any problems. We recommend you setup FREEDM 1.1.0 in a directory independent of the 1.0 release.
+
 This tutorial covers the installation and use of the FREEDM-DGI. It contains the following sections:
 
 - **System Overview** : FREEDM-DGI architecture, system requirements, and an installation outline.
@@ -9,10 +13,19 @@ This tutorial covers the installation and use of the FREEDM-DGI. It contains the
 
 This section has been updated on January 18th. The content of the ZIP is unchanged but the links may be different.
 
-This tutorial assumes the FREEDM-DGI has already been downloaded. Obtain the code [here](https://github.com/scj7t4/FREEDM/zipball/v1.0.0). Note that the **master branch is unsupported**. You should acquire FREEDM-DGI from the above link and nowhere else. If you choose to checkout the repository from github, be aware that the branch for FREEDM-DGI v1.0 is [release](https://github.com/scj7t4/FREEDM/tree/release) not master.
+This tutorial assumes the FREEDM-DGI has already been downloaded. Obtain the code [here](https://github.com/scj7t4/FREEDM/zipball/v1.1.0). Note that the **master branch is unsupported**. You should acquire FREEDM-DGI from the above link and nowhere else. If you choose to checkout the repository from github, be aware that the branch for FREEDM-DGI v1.1 is [release](https://github.com/scj7t4/FREEDM/tree/release) not master.
 
 # System Overview
-## FREEDM Architecture
+## FREEDM Architecture (RTDS)
+The FREEDM Simulation Environment consists of 3 Machines, an FPGA and an RTDS.  Three linux machines each run an instance of the DGI Agent known as the FREEDM/Broker code. In this release we have bundled our RTDS driver which eliminates the need for a "Simulation Server" for the RTDS deployment and instead interacts directly with the FPGA.
+
+The DGI Agents (Broker) communicate over an Ethernet connection that authenticates peers based on hostname. All Broker instances must use the same hostname list to prevent the system from entering a state where peers are unable to identify and communicate with each other.
+
+All agents communicate via Ethernet with an FPGA board which is responsible for multiplexing their responses into the FREEDM software. As with our PSCAD code, the Broker avoids directly communicating with the FPGA by the use of RTDS drivers which handle the communication channel.
+
+At a minimum three machines (and an FPGA), real or virtual, must be available to run the FREEDM-DGI. Each Broker instance must have its own machine; multiple instances of the DGI Agent on a single machine will be unable to communicate with each other. The Interface can reside either on one of the Broker machines or on its own machine, but use of a shared machine is unsupported.
+
+## FREEDM Architecture (PSCAD)
 The FREEDM Simulation Environment consists of five machines. Three linux machines run an instance of the DGI Agent known as the FREEDM/Broker code. One windows machine runs an instance of the PSCAD Simulation. One additional linux machine runs an instance of the Simulation Server known as the FREED/PSCAD-Interface code. This architecture is represented in the following diagram:
 
 ![Simulation Environment](http://i.imgur.com/a4eiS.png)
