@@ -1,21 +1,18 @@
-Welcome to the FREEDM wiki!
+Welcome to the FREEDM Wiki!
 
-## FREEDM Current Release
+## FREEDM 1.1 User Guide
 * [[FREEDM Configuration]] Tutorial for the current release
-* [[Setting Up PSCAD]] Details how to use the PSCAD Driver
-* [[Run-with-RTDS]] Explains how to run FREEDM code using the RTDS simulation
-
-## FREEDM Old Docs
-* [[FREEDM Configuration (1.0)]] This is the only tutorial to use for installation of FREEDM v1.0
+* [[Setting up PSCAD]] Details how to use the PSCAD Driver
+* [[Run with RTDS]] Explains how to run FREEDM code using the RTDS simulation
 
 ## In Development
-* [[Keeping It Real Time]] Shows how the RT scheduler could work.
-* [[Timer Settings In The Real Time Code]] A note about use of timers. 
+* [[Keeping it Real Time]] Shows how the real time scheduler could work.
+* [[Timer Settings in the Real Time Code]] A note about the use of timers. 
 
 ## Using Git
-* [[Using Git For Fun And Profit]] Gets you started with git
-* [[A General Git Work Flow]] A work flow that will cause very few heart-aches.
-* [Git Workflow Presentation](https://docs.google.com/presentation/d/1xkzZtB6TdljOmJN1C4SgU_VMdfKsSfza6E8jPOZHJsQ/edit) Stephen's presentation showing a good git workflow
+* [[Using Git for Fun and Profit]] Gets you started with git
+* [[A General Git Workflow]] A workflow that will cause very few heart-aches.
+* [Git Workflow Presentation](https://docs.google.com/presentation/d/1xkzZtB6TdljOmJN1C4SgU_VMdfKsSfza6E8jPOZHJsQ/edit) Stephen's presentation showing a good Git workflow.
 
 ## Compiling FREEDM
 * [[CMake Tutorial]] A guide to the compilation and configuration of the FREEDM DGI.
@@ -27,3 +24,6 @@ Welcome to the FREEDM wiki!
 * [[Configuring FREEDM]] explains how to configure DGI over multiple computers
 * [[Using Fabric]] explains how to use Python's Fabric to launch DGI networks quickly
 * [[Code Formatting with Astyle]] explains how to use astyle to reformat your old code
+
+## Old Docs
+* [[FREEDM Configuration (1.0)]] This is the only tutorial to use for installation of FREEDM v1.0
