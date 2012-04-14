@@ -1,4 +1,4 @@
-This page explains how to run FREEDM with the RTDS interface.  It assumes you're already familiar with the content of the main [FREEDM Configuration](https://github.com/scj7t4/FREEDM/wiki/FREEDM-Configuration) page.  Specifically, you should have already copied the configuration files from /Broker/config/samples up to /Broker/config.
+This page explains how to run FREEDM with the RTDS interface.  It assumes you're already familiar with the content of the main [FREEDM Configuration](https://github.com/scj7t4/FREEDM/wiki/FREEDM-Configuration) page.  Specifically, you should have already copied the configuration file examples from /Broker/config/samples up to /Broker/config.
 
 # freedm.cfg
 
