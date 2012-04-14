@@ -1,6 +1,6 @@
 Welcome to the FREEDM Wiki!
 
-## FREEDM 1.1 User Guide
+## FREEDM 1.1.0 User Guide
 * [[FREEDM Configuration]] Tutorial for the current release
 * [[Setting up PSCAD]] Details how to use the PSCAD Driver
 * [[Run with RTDS]] Explains how to run FREEDM code using the RTDS simulation
