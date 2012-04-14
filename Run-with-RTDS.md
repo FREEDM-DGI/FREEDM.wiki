@@ -28,6 +28,8 @@ Caution: If you have compiled with the PSCAD option before, you must explicitly 
 
     cmake . DUSE_DEVICE_RTDS=ON DUSE_DEVICE_PSCAD=OFF
 
+We do NOT recommend editing settings directly in CMakeLists.txt.
+
 # Common Errors
 
 ## Connection Refused 
