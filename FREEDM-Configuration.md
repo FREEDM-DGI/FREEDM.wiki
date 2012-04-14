@@ -5,7 +5,7 @@ This tutorial covers the installation and use of the FREEDM-DGI.
 ## Download
 **[FREEDM DGI 1.1.0 Download](https://github.com/scj7t4/FREEDM/zipball/1.1.0)**
 
-**The master branch is unsupported**. You should acquire FREEDM-DGI from the above link and nowhere else. If you choose to checkout the repository from github, be aware that the branch for FREEDM-DGI v1.1 is [release](https://github.com/scj7t4/FREEDM/tree/release), not master.
+**The master branch is unsupported**. You should acquire FREEDM-DGI from the above link and nowhere else. If you choose to checkout the repository from github, be aware that the branch for the above release is [release](https://github.com/scj7t4/FREEDM/tree/release), not master.
 
 Note that we've changed some of the organization of the project since the last release. Please re-read this document carefully to avoid any problems. We recommend you setup FREEDM 1.1 in a directory independent of the 1.0 release.
 
