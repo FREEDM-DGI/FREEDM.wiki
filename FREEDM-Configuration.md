@@ -34,11 +34,13 @@ Some machines require the -lpthread flag to compile FREEDM, whereas others requi
 
 # System Overview
 ## FREEDM Architecture
-The FREEDM Simulation Environment consists of at least three machines. Three linux machines run an instance of the DGI Agent known as the FREEDM/Broker code. For PSCAD, One windows machine runs an instance of the PSCAD Simulation and one additional linux machine runs an instance of the Simulation Server known as the FREED/PSCAD-Interface code. This architecture is represented in the following diagram:
+The FREEDM Simulation Environment consists of at least three machines. Three Linux machines run an instance of the DGI Agent known as the FREEDM/Broker code. For PSCAD, One Windows machine runs an instance of the PSCAD Simulation and one additional Linux machine runs an instance of the Simulation Server known as the FREED/PSCAD-Interface code. This architecture is represented in the following diagram:
 
 ![Simulation Environment](http://i.imgur.com/a4eiS.png)
 
-For RTDS based simulations, the DGI instead interact with a FPGA using the RTDS driver, which is selected at compile time. 
+Note that in FREEDM 1.1, ./PosixBroker must be invoked from FREEDM/Broker rather than FREEDM/Broker/src. 
+
+For RTDS based simulations, the DGI instead interacts with a FPGA using the RTDS driver, which is selected at compile time. 
 
 The DGI Agents (Broker) communicate over an Ethernet connection that authenticates peers based on hostname. All Broker instances must use the same hostname list to prevent the system from entering a state where peers are unable to identify and communicate with each other.
 
