@@ -20,13 +20,13 @@ The example FPGA.xml has four values each for both the `<state>` and `<command>`
 To compile:
 
     cd FREEDM/Broker
-    cmake . DUSE_DEVICE_RTDS=On
+    cmake . DUSE_DEVICE_RTDS=ON
     make clean
     make
 
 Caution: If you have compiled with the PSCAD option before, you must explicitly turn this off:
 
-    cmake . DUSE_DEVICE_RTDS=On DUSE_DEVICE_PSCAD=Off
+    cmake . DUSE_DEVICE_RTDS=ON DUSE_DEVICE_PSCAD=OFF
 
 # Common Errors
 
