@@ -2,7 +2,7 @@ If you're doing any significant amount of development on FREEDM, then you're pro
 
 # Multicore Compilation
 
-This is by far the best way to speed up FREEDM compilation. My computer builds FREEDM after a `make clean` in 1m49s using GCC 4.6.2. But you can tell your makefile to utilize a higher number of cores using the `-j` argument. For example, my computer has four cores, so I run `make -j4` instead of simply `make` and FREEDM compiles in just 52s, which is coincidentally 52% faster. There is no disadvantage at all to using this, so do so.
+This is by far the best way to speed up FREEDM compilation. My computer builds FREEDM after a `make clean` in 1m49s using GCC 4.6.2. But you can tell your makefile to utilize a higher number of cores using the `-j` argument. For example, my computer has four cores, so I run `make -j4` instead of simply `make` and FREEDM compiles in just 52s, which is coincidentally 52% faster. There is no disadvantage at all to using this, so unless you're using a single core computer, do so.
 
 # Clang
 
