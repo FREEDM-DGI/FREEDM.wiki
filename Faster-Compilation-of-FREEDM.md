@@ -1,0 +1,11 @@
+If you're doing any significant amount of development on FREEDM, then you're probably starting to get annoyed with how long it takes to compile the project. Certainly you've spent a fair bit of time just waiting around while it compiles. Fortunately, CMake only compiles files if you've changed them or their dependencies, so after your first build compiling goes a lot faster (unless you run `make clean`). But it's still a slow process. This tutorial shows you how I cut my compilation time by 63%.
+
+# Multicore Compilation
+
+This is by far the best way to speed up FREEDM compilation. My computer builds FREEDM after a `make clean` in 1m49s using GCC 4.6.2. But you can tell your makefile to utilize a higher number of cores using the `j` argument. For example, my computer has four cores, so I run `make -j4` instead of simply `make` and FREEDM compiles in just 52s, which is coincidentally 52% faster. The only disadvantage of multicore compilation is that the CMake output will be a bit weird when it starts compiling four files at the same time, but who cares when it works twice as quickly. :-)
+
+# Clang
+
+Clang is an open source C++ compiler designed to be compatible with programs written for GCC. It also compiles FREEDM 23-25% faster than GCC (on my computer), and gives much more helpful error messages. (Perhaps better error messages are alone reason enough to try Clang!) The disadvantage of Clang in general is that it is not 100% compatible with all GNU C++ extensions, but since FREEDM's coding standards prohibit using these extensions (with `-Wall` and `-std=c++98`), the risk of compatibility issues is judged to be quite small - just make certain everything works on GCC before releasing to FSU.
+
+So you might consider installing Clang if provided by your system's package manager. Although CMake by default uses your system's default compiler to build projects, FREEDM now uses a CMake option that allows you to compile with Clang while leaving GCC as your default compiler. Simply build the CMake files with `cmake -DUSE_CLANG=ON`. On my computer, Clang 3.0 compiles FREEDM in 1m22s, compared to 1m49s on GCC 4.6.2.  Using `make -j4`, I am able to compile FREEDM in 40s, which is 63% faster than we started with. Yay!
