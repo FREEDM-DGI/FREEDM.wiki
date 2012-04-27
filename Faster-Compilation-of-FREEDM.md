@@ -1,4 +1,4 @@
-If you're doing any significant amount of development on FREEDM, then you're probably starting to get annoyed with how long it takes to compile the project. Certainly you've spent a fair bit of time just waiting around doing nothing while it compiles. Fortunately, CMake only compiles files if you've changed them or their dependencies, so after your first build compiling goes a lot faster (unless you run `make clean`). But it's still a slow process. This tutorial shows you how I cut my compilation time by 63%.
+If you're doing any significant amount of development on FREEDM, then you're probably starting to get annoyed with how long it takes to compile the project. Certainly you've spent a fair bit of time just waiting around doing nothing while it compiles. Fortunately, CMake only compiles files if you've changed them or their dependencies, so after your first build compiling goes a lot faster (unless you run `make clean`). But it's still a slow process. This tutorial shows you how I cut my compilation time from 1m49s down to just 40s.
 
 # Multicore Compilation
 
