@@ -16,6 +16,7 @@ Welcome to the FREEDM Wiki!
 
 ## Compiling FREEDM
 * [[CMake Tutorial]] A guide to the compilation and configuration of the FREEDM DGI.
+* [[Faster Compilation of FREEDM]] How to increase your compilation speed by 63%.
 
 ## Design Documentation & Tutorials
 * [Doxygen Documentation](http://scj7t4.github.com/FREEDM/index.html)
