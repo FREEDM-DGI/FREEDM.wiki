@@ -6,7 +6,7 @@ This is by far the best way to speed up FREEDM compilation. My computer builds F
 
 # Clang
 
-**Only if you're comfortable doing so**, consider installing Clang with your system's package manager.
+Consider installing Clang with your system's package manager. This is presented as an option, not a recommendation, and you should only do this if you are comfortable with doing so.
 
 Clang is an open source C++ compiler that compiles FREEDM 23-25% faster than GCC on my computer. Plus, it gives much more helpful error messages, which are alone reason enough to try it out! The disadvantage of Clang is that while it is designed to be compatible with _most_ GNU C++ extensions, it is not compatible with _all_ of them.  But since FREEDM's coding standards prohibit using _any_ of these extensions (with `-Wall` and `-std=c++98`), the risk of compatibility issues with FREEDM is judged to be quite small - just make certain everything works on GCC before releasing to FSU.
 
