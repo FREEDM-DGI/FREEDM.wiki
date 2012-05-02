@@ -12,6 +12,6 @@ Clang is an open source C++ compiler that compiles FREEDM 23-25% faster than GCC
 
 Although CMake uses your system's default compiler to build projects and your package manager probably did not change it, FREEDM now uses a CMake option that allows you to compile with Clang while leaving GCC as your default compiler. Simply build the CMake files with
 
-    cmake -DCLANG_FLAGS=ON -DGCC_FLAGS=OFF -DCMAKE_CXX_COMPILER="/usr/bin/clang++"
+    cmake -DCMAKE_CXX_COMPILER="/usr/bin/clang++"
 
 Using one core on my computer, Clang 3.0 compiles FREEDM in 1m22s, compared to 1m49s on GCC 4.6.2.  Using `make -j4`, I am able to compile FREEDM in 40s, which is 63% faster than the 1m49s we started with. Yay!
