@@ -1,20 +1,46 @@
+
+##  Algorithm in State Collection:
+State collection module is implemented based on chandy-lamport algorithm, which is used to collect consistent states of all participants in a distributed system. The algorithm works as following:
+* The initiator starts state collection by recording its own states and broadcasting a marker out to other peers. At the same time, the initiator starts recording messages from other peers until receiving marker back from other peers.
+* Upon receiving the marker for the first time, the peer records its own state, forwards marker to others (include initiator) and starts recording messages from other peers until receiving marker back from other peers.
+
+ 
+## Data Structure in State Collection:
+Marker: `std::pair<std::string, int>`. Marker is tracked by the local node’s UUID in addition to a locally incremented integer.
+Collected states: `multimap <Marker, ptree>`. Collected states use ptree structure and are recorded in multimap with marker’s version. Based on different types of states (gateway, channel message and so on), different states will be prepared as following way. Additional states can be expanded use the similar way.
+
+* //channel message
+* `m_state.put("sc.type", "Message");`
+* `m_state.put("sc.transit.value", VALUE);`
+* `m_state.put("sc.transit.source", SOURCE);`
+* `m_state.put("sc.transit.destin", DESTINATION);`
+
+* //gateway 
+* `m_state.put("sc.type", "gateway");`
+* `m_state.put("sc.gateway", VALUE);`
+* `m_state.put("sc.source", SOURCE);`
+
+## Functions in State Collection:
+* Initiate(): Initiator use this function to start a state collection by recording its own states and broadcasting marker out to all other peers. 
+* TakeSnapshot(): This function is used to save local state. Currently, the function is only implemented to read the gateway value for load balance module. As module requests additional state, corresponding TakeSnapshot function should be implemented.
+* SendStateBack(): This function indicates peer has completed its local state collection and is called by peer to send its collected states to the initiator.
+* HandleRead(): This function is called upon every incoming message. 
+* StateResponse(): This function is called after the initiator has received states from all other peers and has completed its local state collection. All collected states will be separated into different kinds of strings: for example, string for gateway value, string for channel message. 
+
+## State Collection Interface:
 State Collection is a passive process, which won’t be started until receiving some special messages from other modules. It communicates with other modules through message passing.
-
 The message should be created with contents of “request”, UUID of the node and module sending the request.
-For example, if Load Balancing (lb) module tries to call State Collection (sc) for the gateway value, a message will be prepared like following:
+For example, if Load Balancing (lb) module tries to call State Collection (SC) for the gateway value, a message will be prepared like following:
 
-* freedm::broker::CMessage m_;
-* m_.m_submessages.put("sc", "request");
-* m_.m_submessages.put("sc.source", GetUUID());
-* m_.m_submessages.put("sc.module", "lb");
+* ` m_cs.m_submessages.put("sc", "request");`
+* ` m_cs.m_submessages.put("sc.source", GetUUID());`
+* ` m_cs.m_submessages.put("sc.module", "lb");`
 
-Upon receiving such message, State Collection will start collecting states (gateway value) from all nodes: a function called StateResponse() will be called with a timer. When the timer expires, a message with collected states will be sent to the requested module.
+Upon receiving such message, State Collection will start collecting states from all nodes. After completing state collection, collected states will be categorized into state string and transit string sending back to the requested module.
+* ` m_.m_submessages.put(module, "CollectedState");`
+* ` m_.m_submessages.put("CollectedState.gateway", gateWayValues_.str());`
+* `m_.m_submessages.put("CollectedState.intransit", transitValues_.str());`
 
-* freedm::broker::CMessage m;
-* m_.m_submessages.put(module, "gateway");
-* m_.m_submessages.put("gateway", state_string);
-
-state_string save gateway values separated by comma in a string.
 
 
 
