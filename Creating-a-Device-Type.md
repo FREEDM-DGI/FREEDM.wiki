@@ -17,10 +17,10 @@ Each device type is a C++ class that resides in its own header and its own imple
 first step is to define the class inside of a header file.  For the example class CDeviceExample:
 
 1. Create a new header file Broker/include/device/types/CDeviceExample.hpp
-1. Define a class CDeviceExample that inherits from IDevice through public virtual inheritance
-1. Place the CDeviceExample class inside of the freedm::broker::device namespace
-1. Declare a typedef to boost::shared_ptr<CDeviceExample> with the identifier Pointer
-1. Declare a constructor that takes a const Identifier and a IPhysicalAdapter::Pointer
+1. Define a class CDeviceExample that inherits from public virtual IDevice
+1. Place the CDeviceExample class inside namespace freedm::broker::device
+1. Declare the public typedef boost::shared_ptr\<CDeviceExample\> Pointer
+1. Declare the constructor CDeviceExample(const Identifier, IPhysicalAdapter::Pointer)
 1. Redefine IDevice::Get and IDevice::Set to the private section of the class
 1. Declare accessors and mutators for each signal associated with the new device
 
@@ -70,3 +70,30 @@ represents the content of Broker/include/device/types/CDeviceExample.hpp:
     } // namespace freedm
 
     #endif
+
+**Requirements:**
+* The header file must be inside the folder Broker/include/device/types/
+
+The automatic code generation (Broker/src/device/DeviceRegistrationGenerator.cpp) uses the content
+of this file to determine the devices that should be included in the code base.  If the header is
+placed in a different folder, it will not be registered as a device type.
+
+* The filename of the header must be identical to the class name
+
+The automatic code generation (Broker/src/device/DeviceRegistrationGenerator.cpp) uses the filename
+to instantiate templated code.  If the filename differs from the class name, the generated code will
+attempt to use a type that has not been defined for a template parameter.  This will cause a number
+of weird compile errors.
+
+* The header must use the extension .hpp
+
+The automatic code generation (Broker/src/device/DeviceRegistrationGenerator.cpp) removes the last
+four characters from the filename to remove its extension.  It does not use a more intelligent method,
+although one is planned for a future release, and will remove the wrong amount of characters if the
+extension is not four characters long (such as .hpp).
+
+* The typedef for Pointer must be declared in the public space of the class
+
+The devices are stored as boost::share_ptr in CPhysicalDeviceManager and large portions of the code
+will refer to CDeviceExample::Pointer when working with instances of the class.  If the typedef is
+omitted, there will be a large number of compile errors.
