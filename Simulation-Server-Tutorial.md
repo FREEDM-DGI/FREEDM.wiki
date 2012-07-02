@@ -1,5 +1,94 @@
 This line is needed for the first heading to appear.
 
+# How-To: Write the Device Specification
+The XML specification file follows a strict format:
+
+    <root>
+        <adapter type="TYPE" port="PORT">
+            <state>
+                <entry index="INDEX">
+                    <device>DEVICE</device>
+                    <signal>SIGNAL</signal>
+                    <value>VALUE</value>
+                </entry>
+            </state>
+            <command>
+                <entry index="INDEX">
+                    <device>DEVICE</device>
+                    <signal>SIGNAL</signal>
+                    <value>VALUE</value>
+                </entry>
+            </command>
+        </adapter>
+    </root>
+
+Each adapter must be specified under the <root> tag and be provided with a type and a port.
+The port number must be unique and refers to the port the TCP server will listen to for
+client connections.  The type specifies the type of adapter to create and in the current
+build can be either "simulation", "pscad", or "rtds".  "simulation" refers to an adapter
+that communicates with the PSCAD power simulation, "pscad" refers to an adapter to a DGI
+instance with DUSE_PSCAD_DEVICE=ON, and "rtds" refers to an adapter to a DGI instance with
+DUSE_RTDS_DEVICE=ON.
+
+There is no hard limit on the number of adapters that can be specified.  There is also
+no limit on how many instances of a specific adapter type can be specified.  It is possible,
+for example, to create twelve different simulation adapters that communicate with twelve
+concurrent PSCAD power simulations.  The variables from all simulations will be stored
+together into a single state table.
+
+Each adapter also follows a strict format:
+
+            <state>
+                <entry index="INDEX">
+                    <device>DEVICE</device>
+                    <signal>SIGNAL</signal>
+                    <value>VALUE</value>
+                </entry>
+            </state>
+            <command>
+                <entry index="INDEX">
+                    <device>DEVICE</device>
+                    <signal>SIGNAL</signal>
+                    <value>VALUE</value>
+                </entry>
+            </command>
+
+The "state" tag specifies the variables read from the state table.  Regardless of the
+adapter, the state table always refers to a physical meter reading.  This reading may be
+either a simulated value (PSCAD) or an actual physical device.  The "command" tag specifies
+the variables read from the command table.  This table also refers to power settings sent
+by software to control the operation of some physical device. It is not possible to omit
+either tag, and neither tag can be empty.
+
+Each entry for a state or command table has the same format:
+
+                <entry index="INDEX">
+                    <device>DEVICE</device>
+                    <signal>SIGNAL</signal>
+                    <value>VALUE</value>
+                </entry>
+
+The index refers to the index of the data if it were sent as a byte stream of data.  Even
+if the adapter does not send and receive byte streams, a valid index must be specified.
+The index must begin with 1 and contain unique, consecutive integers.
+
+The <device> and <signal> tags are both required and generate a unique identifier for an
+entry in the device table.  If two entries are in the same table (state or command) and
+have the same <device> and <signal> pair, even if they are in different adapters, they refer
+to the same memory location.
+
+The <value> tag is optional and specifies an initial value for the <device> and <signal> pair.
+This value will be set in the device table when memory is allocated for the device signal.  If
+the same device signal is specified in multiple entries, the value only needs to be specified
+once.  It does not matter where the value is specified.  A value can also be specified multiple
+times without error, so long as all of the <value> tags contain the same numeric value.  If a
+device signal does not have an initial value, the <value> tag can be omitted.
+
+Note that a device signal must be specified in each adapter that uses it.  This means there will
+be a large number of duplicate <device> <signal> pairs in the specification.  Spend time when
+writing the device specification file to make sure all of these duplicate entries have the same
+spelling, as otherwise the device table will have an inconsistent state.
+
 # Simulation Server Architecture
 The following diagram illustrates the simulation server classes and their relationships:
 
@@ -81,3 +170,21 @@ Note that these constructors handle client connection, client termination, and d
 The adapter instance only needs to use the provided protected member variables to manipulate the
 device tables according to the message passing protocol it implements.  Refer to the implemented
 adapter instances for example implementations.  CAdapterSimulation is the easiest to follow.
+
+Once an adapter class has been created, it must be added to the ReadXML() function in PosixMain.
+The if...else if...else block should be extended to include an additional case for the new adapter.
+If the CAdapterInstance class above should use the identifier "instance" in the XML specification,
+then the following code should be added:
+
+    else if( type == "instance" )
+    {
+        adapter.reset( new adapter::CAdapterInstance(port,child.second) );
+    }
+    else
+    {
+        throw std::logic_error("Unknown Adapter Type");
+    }
+
+This change will create and store a new CAdapterInstance when the XML specification lists the type
+of an adapter as "instance".  No other changes need to be made to integrate a new adapter instance
+with the simulation server.
