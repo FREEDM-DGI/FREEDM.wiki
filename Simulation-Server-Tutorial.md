@@ -1,1 +1,54 @@
-placeholder
+# Simulation Server Architecture
+The following diagram illustrates the simulation server classes and their relationships:
+
+![Simulation Server Architecture](http://i.imgur.com/zVoBL.png)
+
+The simulation server consists of a set of two device tables known as the state table and
+the device table.  The state table stores state variables received from a power simulation
+or some physical hardware, while the command table stores cyber commands received from the
+DGI.  These tables are instances of the SDeviceTable structure shown at the top of the
+architectural diagram.
+
+The device tables are shared across the power hardware and all instances of the DGI nodes.
+Because of this, each table has an associated mutex used to ensure mutual exclusion.  These
+mutex are encapsulated inside of the CTableReadLock and CTableWriteLock classes.  Ownership
+of an instance of either of these classes guarantees shared read access or unique write
+access to a device table.
+
+The lock objects are distributed to other classes through the CTableManager multiton.  The
+table manager stores the device tables and has public member functions which obtain read
+and write locks on behalf of another function.  Because the table manager is a multiton,
+its member functions can be accessed anywhere in the simulation server code base.
+
+The class returned by the table manager member functions is an instance of a CTableLock.
+The table lock is a templated class instantiated on either CTableReadLock or CTableWriteLock.
+A templated lock class is used to prevent the duplicate code that would be produced if each
+lock type needed to implement its own member functions.  It provides a set of functions that
+can be used to manipulate the device table without allowing mutual exclusion to be violated.
+
+These classes comprise the orange portion of the architectural diagram and are related to
+the storage and access of data throughout the simulation server without violation of mutual
+exclusion.  The green portion of the diagram allows external code to access the data stored
+in the device tables.  A set of adapters are defined for external access, where an adapter
+defines a message passing protocol used to communicate with the simulation server.
+
+The CAdapter base class handles the XML specification details for concrete adapter instances.
+It reads the XML entries for each adapter and modifies the device tables to store the variables
+specified by the XML file.  Although instances of CAdapter objects can be created, they do not
+define a message passing protocol and cannot be used in a meaningful way.
+
+The concrete adapter instances are CAdapterSimulation, CAdapterPscad, and CAdapterRtds.  Each of
+these classes defines a HandleConnection() function that uses a TCP socket to communicate with
+an external application.  CAdapterSimulation refers to the PSCAD / RTDS power simulation, while
+the other two adapter classes refer to communication protocols used by the DGI.
+
+IServer implements the TCPv4 server used by the concrete adapter instances.  It is a virtual base
+class that handles a single client connection at a time.  Each client is sent to the pure virtual
+HandleConnection() function defined by the adapter instances.
+
+All external code, whether from the physical hardware or the cyber software, resides in the blue
+portion of the diagram.  It communicates with an adapter instance through the IServer base class,
+obtains a CTableLock from the CTableManager over one of the device tables, and somehow manipulates
+the data stored in the table.
+
+# How-To: Create a new Adapter
