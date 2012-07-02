@@ -1,3 +1,5 @@
+This line is needed for the first heading to appear.
+
 # Simulation Server Architecture
 The following diagram illustrates the simulation server classes and their relationships:
 
@@ -52,3 +54,30 @@ obtains a CTableLock from the CTableManager over one of the device tables, and s
 the data stored in the table.
 
 # How-To: Create a new Adapter
+An adapter class must have the following structure:
+
+    class CAdapterInstance : public IServer, public CAdapter
+    {
+    public:
+        CAdapterInstance(unsigned short port, const boost::property_tree::ptree & tree)
+            : IServer(port), CAdapter(tree) {}
+    private:
+        virtual void HandleConnection();
+    };
+
+The IServer constructor will provide protected member variables m_socket and m_id.  m_id stores
+the port number and can be used as a unique identifier for the adapter instance in debug output.
+m_socket stores a client connection which is guaranteed to be an open socket connection to some
+external entity at the start of any call to HandleConnection().  m_socket can be used inside of
+the handle connection function to receive data from and send data to the external client.
+
+The CAdapter constructor will provide the protected members m_StateDetails and m_CommandDetails.
+These members store the XML device specification if the adapter needs to demux byte streams sent
+by the client.  Index i of m_StateDetails will give the device signal name of the data specified
+in the ith index of the state variable specification.  The same holds for m_CommandDetails and
+the command specification.
+
+Note that these constructors handle client connection, client termination, and data allocation.
+The adapter instance only needs to use the provided protected member variables to manipulate the
+device tables according to the message passing protocol it implements.  Refer to the implemented
+adapter instances for example implementations.  CAdapterSimulation is the easiest to follow.
