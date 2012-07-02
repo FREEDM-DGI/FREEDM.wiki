@@ -90,10 +90,60 @@ of weird compile errors.
 The automatic code generation (Broker/src/device/DeviceRegistrationGenerator.cpp) removes the last
 four characters from the filename to remove its extension.  It does not use a more intelligent method,
 although one is planned for a future release, and will remove the wrong amount of characters if the
-extension is not four characters long (such as .hpp).
+extension is not four characters long.
 
 * The typedef for Pointer must be declared in the public space of the class
 
 The devices are stored as boost::share_ptr in CPhysicalDeviceManager and large portions of the code
 will refer to CDeviceExample::Pointer when working with instances of the class.  If the typedef is
 omitted, there will be a large number of compile errors.
+
+# Write the Source File
+The source file should be placed in Broker/src/device/types/ to be consistent with the directory
+structure used for the other device types.  For the example class CDeviceExample:
+
+1. Create a new source file Broker/src/device/types/CDeviceExample.hpp
+1. Place the content of the file in the namespace freedm::broker::device
+1. Use an initialization list to call IDevice(const Identifier, IPhysicalDeviceAdapter::Pointer)
+1. Use IDevice::Get("signalName") to implement each accessor function
+1. Use IDevice::Set("signalName", double) to implement each mutator
+
+The following code represents the content of Broker/src/device/types/CDeviceExample.cpp:
+
+    // Broker/src/device/types/CDeviceExample.cpp
+
+    // the full path is required for compilation
+    #include "device/types/CDeviceExample.hpp"
+
+    namespace freedm {
+    namespace broker {
+    namespace device {
+
+    // the constructor should call its base class constructor in an initialization list
+    CDeviceExample::CDeviceExample(const Identifier device, IPhysicalAdapter::Pointer adapter)
+        : IDevice(device,adapter)
+    {
+        // empty
+    }
+
+    // an empty virtual destructor is good practice
+    CDeviceExample::~CDeviceExample()
+    {
+        // empty
+    }
+
+    // the accessor should call IDevice::Get with the string identifier for its signal name
+    SettingValue CDeviceExample::GetReadable() const
+    {
+        return Get("Readable");
+    }
+
+    // the mutator should call IDevice::Set with the string identifier for its signal name
+    void CDeviceExample::SetWritable(SettingValue value)
+    {
+        Set("Writable", value);
+    }
+
+    } // namespace device
+    } // namespace broker
+    } // namespace freedm
