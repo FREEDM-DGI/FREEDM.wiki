@@ -22,7 +22,7 @@ The XML specification file follows a strict format:
         </adapter>
     </root>
 
-Each adapter must be specified under the <root> tag and be provided with a type and a port.
+Each adapter must be specified under the "root" tag and be provided with a type and a port.
 The port number must be unique and refers to the port the TCP server will listen to for
 client connections.  The type specifies the type of adapter to create and in the current
 build can be either "simulation", "pscad", or "rtds".  "simulation" refers to an adapter
@@ -72,12 +72,12 @@ The index refers to the index of the data if it were sent as a byte stream of da
 if the adapter does not send and receive byte streams, a valid index must be specified.
 The index must begin with 1 and contain unique, consecutive integers.
 
-The <device> and <signal> tags are both required and generate a unique identifier for an
+The "device" and "signal" tags are both required and generate a unique identifier for an
 entry in the device table.  If two entries are in the same table (state or command) and
-have the same <device> and <signal> pair, even if they are in different adapters, they refer
+have the same "device" and "signal" pair, even if they are in different adapters, they refer
 to the same memory location.
 
-The <value> tag is optional and specifies an initial value for the <device> and <signal> pair.
+The "value" tag is optional and specifies an initial value for the "device" and "signal" pair.
 This value will be set in the device table when memory is allocated for the device signal.  If
 the same device signal is specified in multiple entries, the value only needs to be specified
 once.  It does not matter where the value is specified.  A value can also be specified multiple
@@ -85,7 +85,7 @@ times without error, so long as all of the <value> tags contain the same numeric
 device signal does not have an initial value, the <value> tag can be omitted.
 
 Note that a device signal must be specified in each adapter that uses it.  This means there will
-be a large number of duplicate <device> <signal> pairs in the specification.  Spend time when
+be a large number of duplicate "device" "signal" pairs in the specification.  Spend time when
 writing the device specification file to make sure all of these duplicate entries have the same
 spelling, as otherwise the device table will have an inconsistent state.
 
