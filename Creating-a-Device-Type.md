@@ -49,7 +49,7 @@ represents the content of Broker/include/device/types/CDeviceExample.hpp:
         typedef boost::shared_ptr<CDeviceExample> Pointer;
 
         // this constructor must exist for these exact parameters
-        CDeviceExample(const Identifier device, IPhysicalDeviceAdapter::Pointer adapter);
+        CDeviceExample(const Identifier device, IPhysicalAdapter::Pointer adapter);
 
         // a virtual destructor is a good idea
         virtual ~CDeviceExample();
@@ -184,3 +184,5 @@ been met, the string identifier will be the class name "Example" without the CDe
 is also the string that will be used in freedm.cfg to create new instances of the device.  No extra
 code must be included to make use of this short string identifier, it will be provided by the code
 generation when a clean instance of the code is compiled.
+
+# Test the Implementation
