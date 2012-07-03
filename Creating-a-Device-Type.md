@@ -1,11 +1,11 @@
 This tutorial will demonstrate how to create a new device class within the FREEDM-DGI code base.  To aid
 the explanation, the tutorial will detail an example implementation of a new device class with the name
-'CDeviceExample'.  Each section of the tutorial will outline how to perform a single step of the device
+`CDeviceExample`.  Each section of the tutorial will outline how to perform a single step of the device
 creation process.  Each section will also contain a list of requirements that must not be violated for
 integration of the device with the code base, and be concluded with the logic behind each requirement.
 
 **Fundamental Requirements:**
-* The device class name must have the prefix 'CDevice'.  Therefore, 'CExample' is an invalid class name.
+* The device class name must have the prefix `CDevice`.  Therefore, `CExample` is an invalid class name.
 
 The automatic code generation (Broker/src/device/DeviceRegistrationGenerator.cpp) assumes that each
 device type uses this prefix.  If this requirement is violated, the string identifier for the device
