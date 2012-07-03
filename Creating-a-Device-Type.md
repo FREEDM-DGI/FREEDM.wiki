@@ -108,6 +108,10 @@ structure used for the other device types.  For the example class CDeviceExample
 1. Use IDevice::Get("signalName") to implement each accessor function
 1. Use IDevice::Set("signalName", double) to implement each mutator
 
+The "signalName" in the IDevice::Get and IDevice::Set calls refers to the string identifier used
+by the simulation server in its XML specification file.  For instance, if the specification file
+contained an entry for \<device\>ExampleInstance\<\device\> \<signal\>Readable\<\signal\> in its
+\<state\> specification, then "Readable" would be the identifier for the the IDevice::Get function.
 The following code represents the content of Broker/src/device/types/CDeviceExample.cpp:
 
     // Broker/src/device/types/CDeviceExample.cpp
@@ -147,3 +151,36 @@ The following code represents the content of Broker/src/device/types/CDeviceExam
     } // namespace device
     } // namespace broker
     } // namespace freedm
+
+**Requirements:**
+
+* The include for the class header file must include the device/types/ prefix
+
+CMakeLists.txt does not include the device/types/ folder as part of its standard include path.
+If the device/types/ prefix is omitted, the compiler will not be able to locate the header as
+its outside of a standard include path.  This will result in a compile error.
+
+# Clean before Recompile
+The automatic code generation (Broker/src/device/DeviceRegistrationGenerator.cpp) does not have
+the correct dependencies when called during the make process.  Therefore, it does not regenerate
+code when changes are made to the device types.  It is necessary in the current version to run
+`make clean` after introduction of a new device type to force the code generation to run.
+
+1. Navigate to Broker/
+1. Run `make clean`
+1. Run `make`
+
+Failure to follow this process will result in runtime errors when the code fails to recognize the
+new device type.  The code will never recognize a new device type unless the `make clean` is run
+before the next make command.
+
+# Use the Device Type
+The device type can be used in templated function calls through its class name CDeviceExample.  A
+pointer to an instance of the device type can be obtained through CDeviceExample::Pointer.  This
+is the preferred method to use devices inside the FREEDM-DGI code.
+
+If the device name must be stored in a string, and the requirements outlined in the above steps have
+been met, the string identifier will be the class name "Example" without the CDevice prefix.  This
+is also the string that will be used in freedm.cfg to create new instances of the device.  No extra
+code must be included to make use of this short string identifier, it will be provided by the code
+generation when a clean instance of the code is compiled.
