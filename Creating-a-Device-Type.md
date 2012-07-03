@@ -160,7 +160,14 @@ CMakeLists.txt does not include the device/types/ folder as part of its standard
 If the device/types/ prefix is omitted, the compiler will not be able to locate the header as
 its outside of a standard include path.  This will result in a compile error.
 
-# Clean before Recompile
+# CMakeLists.txt and Compilation
+The current version of the code generation does not add the new device to the list of files that
+need to be compiled.  Therefore, CMakeLists.txt must be modified to include the new source file
+CDeviceExample.cpp before it will be compiled into the code base.
+
+1. Open Broker/src/CMakeLists.txt
+1. Add "device/types/CDeviceExample.cpp" to the set of source files
+
 The automatic code generation (Broker/src/device/DeviceRegistrationGenerator.cpp) does not have
 the correct dependencies when called during the make process.  Therefore, it does not regenerate
 code when changes are made to the device types.  It is necessary in the current version to run
