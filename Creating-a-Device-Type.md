@@ -150,6 +150,11 @@ following code represents the content of `Broker/src/device/types/CDeviceExample
     } // namespace freedm
 
 **Requirements:**
+* The source file must be inside the folder `Broker/src/device/types/`
+
+The file `Broker/src/device/CMakeLists.txt` searches the content of this directory to include new
+device types during compilation.  If the source is placed in a different folder, it will not be
+compiled with the rest of the FREEDM-DGI code base and result in link errors.
 
 * The include for the class header file must include the `device/types/` prefix
 
@@ -158,25 +163,17 @@ If the `device/types/` prefix is omitted, the compiler will not be able to locat
 its outside of a standard include path.  This will result in a compile error.
 
 # CMakeLists.txt and Compilation
-The current version of the code generation does not add the new device to the list of files that
-need to be compiled.  Therefore, CMakeLists.txt must be modified to include the new source file
-CDeviceExample.cpp before it will be compiled into the code base.
-
-1. Open `Broker/src/CMakeLists.txt`
-1. Add `device/types/CDeviceExample.cpp` to the set of source files
-
-The automatic code generation does not have the correct dependencies when called during the make
-process.  Therefore, it does not regenerate code when changes are made to the device types.  It
-is necessary in the current version to run `make clean` after introduction of a new device type
-to force the code generation to run.
+It is impossible for cmake to determine when a new device type has been added to the system.
+Therefore, without this next step, cmake will fail to detect the new device type and refuse to
+compile the new file `CDeviceExample.cpp`.
 
 1. Navigate to `Broker/`
-1. Run `make clean`
+1. Run `cmake .`
 1. Run `make`
 
 Failure to follow this process will result in runtime errors when the code fails to recognize the
-new device type.  The code will never recognize a new device type unless the `make clean` is run
-before the next make command.
+new device type.  The code will never recognize a new device type unless `cmake .` is run before
+the next make command.
 
 # Test the Implementation
 PosixMain can be modified to test the implementation of the new device class:
