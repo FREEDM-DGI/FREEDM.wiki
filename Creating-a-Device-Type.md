@@ -162,7 +162,7 @@ CMakeLists.txt does not include the `device/types/` folder as part of its standa
 If the `device/types/` prefix is omitted, the compiler will not be able to locate the header as
 its outside of a standard include path.  This will result in a compile error.
 
-# CMakeLists.txt and Compilation
+# CMake and Compilation
 It is impossible for cmake to determine when a new device type has been added to the system.
 Therefore, without this next step, cmake will fail to detect the new device type and refuse to
 compile the new file `CDeviceExample.cpp`.
