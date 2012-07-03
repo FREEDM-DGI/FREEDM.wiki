@@ -181,7 +181,20 @@ Failure to follow this process will result in runtime errors when the code fails
 new device type.  The code will never recognize a new device type unless the `make clean` is run
 before the next make command.
 
-# Use the Device Type
+# Test the Implementation
+PosixMain can be modified to test the implementation of the new device class:
+
+1. Open Broker/config/freedm.cfg
+1. Add the line `add-device=test:Example`
+1. Open Broker/src/PosixMain.cpp
+1. Locate the line `if (vm.count("add-device") > 0)`
+1. After this if...else... statement closes (not before!):
+1. Add the line `phyManager->GetDevicesOfType<device::CDeviceExample>().at(0)`
+1. Recompile the code and run `./PosixBroker`
+
+If the code compiles and runs, then the device class has been implemented.
+
+# Using the Device Type
 The device type can be used in templated function calls through its class name CDeviceExample.  A
 pointer to an instance of the device type can be obtained through CDeviceExample::Pointer.  This
 is the preferred method to use devices inside the FREEDM-DGI code.
@@ -191,6 +204,3 @@ been met, the string identifier will be the class name "Example" without the CDe
 is also the string that will be used in freedm.cfg to create new instances of the device.  No extra
 code must be included to make use of this short string identifier, it will be provided by the code
 generation when a clean instance of the code is compiled.
-
-# Test the Implementation
-1. Open 
