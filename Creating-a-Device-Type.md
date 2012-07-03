@@ -19,8 +19,7 @@ first step is to define the class inside of a header file.  For the example clas
 1. Create a new header file Broker/include/device/types/CDeviceExample.hpp
 1. Define a class CDeviceExample that inherits from public virtual IDevice
 1. Place the CDeviceExample class inside namespace freedm::broker::device
-1. Declare the public typedef boost::shared_ptr\<CDeviceExample\> Pointer
-1. Declare the constructor CDeviceExample(const Identifier, IPhysicalAdapter::Pointer)
+1. Declare the typedef and constructor in the example code below
 1. Redefine IDevice::Get and IDevice::Set to the private section of the class
 1. Declare accessors and mutators for each signal associated with the new device
 
@@ -104,7 +103,7 @@ structure used for the other device types.  For the example class CDeviceExample
 
 1. Create a new source file Broker/src/device/types/CDeviceExample.hpp
 1. Place the content of the file in the namespace freedm::broker::device
-1. Use an initialization list to call IDevice(const Identifier, IPhysicalDeviceAdapter::Pointer)
+1. Implement the constructor in the example code below
 1. Use IDevice::Get("signalName") to implement each accessor function
 1. Use IDevice::Set("signalName", double) to implement each mutator
 
