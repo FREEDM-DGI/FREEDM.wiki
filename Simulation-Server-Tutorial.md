@@ -91,8 +91,9 @@ spelling, as otherwise the device table will have an inconsistent state.
 
 Examples for both DUSE_DEVICE_RTDS (config/samples/rtds.xml) and DUSE_DEVICE_PSCAD (config/samples/pscad.xml)
 are provided in the PSCAD-Interface folder of the code.  These examples are configured for use with
-the slider simulation model and can be used without modification if the simulation does not change.
-Merely note the port numbers specified in these files and set the DGI configuration to be consistent.
+the [slider simulation model](https://github.com/scj7t4/FREEDM/downloads) and can be used without
+modification for this simulation file.  Merely note the port numbers specified in the XML files and
+change the DGI and PSCAD configurations to use those port numbers.
 
 # Simulation Server Architecture
 The following diagram illustrates the simulation server classes and their relationships:
