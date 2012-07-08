@@ -167,6 +167,18 @@ _storage_ and the `<device>` name that corresponds to the freedm.cfg modificatio
 the example, the device name would be _desd1_ given the unique identifier used in the previous
 section.  The `<value>` tag is optional and is not required for a DESD.
 
+The full XML entry will then resemble the format:
+
+    <entry index="NEXT_INDEX">
+        <device>desd1</device>
+        <signal>storage</signal>
+    </entry>
+
+where NEXT_INDEX is the next consecutive number within the adapter specification.  Note that
+this index is not used by the simulation server, but will be required when the simulation is
+modified and is used behind the scenes in the FREEDM-DGI implementation.  The XML specification
+can then be modified:
+
     <root>
     <adapter type = "simulation" port = "5000">
         <state>
@@ -223,3 +235,9 @@ section.  The `<value>` tag is optional and is not required for a DESD.
         </command>
     </adapter>
     </root>
+
+Note that a new entry for _desd1_ was added to both `<state>` and `<command>` of each adapter
+as per the explanation given above.  The index for each entry was set to be one greater than
+the index of the entry before it in the specification.  The actual index does not matter at
+this point, but indices must begin with 1 and must be consecutive.  This is sufficient to
+allow the simulation server to recognize the new DESD.
