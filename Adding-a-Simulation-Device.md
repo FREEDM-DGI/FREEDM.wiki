@@ -158,3 +158,68 @@ the DESD device must be sent to an instance of the FREEDM-DGI.  That means the a
 5001 associated with the DGI must also be modified to handle additional data.  It is always the
 case when adding a new device that at least two adapters must be modified, as the device data
 must pass from the simulation adapter through some FREEDM-DGI adapter.
+
+Recall that a DESD device has two signal names it recognizes: a "storage" that is read from the
+simulation state and a "storage" that is issued as a simulation command.  Therefore, to specify
+a new DESD, the specification must be modified to recognize a new `<state>` entry for _storage_
+as well as a new `<command>` entry for _storage_.  These entries will use the `<signal>` name
+_storage_ and the `<device>` name that corresponds to the freedm.cfg modifications above.  For
+the example, the device name would be _desd1_ given the unique identifier used in the previous
+section.  The `<value>` tag is optional and is not required for a DESD.
+
+    <root>
+    <adapter type = "simulation" port = "5000">
+        <state>
+            <entry index="1">
+                <device>sst</device>
+                <signal>gateway</signal>
+            </entry>
+            <entry index="2">
+                <device>fid77</device>
+                <signal>state</signal>
+                <value>1</value>
+            </entry>
+            <entry index="3">
+                <device>desd1</device>
+                <signal>storage</signal>
+            </entry> 
+        </state>
+        <command>
+            <entry index="1">
+                <device>sst</device>
+                <signal>gateway</signal>
+            </entry>
+           <entry index="2">
+                <device>desd1</device>
+                <signal>storage</signal>
+            </entry>
+        </command>
+    </adapter>
+    <adapter type="pscad" port="5001">
+        <state>
+            <entry index="1">
+                <device>sst</device>
+                <signal>gateway</signal>
+            </entry>
+            <entry index="2">
+                <device>fid77</device>
+                <signal>state</signal>
+                <value>1</value>
+            </entry>
+            <entry index="3">
+                <device>desd1</device>
+                <signal>storage</signal>
+            </entry> 
+        </state>
+        <command>
+            <entry index="1">
+                <device>sst</device>
+                <signal>gateway</signal>
+            </entry>
+            <entry index="2">
+                <device>desd1</device>
+                <signal>storage</signal>
+            </entry> 
+        </command>
+    </adapter>
+    </root>
