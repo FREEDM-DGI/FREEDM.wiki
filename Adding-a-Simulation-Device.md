@@ -42,3 +42,49 @@ Note that the accessor functions that call IDevice::Get(string) read the simulat
 while the mutator functions that call IDevice::Set(string,float) send a command to the
 simulation.  Although both of these functions use the same signal name of "storage", these
 are two different signals: one is an output, while the other is an input.
+
+# Add the Device to freedm.cfg
+The first step to add a new DESD is to have the FREEDM-DGI recognize the device.  A device
+is specified in *Broker/config/freedm.cfg* using the `add-device=name:Type` command.  An
+example of freedm.cfg might look like:
+
+    # Specify device name followed by ':' followed by device type.
+    add-device=sst:Sst
+    add-device=fid77:Fid
+    
+    # The address used by the DGIs for communication.
+    address=0.0.0.0
+    port=1870
+    
+    # Global verbosity. Higher is more output.
+    verbose=5
+
+This example specifies two devices: one named "sst" of type CDeviceSst and another named
+"fid77" of type CDeviceFid.  Note that the device type in this specification file is the
+portion of the class name after the prefix "CDevice": Sst for CDeviceSst and Fid for
+CDeviceFid.  This is true for all device types.  The device type for the DESD, of class
+CDeviceDesd, would then be *Desd*.
+
+To add the new DESD, another `add-device=name:Type` line must be added to this file.  The
+name can be any unique identifier.  This identifier must be unique across all instances of
+the FREEDM-DGI.  Therefore, if the system consists of three DGI nodes, and each DGI node has
+an Sst device, no other node could use the identifier "Sst".  To use the same identifier
+would mean that two instances of the DGI have access to the same simulation device.
+
+For this example, the identifier "desd1" will be used.  The configuration line should then
+be `add-device=desd1:Desd` to specify a new device of class CDeviceDesd identified by the
+string "desd1".  This results in the file:
+
+    # Specify device name followed by ':' followed by device type.
+    add-device=sst:Sst
+    add-device=fid77:Fid
+    add-device=desd1:Desd
+    
+    # The address used by the DGIs for communication.
+    address=0.0.0.0
+    port=1870
+    
+    # Global verbosity. Higher is more output.
+    verbose=5
+
+This change is sufficient to add the new device to the FREEDM-DGI.
