@@ -241,3 +241,5 @@ as per the explanation given above.  The index for each entry was set to be one 
 the index of the entry before it in the specification.  The actual index does not matter at
 this point, but indices must begin with 1 and must be consecutive.  This is sufficient to
 allow the simulation server to recognize the new DESD.
+
+# Add the Device to the PSCAD Simulation
