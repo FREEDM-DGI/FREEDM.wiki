@@ -88,3 +88,73 @@ string "desd1".  This results in the file:
     verbose=5
 
 This change is sufficient to add the new device to the FREEDM-DGI.
+
+# Add the Device to the Simulation Server
+The simulation server is the middle man between the PSCAD simulation and the FREEDM-DGI.
+Each device must be specified in the simulation server to allow communication between
+these two processes.  A detailed tutorial on configuration of the simulation server can
+be found on the wiki page [[Simulation Server Tutorial]].  This section will cover the
+bare essentials to add a new DESD.
+
+Configuration of the simulation server occurs in an XML specification file located in
+[PSCAD-Interface/config](https://github.com/scj7t4/FREEDM/tree/master/PSCAD-Interface/config).
+This file tends to be quite long and follows a strict format detailed on the wiki page
+linked above.  An example of the file might be:
+
+    <root>
+    <adapter type = "simulation" port = "5000">
+        <state>
+            <entry index="1">
+                <device>sst</device>
+                <signal>gateway</signal>
+            </entry>
+            <entry index="2">
+                <device>fid77</device>
+                <signal>state</signal>
+                <value>1</value>
+            </entry>
+        </state>
+        <command>
+            <entry index="1">
+                <device>sst</device>
+                <signal>gateway</signal>
+            </entry>
+        </command>
+    </adapter>
+    <adapter type="pscad" port="5001">
+        <state>
+            <entry index="1">
+                <device>sst</device>
+                <signal>gateway</signal>
+            </entry>
+            <entry index="2">
+                <device>fid77</device>
+                <signal>state</signal>
+                <value>1</value>
+            </entry>
+        </state>
+        <command>
+            <entry index="1">
+                <device>sst</device>
+                <signal>gateway</signal>
+            </entry>
+        </command>
+    </adapter>
+    </root>
+
+This XML specification corresponds to the freedm.cfg in the previous section.  It specifies
+that the simulation communicates with the server over port 5000 and sends a value for a device
+called "sst" and another device called "fid77".  The simulation receives commands for a single
+device called "sst".  The second adapter on port 5001 refers to an instance of the FREEDM-DGI.
+The specification of this adapter is identical to the previous, which means all of the data
+used by the simulation belongs to one DGI node.  The DGI adapter specifications will always
+be a subset of the simulation specification, although rarely a proper subset unless there is
+only one DGI node in the system.
+
+To add a new DESD to the simulation server, there are two steps to consider.  First, the data
+for the DESD device must pass through the PSCAD simulation adapter.  That means the adapter on
+port 5000 associated with the simulation must be modified to handle additional data.  Second,
+the DESD device must be sent to an instance of the FREEDM-DGI.  That means the adapter on port
+5001 associated with the DGI must also be modified to handle additional data.  It is always the
+case when adding a new device that at least two adapters must be modified, as the device data
+must pass from the simulation adapter through some FREEDM-DGI adapter.
