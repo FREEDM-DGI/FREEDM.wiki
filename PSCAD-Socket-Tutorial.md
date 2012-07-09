@@ -7,7 +7,7 @@ This section describes how to use the _pscad\_send_ component to send a new
 signal to the simulation server.  The _send_ component, as it shall henceforth
 be called, can be found on the main simulation page and should resemble:
 
-![send_component]()
+![send_component](http://i.imgur.com/o0auq.png)
 
 Older versions of the simulation do not have the _array merge_ component seen
 in this image.  This component is not required if the simulation sends less
@@ -18,7 +18,7 @@ steps that mention it in the tutorial.
 of the components already have 12 signals, skip to the bottom of this section.
 An example of a _data merge_ is shown below.
 
-![data_merge]()
+![data_merge](http://i.imgur.com/8M3FB.png)
 
 2. Double click the _data merge_ component to access its properties.
 3. Change `Number of input taps` to be one larger than the current value.
@@ -26,7 +26,7 @@ An example of a _data merge_ is shown below.
 5. Check that the _data merge_ component is still connected to its output wire.
 6. Double click on the _array merge_ component to access its properties.
 
-![array_merge]()
+![array_merge](http://i.imgur.com/cbFmS.png)
 
 7. Change `Number of Inputs (Total)` to be one larger than the current value.
 8. For the input port associated with the _data merge_ modified by the previous
@@ -36,7 +36,7 @@ to the _data merge_ connected to `input1`, then `Number of Inputs (Port 1)`
 must be incremented.
 9. Double click on the _send_ component to access its properties.
 
-![send_properties]()
+![send_properties](http://i.imgur.com/JBnAX.png)
 
 10. Change `Number of Inputs` to be one larger than the current value.
 
@@ -58,7 +58,7 @@ This section describes how to use the _pscad\_recv_ component to receive new
 data from the simulation server.  The _recv_ component, as it shall henceforth
 be called, can be found on the main simulation page and should resemble:
 
-![recv_component]()
+![recv_component](http://i.imgur.com/cFghc.png)
 
 Older versions of the simulation do not have the _array merge_ component seen
 in this image.  This component is not required if the simulation receives less
@@ -68,7 +68,7 @@ steps that mention it in the tutorial.
 1. Locate the set of _data tap_ components attached to the output of the _recv_
 component.  An example of a _data tap_ is shown below.
 
-![data_tap]()
+![data_tap](http://i.imgur.com/x314N.png)
 
 2. Copy a _data tap_ and attach it to the same output wire.
 3. Double click on the new _data tap_ to access its properties.
@@ -76,7 +76,7 @@ component.  An example of a _data tap_ is shown below.
 5. Attach the new signal to the new _data tap_ component.
 6. Double click on the _recv_ component to access its properties.
 
-![recv_properties]()
+![recv_properties](http://i.imgur.com/4wq7w.png)
 
 7. Change `Number of Outputs` to be one higher than its current value.
 8. Create a new constant to use for the initial value of the new signal.
