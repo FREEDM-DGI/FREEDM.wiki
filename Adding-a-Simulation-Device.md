@@ -245,38 +245,11 @@ allow the simulation server to recognize the new DESD.
 # Add the Device to the PSCAD Simulation
 The final step is to add the device to the PSCAD simulation.  Often this is the first step
 performed when adding a new device, and the order of this tutorial is reversed, but the order
-presented makes more sense when first introduced to the process.  Within the PSCAD simulation,
-there is a component with the name _PSCAD\_SEND_ associated with the `<state>` data and another
-component with the name _PSCAD\_RECV_ associated with the `<command>` data.
+presented makes more sense when first introduced to the process.  Refer to the wiki page
+[[PSCAD Socket Tutorial]] for details on how to add new simulation signals.
 
-![PSCAD Components](http://i.imgur.com/GX50z.png)
-
-These components may be attached to something called _ARRAY\_MERGE_ which makes the process of
-adding a new device more complicated.  If this is the case, refer to the next section of the
-tutorial.  Note that the _send_ component has two signals that refer to those specified in the
-simulation server `<state>` specification.  The _recv_ component has one signal that refers to
-the one specified in the `<command>` specification.  Intuitively, as the specification has been
-changed, the inputs and outputs of these components must be modified to adhere to the new device
-specification.
-
-The new DESD had one state signal.  The state signal must be added to the _send_ component.
-Double click on the _send_ component to access its properties:
-
-![PSCAD_SEND Properties](http://i.imgur.com/FBHUG.png)
-
-Change the `Number of Inputs` from 2 to 3 since an additional input will be added to the component.
-Click `OK` to save the changes.  Double click on the _data merge_ component connected to the _send_
-component to access its properties.  The data merge component is attached to the signal names used
-as inputs to _send_, and is shown in isolation below:
-
-![Data Merge Component](http://i.imgur.com/ueXtd.png)
-
-Change the `Number of input taps` from 2 to 3 using the dropbox.  This number must correspond to the
-`Number of Inputs` in the _send_ component.  The _data merge_ is used to combine all of the input
-signals into a single array that can be fed into the _send_ component.
-
-Create a new signal with the same name as the new DESD device in the simulation.  This tutorial
-assumes such a device has been added to the simulation, as modification of the simulation is beyond
-the scope of the tutorial.  Attach the new signal name to the new tap of the _data merge_:
-
-![yes](http://i.imgur.com/R5A9S.png)
+The DESD requires two signals according to its device class in the FREEDM-DGI.  Therefore,
+one signal must be added to _pscad\_send_ and one signal must be added to _pscad\_recv_.
+After the signals are added, the indices in the simulation server XML specification must
+be modified to refer to the index of the signal inside of PSCAD.  Inside of the simulation
+adapter, each entry should have the same index as it does within the PSCAD simulation.
