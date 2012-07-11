@@ -152,7 +152,7 @@ The following example illustrates the Load Balance (LB) calling State Collection
 ## State Diagram for State Collection:
 ### For the initiator node:
 
-![The initiator node state](http://i.imgur.com/lGgJG.jpg)
+![The initiator node state](http://i.imgur.com/FKMNd.jpg)
 
 ### For peer node:
 
