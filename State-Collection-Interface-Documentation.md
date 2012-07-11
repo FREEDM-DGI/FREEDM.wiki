@@ -104,11 +104,11 @@ The following example illustrates the Load Balance (LB) calling State Collection
 ### LB prepares message for requesting gateway:
 deviceType and valueType will be used as parameters sending to TakeSnapshot function :
 
-    m_cs.m_submessages.put("sc", "request");
+    m_sc.m_submessages.put("sc", "request");
     m_sc.m_submessages.put("sc.deviceType", "SST");
     m_sc.m_submessages.put("sc.valueType", "gateway");
-    m_cs.m_submessages.put("sc.source", GetUUID());
-    m_cs.m_submessages.put("sc.module", "lb");`
+    m_sc.m_submessages.put("sc.source", GetUUID());
+    m_sc.m_submessages.put("sc.module", "lb");`
 
 ### LB send request message to SC with error handling:
 
