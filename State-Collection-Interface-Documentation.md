@@ -32,14 +32,13 @@ Based on different types of states (gateway, channel message and so on), differe
 
     TakeSnapshot(std::string deviceType, std::string valueType)
     {
-    	   device::SettingValue PowerValue;
-	   //calling GetValue function in CPhysicalDeviceManger.cpp to obtain state     
-     //value of specific device
-    	   PowerValue = m_phyDevManager->GetValue(deviceType, valueType, &device::SumValues);
-	   //save local value into ptree m_curstate
-	   m_curstate.put("sc.type", valueType);
-	   m_curstate.put("sc.value", PowerValue);
-	   m_curstate.put("sc.source", GetUUID());
+        device::SettingValue PowerValue;
+	//calling GetValue function in CPhysicalDeviceManger.cpp to obtain state value of specific device
+    	PowerValue = m_phyDevManager->GetValue(deviceType, valueType, &device::SumValues);
+	//save local value into ptree m_curstate
+	m_curstate.put("sc.type", valueType);
+	m_curstate.put("sc.value", PowerValue);
+        m_curstate.put("sc.source", GetUUID());
     }
 
 Examples on different devices, those parameters are received from messages from other module requesting for specific device:  
