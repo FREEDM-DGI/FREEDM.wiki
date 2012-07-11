@@ -147,3 +147,13 @@ The following example illustrates the Load Balance (LB) calling State Collection
           Logger.Notice << "SC module returned intransit message: " << v.second.data() << std::endl;
     	}
     }
+
+
+## State Diagram for State Collection:
+### For the initiator node:
+
+![The initiator node state](http://i.imgur.com/lGgJG.jpg)
+
+### For peer node:
+
+![Peer Node State](http://i.imgur.com/lGgJG.jpg)
