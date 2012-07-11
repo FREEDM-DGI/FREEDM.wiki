@@ -30,6 +30,7 @@ Based on different types of states (gateway, channel message and so on), differe
 * Initiate(): The initiator use this function to start a state collection by recording its own states and broadcasting the marker out to all other peers. Currently, the initiator is the leader node chosen by the Group Management module. 
 * TakeSnapshot (deviceType, valueType): This function is used to save a local state. Given the type of the device (deviceType) and the type of the value (valueType), request state will be recorded. Currently, the function is only implemented to read the one value for a specific device.
 
+
     TakeSnapshot(std::string deviceType, std::string valueType)
     {
         device::SettingValue PowerValue;
@@ -113,13 +114,13 @@ deviceType and valueType will be used as parameters sending to TakeSnapshot func
     if (GetPeer(GetUUID()) != NULL)
     {
         try
-    	{
+        {
             GetPeer(GetUUID())->AsyncSend(m_sc);
-    	}
+        }
     	catch (boost::system::system_error& e)
-    	{
+        {
             Logger.Info << "Couldn't Send Message To Peer" << std::endl;
-    	}
+        }
     }
     else
     {
@@ -129,25 +130,25 @@ deviceType and valueType will be used as parameters sending to TakeSnapshot func
 ### Upon receiving such message in HandleRead(), State Collection will start by calling Initiate().  
 Each node will call Takesnapshot() to save its local gateway. Each peer node except the Initiator will call SendStateBack() to send collected state back to the initiator. After receiving all peers’ “Done” message, the initiator will call StateResponse() to categorized collected states into value string and transited value string sending back to the requested module - LB.
 
-     m_.m_submessages.put("lb",, "CollectedState");
-     if ("sc.type"==m_valueType)
-     	m_.m_submessages.add("CollectedState.state.value", stateValueString);
-     else if ("sc.type"=="transit message")
-	m_.m_submessages.add("CollectedState.intransit.value", transitValuesString);
+    m_.m_submessages.put("lb",, "CollectedState");
+    if ("sc.type"==m_valueType)
+        m_.m_submessages.add("CollectedState.state.value", stateValueString);
+    else if ("sc.type"=="transit message")
+        m_.m_submessages.add("CollectedState.intransit.value", transitValuesString);
 
 ### Upon receiving states back in HandleRead():
 LB can print out the states based on the type: 
 
     if(pt.get<std::string>("lb") == "CollectedState")    
     {	
-	foreach(ptree::value_type &v, pt.get_child("CollectedState.state"))
-	{
+        foreach(ptree::value_type &v, pt.get_child("CollectedState.state"))
+        {
             Logger.Notice << "SC module returned state values: " << v.second.data() << std::endl;
-    	}
-    	foreach(ptree::value_type &v, pt.get_child("CollectedState.intransit"))
-	{
+        }
+        foreach(ptree::value_type &v, pt.get_child("CollectedState.intransit"))
+        {
             Logger.Notice << "SC module returned intransit message: " << v.second.data() << std::endl;
-    	}
+        }
     }
 
 ## State Diagram for State Collection:
