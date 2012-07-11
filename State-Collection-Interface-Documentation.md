@@ -9,17 +9,18 @@ The following diagram illustrates the Chandy-Lamport algorithm working on three 
 
 ## Data Structure in State Collection:
 Marker: `std::pair<std::string, int>`. Marker is tracked by the local node’s UUID in addition to a locally incremented integer.
+
 Collected states: `multimap <Marker, ptree>`. Collected states use the ptree structure and are recorded in multimap with marker’s version. Ptree is a data structure in Boost that stores an arbitrarily deeply nested tree of values, indexed at each level by some key. Each node of the tree stores its own value, plus an ordered list of its subnodes and their keys. The tree allows easy access to any of its nodes by means of a path, which is a concatenation of multiple keys. 
 Based on different types of states (gateway, channel message and so on), different states will be prepared as ptree in the following way. 
 
-* //channel message
+//channel message
 * `m_state.put("sc.type", "Message");`
 * `m_state.put("sc.transit.value", VALUE);`
 * `m_state.put("sc.transit.source", SOURCE);`
 * `m_state.put("sc.transit.destin", DESTINATION);`
 
-* //TakeSnapshot()collects specific state for specific device by calling function in CPhysicalDeviceManager.cpp
-* //valueType could be gateway for SST, generation for DRER, storage for DESD, drain for LOAD and state for FID 
+//TakeSnapshot()collects specific state for specific device by calling function in CPhysicalDeviceManager.cpp
+//valueType could be gateway for SST, generation for DRER, storage for DESD, drain for LOAD and state for FID 
 * `m_state.put("sc.type", valueType);`
 * `m_state.put("sc.gateway", VALUE);`
 * `m_state.put("sc.source", SOURCE);`
