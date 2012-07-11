@@ -99,7 +99,8 @@ The following example illustrates the Load Balance (LB) calling State Collection
     #include "CLogger.hpp"
     #include <map>
 
-### LB prepares message for requesting gateway, deviceType and valueType will be used as parameters sending to TakeSnapshot function :
+### LB prepares message for requesting gateway:
+deviceType and valueType will be used as parameters sending to TakeSnapshot function :
 
     m_cs.m_submessages.put("sc", "request");
     m_sc.m_submessages.put("sc.deviceType", "SST");
@@ -111,21 +112,22 @@ The following example illustrates the Load Balance (LB) calling State Collection
 
     if (GetPeer(GetUUID()) != NULL)
     {
-    	try
+        try
     	{
-              GetPeer(GetUUID())->AsyncSend(m_sc);
+            GetPeer(GetUUID())->AsyncSend(m_sc);
     	}
     	catch (boost::system::system_error& e)
     	{
-              Logger.Info << "Couldn't Send Message To Peer" << std::endl;
+            Logger.Info << "Couldn't Send Message To Peer" << std::endl;
     	}
     }
     else
     {
-	Logger.Info << "Peer doesn't exist" << std::endl;
+        Logger.Info << "Peer doesn't exist" << std::endl;
     }
 
-### Upon receiving such message in HandleRead(), State Collection will start by calling Initiate().  Each node will call Takesnapshot() to save its local gateway. Each peer node except the Initiator will call SendStateBack() to send collected state back to the initiator. After receiving all peers’ “Done” message, the initiator will call StateResponse() to categorized collected states into value string and transited value string sending back to the requested module - LB.
+### Upon receiving such message in HandleRead(), State Collection will start by calling Initiate().  
+Each node will call Takesnapshot() to save its local gateway. Each peer node except the Initiator will call SendStateBack() to send collected state back to the initiator. After receiving all peers’ “Done” message, the initiator will call StateResponse() to categorized collected states into value string and transited value string sending back to the requested module - LB.
 
      m_.m_submessages.put("lb",, "CollectedState");
      if ("sc.type"==m_valueType)
@@ -133,20 +135,20 @@ The following example illustrates the Load Balance (LB) calling State Collection
      else if ("sc.type"=="transit message")
 	m_.m_submessages.add("CollectedState.intransit.value", transitValuesString);
 
-### Upon receiving states back in HandleRead(), LB can print out the states based on the type: 
+### Upon receiving states back in HandleRead():
+LB can print out the states based on the type: 
 
     if(pt.get<std::string>("lb") == "CollectedState")    
     {	
 	foreach(ptree::value_type &v, pt.get_child("CollectedState.state"))
 	{
-          Logger.Notice << "SC module returned state values: " << v.second.data() << std::endl;
+            Logger.Notice << "SC module returned state values: " << v.second.data() << std::endl;
     	}
     	foreach(ptree::value_type &v, pt.get_child("CollectedState.intransit"))
 	{
-          Logger.Notice << "SC module returned intransit message: " << v.second.data() << std::endl;
+            Logger.Notice << "SC module returned intransit message: " << v.second.data() << std::endl;
     	}
     }
-
 
 ## State Diagram for State Collection:
 ### For the initiator node:
