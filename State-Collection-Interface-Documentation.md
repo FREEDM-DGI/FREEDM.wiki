@@ -28,6 +28,18 @@ Based on different types of states (gateway, channel message and so on), differe
 * Initiate(): The initiator use this function to start a state collection by recording its own states and broadcasting the marker out to all other peers. Currently, the initiator is the leader node chosen by the Group Management module. 
 * TakeSnapshot (deviceType, valueType): This function is used to save a local state. Given the type of the device (deviceType) and the type of the value (valueType), request state will be recorded. Currently, the function is only implemented to read the one value for a specific device.
 
+    float CDeviceDesd::GetStorage() const
+    {
+        // the signal name is "storage"
+        return Get("storage");
+    }
+
+    void CDeviceDesd::StepStorage(float step)
+    {
+        // the signal name is "storage"
+        Set("storage", GetStorage() + step);
+    }
+
     TakeSnapshot(std::string deviceType, std::string valueType)
     {
     	   device::SettingValue PowerValue;
@@ -65,4 +77,3 @@ Upon receiving such message, State Collection will start collecting states from 
 * ` m_.m_submessages.put(module, "CollectedState");`
 * ` m_.m_submessages.put("CollectedState.gateway", gateWayValues_.str());`
 * `m_.m_submessages.put("CollectedState.intransit", transitValues_.str());`
-
