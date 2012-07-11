@@ -34,6 +34,12 @@ Based on different types of states (gateway, channel message and so on), differe
         return Get("storage");
     }
 
+    float CDeviceDesd::GetStorage() const
+    {
+        // the signal name is "storage"
+        return Get("storage");
+    }
+
     void CDeviceDesd::StepStorage(float step)
     {
         // the signal name is "storage"
