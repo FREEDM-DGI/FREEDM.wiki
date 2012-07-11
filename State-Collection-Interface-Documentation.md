@@ -14,32 +14,34 @@ Collected states: `multimap <Marker, ptree>`. Collected states use the ptree str
 Based on different types of states (gateway, channel message and so on), different states will be prepared as ptree in the following way. 
 
 //channel message
-* `m_state.put("sc.type", "Message");`
-* `m_state.put("sc.transit.value", VALUE);`
-* `m_state.put("sc.transit.source", SOURCE);`
-* `m_state.put("sc.transit.destin", DESTINATION);`
+
+    m_state.put("sc.type", "Message");
+    m_state.put("sc.transit.value", VALUE);
+    m_state.put("sc.transit.source", SOURCE);
+    m_state.put("sc.transit.destin", DESTINATION);
 
 //TakeSnapshot()collects specific state for specific device by calling function in CPhysicalDeviceManager.cpp. The valueType could be gateway for SST, generation for DRER, storage for DESD, drain for LOAD and state for FID 
-* `m_state.put("sc.type", valueType);`
-* `m_state.put("sc.gateway", VALUE);`
-* `m_state.put("sc.source", SOURCE);`
+
+    m_state.put("sc.type", valueType);
+    m_state.put("sc.gateway", VALUE);
+    m_state.put("sc.source", SOURCE);
 
 ## Functions in State Collection:
 * Initiate(): The initiator use this function to start a state collection by recording its own states and broadcasting the marker out to all other peers. Currently, the initiator is the leader node chosen by the Group Management module. 
 * TakeSnapshot (deviceType, valueType): This function is used to save a local state. Given the type of the device (deviceType) and the type of the value (valueType), request state will be recorded. Currently, the function is only implemented to read the one value for a specific device.
 
-TakeSnapshot(std::string deviceType, std::string valueType)
-{
-    device::SettingValue PowerValue;
-    //calling GetValue function in CPhysicalDeviceManger.cpp to obtain state value of specific device
-    PowerValue = m_phyDevManager->GetValue(deviceType, valueType, &device::SumValues);
-    //save local value into ptree m_curstate
-    m_curstate.put("sc.type", valueType);
-    m_curstate.put("sc.value", PowerValue);
-    m_curstate.put("sc.source", GetUUID());
-}
+    TakeSnapshot(std::string deviceType, std::string valueType)
+    {
+        device::SettingValue PowerValue;
+        //calling GetValue function in CPhysicalDeviceManger.cpp to obtain state value of specific device
+        PowerValue = m_phyDevManager->GetValue(deviceType, valueType, &device::SumValues);
+        //save local value into ptree m_curstate
+        m_curstate.put("sc.type", valueType);
+        m_curstate.put("sc.value", PowerValue);
+        m_curstate.put("sc.source", GetUUID());
+    }
 
-   Examples on different devices, those parameters are received from messages from other module requesting for specific device:  
+Examples on different devices, those parameters are received from messages from other module requesting for specific device:  
 
     TakeSnapshot("SST", "gateway");
     TakeSnapshot("DRER", "generation");
@@ -47,18 +49,59 @@ TakeSnapshot(std::string deviceType, std::string valueType)
     TakeSnapshot("LOAD", "drain");
     TakeSnapshot("FID", "state");
 
-* SendStateBack(): This function indicates peer has completed its local state collection and is called by peer to send its collected states to the initiator.
-* HandleRead(): This function is called upon every incoming message. 
-* StateResponse(): This function is called after the initiator has received states from all other peers and has completed its local state collection. All collected states will be separated into different kinds of strings: for example, string for gateway value, string for channel message. 
+* SendStateBack(): This function indicates any node except the initiator has completed its local state collection and is called to send its collected states to the initiator.
+* HandleRead(): This function is called upon every incoming message.  
+* StateResponse(): This function is called after the initiator has received states from all other peers and has completed its local state collection. All collected states will be separated into different kinds of strings: for example, string for gateway value, string for channel message.  
 
 ## State Collection Interface:
-State Collection is a passive process, which won’t be started until receiving some special messages from other modules. It communicates with other modules through message passing.
-The message should be created with contents of “request”, UUID of the node and module sending the request.
-For example, if Load Balancing (lb) module tries to call State Collection (SC) for the gateway value, a message will be prepared like following:
+State Collection is a passive process that won’t be started until it receives a message from other modules. It communicates with other modules through message passing.
+The message should be created with contents of “request”, the requested device type, the requested value type, UUID of the node and module sending the request. Currently, the state collection can collect states of one specific device.
+The following example illustrates the Load Balance (LB) calling State Collection (SC) for the gateway value and messages passing back and forth:
 
-* ` m_cs.m_submessages.put("sc", "request");`
-* ` m_cs.m_submessages.put("sc.source", GetUUID());`
-* ` m_cs.m_submessages.put("sc.module", "lb");`
+### File included:
+
+    #include "StateCollection.hpp"
+    #include "SCPeerNode.hpp"
+    #include "device/DeviceMath.hpp"
+    #include "CMessage.hpp"
+
+    #include <algorithm>
+    #include <cassert>
+    #include <exception>
+    #include <sys/types.h>
+    #include <unistd.h>
+    #include <iomanip>
+    #include <fstream>
+    #include <string>
+    #include <stdlib.h>
+    #include <iostream>
+    #include <set>
+
+    #include <boost/asio.hpp>
+    #include <boost/bind.hpp>
+    #include <boost/function.hpp>
+    #include <boost/range/adaptor/map.hpp>
+    #include <boost/foreach.hpp>
+
+    #define foreach     BOOST_FOREACH
+
+    #include <vector>
+    #include <boost/assign/list_of.hpp>
+    #include <boost/serialization/string.hpp>
+    #include <boost/serialization/vector.hpp>
+    #include <boost/serialization/shared_ptr.hpp>
+
+    #include "CConnection.hpp"
+    #include "CBroker.hpp"
+
+    #include <boost/property_tree/ptree.hpp>
+    using boost::property_tree::ptree;
+    #include "CLogger.hpp"
+    #include <map>
+
+    m_cs.m_submessages.put("sc", "request");
+    m_cs.m_submessages.put("sc.source", GetUUID());
+    m_cs.m_submessages.put("sc.module", "lb");`
 
 Upon receiving such message, State Collection will start collecting states from all nodes. After completing state collection, collected states will be categorized into state string and transit string sending back to the requested module.
 * ` m_.m_submessages.put(module, "CollectedState");`
