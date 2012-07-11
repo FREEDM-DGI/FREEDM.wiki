@@ -9,7 +9,8 @@ The following diagram illustrates the Chandy-Lamport algorithm working on three 
 
 ## Data Structure in State Collection:
 Marker: `std::pair<std::string, int>`. Marker is tracked by the local node’s UUID in addition to a locally incremented integer.
-Collected states: `multimap <Marker, ptree>`. Collected states use ptree structure and are recorded in multimap with marker’s version. Based on different types of states (gateway, channel message and so on), different states will be prepared as following way. Additional states can be expanded use the similar way.
+Collected states: `multimap <Marker, ptree>`. Collected states use the ptree structure and are recorded in multimap with marker’s version. Ptree is a data structure in Boost that stores an arbitrarily deeply nested tree of values, indexed at each level by some key. Each node of the tree stores its own value, plus an ordered list of its subnodes and their keys. The tree allows easy access to any of its nodes by means of a path, which is a concatenation of multiple keys. 
+Based on different types of states (gateway, channel message and so on), different states will be prepared as ptree in the following way. 
 
 * //channel message
 * `m_state.put("sc.type", "Message");`
@@ -17,14 +18,33 @@ Collected states: `multimap <Marker, ptree>`. Collected states use ptree structu
 * `m_state.put("sc.transit.source", SOURCE);`
 * `m_state.put("sc.transit.destin", DESTINATION);`
 
-* //gateway 
-* `m_state.put("sc.type", "gateway");`
+* //TakeSnapshot()collects specific state for specific device by calling function in CPhysicalDeviceManager.cpp
+* //valueType could be gateway for SST, generation for DRER, storage for DESD, drain for LOAD and state for FID 
+* `m_state.put("sc.type", valueType);`
 * `m_state.put("sc.gateway", VALUE);`
 * `m_state.put("sc.source", SOURCE);`
 
 ## Functions in State Collection:
-* Initiate(): Initiator use this function to start a state collection by recording its own states and broadcasting marker out to all other peers. 
-* TakeSnapshot(): This function is used to save local state. Currently, the function is only implemented to read the gateway value for load balance module. As module requests additional state, corresponding TakeSnapshot function should be implemented.
+* Initiate(): The initiator use this function to start a state collection by recording its own states and broadcasting the marker out to all other peers. Currently, the initiator is the leader node chosen by the Group Management module. 
+* TakeSnapshot (deviceType, valueType): This function is used to save a local state. Given the type of the device (deviceType) and the type of the value (valueType), request state will be recorded. Currently, the function is only implemented to read the one value for a specific device.
+    `TakeSnapshot(std::string deviceType, std::string valueType)`
+    `{`
+    	   `device::SettingValue PowerValue;`
+	   `//calling GetValue function in CPhysicalDeviceManger.cpp to obtain state     
+     //value of specific device`
+    	   `PowerValue = m_phyDevManager->GetValue(deviceType, valueType, &device::SumValues);`
+	   `//save local value into ptree m_curstate`
+	   `m_curstate.put("sc.type", valueType);`
+	   `m_curstate.put("sc.value", PowerValue);`
+	   `m_curstate.put("sc.source", GetUUID());`
+    `}`
+   Examples on different devices, those parameters are received from messages from other module requesting for specific device:  
+    `TakeSnapshot("SST", "gateway");`
+    `TakeSnapshot("DRER", "generation");`
+    `TakeSnapshot("DESD", "storage");`
+    `TakeSnapshot("LOAD", "drain");`
+    `TakeSnapshot("FID", "state");`
+
 * SendStateBack(): This function indicates peer has completed its local state collection and is called by peer to send its collected states to the initiator.
 * HandleRead(): This function is called upon every incoming message. 
 * StateResponse(): This function is called after the initiator has received states from all other peers and has completed its local state collection. All collected states will be separated into different kinds of strings: for example, string for gateway value, string for channel message. 
@@ -42,5 +62,4 @@ Upon receiving such message, State Collection will start collecting states from 
 * ` m_.m_submessages.put(module, "CollectedState");`
 * ` m_.m_submessages.put("CollectedState.gateway", gateWayValues_.str());`
 * `m_.m_submessages.put("CollectedState.intransit", transitValues_.str());`
-
 
