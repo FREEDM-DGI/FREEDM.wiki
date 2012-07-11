@@ -1,10 +1,10 @@
-
 ##  Algorithm in State Collection:
-State collection module is implemented based on chandy-lamport algorithm, which is used to collect consistent states of all participants in a distributed system. The algorithm works as following:
-* The initiator starts state collection by recording its own states and broadcasting a marker out to other peers. At the same time, the initiator starts recording messages from other peers until receiving marker back from other peers.
-* Upon receiving the marker for the first time, the peer records its own state, forwards marker to others (include initiator) and starts recording messages from other peers until receiving marker back from other peers.
+The DGI State Collection module is implemented based on the Chandy-Lamport algorithm, which is used to collect consistent states of all participants in a distributed system. A consistent global state is one corresponding to a consistent cut. A consistent cut is left closed under the causal precedence relation. In another words, if one event is belongs to a cut, and all events happened before this event also belong to the cut, then the cut is considered to be consistent. The algorithm works as follows:
+* The initiator starts state collection by recording its own states and broadcasting a marker out to other peers. At the same time, the initiator starts recording messages from other peers until it receives the marker back from other peers.
+* Upon receiving the marker for the first time, the peer records its own state, forwards the marker to others (include the initiator) and starts recording messages from other peers until it receives the marker back from other peers.
 
- 
+The following diagram illustrates the Chandy-Lamport algorithm working on three nodes. The initiator is the leader node chosen by Group Management module in DGI. 
+
 ## Data Structure in State Collection:
 Marker: `std::pair<std::string, int>`. Marker is tracked by the local node’s UUID in addition to a locally incremented integer.
 Collected states: `multimap <Marker, ptree>`. Collected states use ptree structure and are recorded in multimap with marker’s version. Based on different types of states (gateway, channel message and so on), different states will be prepared as following way. Additional states can be expanded use the similar way.
@@ -40,7 +40,6 @@ Upon receiving such message, State Collection will start collecting states from 
 * ` m_.m_submessages.put(module, "CollectedState");`
 * ` m_.m_submessages.put("CollectedState.gateway", gateWayValues_.str());`
 * `m_.m_submessages.put("CollectedState.intransit", transitValues_.str());`
-
 
 
 
