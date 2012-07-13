@@ -25,7 +25,7 @@ Welcome to the FREEDM Wiki!
 * [[Configuring FREEDM]] explains how to configure DGI over multiple computers
 * [[Using Fabric]] explains how to use Python's Fabric to launch DGI networks quickly
 * [[Code Formatting with Astyle]] explains how to use astyle to reformat your old code
-* [[Simulation Server Tutorial]] explains how to configure and extend the simulation server
+* [[Simulation Server Overview]] explains how to configure and extend the simulation server
 * [[Creating a Device Type]] explains how to introduce a new device type to the FREEDM-DGI
 
 ## Old Docs
