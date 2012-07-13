@@ -1,4 +1,6 @@
-This line is needed for the first heading to appear.
+This tutorial describes the basic architecture of the simulation server and shows
+how to extend it to interface with new pieces of external code.  It is intended for
+programmers who need to expand the functionality of the simulation server.
 
 # How-To: Write the Device Specification
 The XML specification file follows a strict format:
