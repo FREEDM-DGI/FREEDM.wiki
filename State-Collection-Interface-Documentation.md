@@ -172,4 +172,5 @@ LB can print out the states based on the type:
 
 ## References:
 [1] Distributed Snapshots: Determining Global States of Distributed Systems, ACM Transactions on Computer Systems, Vol. 3, No. 1, 1985, pp. 63-75.
+
 [2] http://www.boost.org/doc/libs/1_41_0/doc/html/property_tree.html. Accessed on July 16th, 2012.
