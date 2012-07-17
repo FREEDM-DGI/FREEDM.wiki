@@ -1,5 +1,5 @@
 ##  Algorithm in State Collection:
-The DGI State Collection module is implemented based on the Chandy-Lamport algorithm, which is used to collect consistent states of all participants in a distributed system. A consistent global state is one corresponding to a consistent cut. A consistent cut is left closed under the causal precedence relation. In another words, if one event is belongs to a cut, and all events happened before this event also belong to the cut, then the cut is considered to be consistent. The algorithm works as follows:
+The DGI State Collection module is implemented based on the Chandy-Lamport algorithm [1], which is used to collect consistent states of all participants in a distributed system. A consistent global state is one corresponding to a consistent cut. A consistent cut is left closed under the causal precedence relation. In another words, if one event is belongs to a cut, and all events happened before this event also belong to the cut, then the cut is considered to be consistent. The algorithm works as follows:
 * The initiator starts state collection by recording its own states and broadcasting a marker out to other peers. At the same time, the initiator starts recording messages from other peers until it receives the marker back from other peers.
 * Upon receiving the marker for the first time, the peer records its own state, forwards the marker to others (include the initiator) and starts recording messages from other peers until it receives the marker back from other peers.
 
@@ -10,8 +10,8 @@ The following diagram illustrates the Chandy-Lamport algorithm working on three 
 ## Data Structure in State Collection:
 Marker: `std::pair<std::string, int>`. Marker is tracked by the local node’s UUID in addition to a locally incremented integer.
 
-Collected states: `multimap <Marker, ptree>`. Collected states use the ptree structure and are recorded in multimap with marker’s version. Ptree is a data structure in Boost that stores an arbitrarily deeply nested tree of values, indexed at each level by some key. Each node of the tree stores its own value, plus an ordered list of its subnodes and their keys. The tree allows easy access to any of its nodes by means of a path, which is a concatenation of multiple keys. 
-Based on different types of states (gateway, channel message and so on), different states will be prepared as ptree in the following way. 
+Collected states: `multimap <Marker, ptree>`. Collected states use the ptree structure and are recorded in multimap with marker’s version. A ptree is a data structure in Boost that stores an arbitrarily deeply nested tree of values, indexed at each level by some key [2]. Each node of the tree stores its own value, plus an ordered list of its subnodes and their keys. The tree allows easy access to any of its nodes by means of a path, which is a concatenation of multiple keys. 
+Based on different types of states (gateway, channel message and so on), different states will be prepared as a ptree in the following way. 
 
 //channel message
 
@@ -104,6 +104,7 @@ The following example illustrates the Load Balance (LB) calling State Collection
 ### LB prepares message for requesting gateway:
 deviceType and valueType will be used as parameters sending to TakeSnapshot function :
 
+    CMessage m_sc;
     m_sc.m_submessages.put("sc", "request");
     m_sc.m_submessages.put("sc.deviceType", "SST");
     m_sc.m_submessages.put("sc.valueType", "gateway");
@@ -129,7 +130,7 @@ deviceType and valueType will be used as parameters sending to TakeSnapshot func
     }
 
 ### Upon receiving such message in HandleRead(), State Collection will start by calling Initiate().  
-Each node will call Takesnapshot() to save its local gateway. Each peer node except the Initiator will call SendStateBack() to send collected state back to the initiator. After receiving all peers’ “Done” message, the initiator will call StateResponse() to categorized collected states into value string and transited value string sending back to the requested module - LB.
+Each node will call Takesnapshot() to save its local gateway. Each peer node except the Initiator will call SendStateBack() to send collected state back to the initiator. After receiving all peers’ “Done” message, the initiator will call StateResponse() to categorize collected states into a value string and in-transit the value string back to the requested module - LB.
 
     m_.m_submessages.put("lb",, "CollectedState");
     if ("sc.type"==m_valueType)
@@ -152,6 +153,13 @@ LB can print out the states based on the type:
         }
     }
 
+    eg.
+    SC module returned state values: 20
+    SC module returned state values: -5
+    SC module returned state values: -20
+    SC module returned intransit message: Demand
+    SC module returned intransit message: Accept
+
 ## State Diagram for State Collection:
 ### For the initiator node:
 
@@ -160,3 +168,8 @@ LB can print out the states based on the type:
 ### For peer node:
 
 ![Peer Node State](http://i.imgur.com/lGgJG.jpg)
+
+
+## References:
+[1] Distributed Snapshots: Determining Global States of Distributed Systems, ACM Transactions on Computer Systems, Vol. 3, No. 1, 1985, pp. 63-75.
+[2] http://www.boost.org/doc/libs/1_41_0/doc/html/property_tree.html. Accessed on July 16th, 2012.
