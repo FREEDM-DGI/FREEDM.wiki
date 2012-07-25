@@ -2,7 +2,7 @@ I've just pushed quite a few changes to how messages are handled to the master b
 
 1. Changed `lbagent` to be `LBAgent` to match the naming convention of the other modules.
 1. Removed `HandleRead` from all modules, and removed its virtual attribute.
-1. Removed `SCPeerNode`, `LBPeerNode`, and `GMPeerNode`, since they were largely unused. Enumerations provided by those classes were folded into their respective agents since that was the only place they were ever used.
+1. Removed `SCPeerNode`, `LBPeerNode`, and `GMPeerNode`, since they were largely unused. Enumerations provided by those classes were folded into their respective agents since that was the only place they were ever used. PeerNodePtr is now the PeerNodeType for all modules.
 1. Changed the capitalization of `PeerList` to `Peerlist`
 1. Created a global store of peers, `CGlobalPeerList`, which can be accessed for reading by any module. This store contains every peer known to the system, not just the ones in the group. Only group management and the handler base class can add peers to the store.
 1. I've provided a static method in `GMAgent` (`GMAgent::ProcessPeerlist`) which eliminates the duplicate code for parsing the `Peerlists` received by modules.  This function returns a `PeerSe`t of the peers which are in the group which will include the Group Leader
