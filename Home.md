@@ -8,6 +8,7 @@ Welcome to the FREEDM Wiki!
 ## In Development
 * [[Keeping it Real Time]] Shows how the real time scheduler could work.
 * [[Timer Settings in the Real Time Code]] A note about the use of timers. 
+* [[ReadHandler Changes]] Documents the changes to the module ReadHandlers pushed on 7-25-2012
 
 ## Using Git
 * [[Using Git for Fun and Profit]] Gets you started with git
