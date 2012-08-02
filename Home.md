@@ -29,6 +29,7 @@ Welcome to the FREEDM Wiki!
 * [[Simulation Server Overview]] explains how to configure and extend the simulation server
 * [[Creating a Device Type]] explains how to introduce a new device type to the FREEDM-DGI
 * [[State Collection Interface Documentation]] explains how state collection works in DGI
+* [[Group Management Interface Documentation]] explains how modules can query group management instances for their current state.
 
 ## Old Docs
 * [[FREEDM Configuration (1.0)]] This is the only tutorial to use for installation of FREEDM v1.0
