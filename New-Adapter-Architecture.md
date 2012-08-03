@@ -72,14 +72,14 @@ This control flow is almost identical to the current PSCAD-Interface.
 CBuffer
 =======
 
-public:
-    float operator[]( devsig )
-    float operator[]( int )
-    swap( vector<float> )
-    vector<float> data()
-private:
-    vector<float> m_data
-    map<devsig,int> m_label
+    public:
+        float operator[]( devsig )
+        float operator[]( int )
+        swap( vector<float> )
+        vector<float> data()
+    private:
+        vector<float> m_data
+        map<devsig,int> m_label
 
 
 The current PSCAD-Interface uses a map<devsig,float> to store its data.  This
@@ -103,15 +103,15 @@ CBufferManager
 
 Refer to the current PSCAD-Interface/CTableManager code:
 
-public:
-    CBuffer & AsWriter( string )
-    CBuffer & AsReader( string )
-    SetData( devsig, float )
-    float GetData( devsig )
-private:
-    map<string,CBuffer> m_instance
-    map<devsig,string> m_label
-    shared_mutex m_mutex
+    public:
+        CBuffer & AsWriter( string )
+        CBuffer & AsReader( string )
+        SetData( devsig, float )
+        float GetData( devsig )
+    private:
+        map<string,CBuffer> m_instance
+        map<devsig,string> m_label
+        shared_mutex m_mutex
 
 
 Major Changes
