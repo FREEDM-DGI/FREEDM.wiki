@@ -12,25 +12,25 @@ Architectural Diagram
 XML Format
 ==========
 
-<root>
-    <adapter type = "PSCAD">
-        <host>r-facts3.device.mst.edu</host>
-        <port>4000</port>
-        <state buffer = "BUF1">
-            <entry index = "1">
-                <type>Load</type>
-                <name>LOAD1</name>
-                <signal>drain</signal>
-                <value>5.0</value>
-            </entry>
-            ...
-        </state>
-        <command buffer = "BUF2">
-            ...
-        </command>
-    </adapter>
-    ...
-</root>
+    <root>
+        <adapter type = "PSCAD">
+            <host>r-facts3.device.mst.edu</host>
+            <port>4000</port>
+            <state buffer = "BUF1">
+                <entry index = "1">
+                    <type>Load</type>
+                    <name>LOAD1</name>
+                    <signal>drain</signal>
+                    <value>5.0</value>
+                </entry>
+                ...
+            </state>
+            <command buffer = "BUF2">
+                ...
+            </command>
+        </adapter>
+        ...
+    </root>
 
 
 Open Questions
