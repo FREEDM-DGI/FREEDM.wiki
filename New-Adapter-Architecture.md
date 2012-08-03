@@ -35,8 +35,8 @@ XML Format
 
 Open Questions
 --------------
-Should `state' and `command' be stored in disjoint locations?  That is to say,
-if both <state buffer = "BUF1"> and <command buffer = "BUF1">, should these
+Should 'state' and 'command' be stored in disjoint locations?  That is to say,
+if both `<state buffer = "BUF1">` and `<command buffer = "BUF1">`, should these
 access the same or different buffers?  It would be easy to implement through
 appending "STATE_" and "COMMAND_" to each identifier, but I am not sure which
 approach makes more sense.
