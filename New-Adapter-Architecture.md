@@ -38,7 +38,7 @@ Open Questions
 Should 'state' and 'command' be stored in disjoint locations?  That is to say,
 if both `<state buffer = "BUF1">` and `<command buffer = "BUF1">`, should these
 access the same or different buffers?  It would be easy to implement through
-appending "STATE_" and "COMMAND_" to each identifier, but I am not sure which
+appending "STATE" and "COMMAND" to each identifier, but I am not sure which
 approach makes more sense.
 
 How should buffers shared by multiple adapters be handled?  It is clearly
@@ -51,18 +51,18 @@ not shared across adapters, or attempt to improve that aspect of the spec?
 Control Flow
 ------------
 PosixMain will read the XML specification and parse the immediate children of
-<root>.  For each adapter specified, PosixMain will determine the adapter type
-and create the adapter on a separate thread.  The property_tree rooted at the
-<adapter> tag will be passed to the constructor of the adapter.
+`<root>`.  For each adapter specified, PosixMain will determine the adapter type
+and create the adapter on a separate thread.  The property\_tree rooted at the
+`<adapter>` tag will be passed to the constructor of the adapter.
 
 Each adapter constructor will determine its host and port and initiate the TCP
-connection.  It will then send the <state> and <command> details to a base
+connection.  It will then send the `<state>` and `<command>` details to a base
 IAdapter class that functions similar to the current PSCAD-Interface/CAdapter
 class.
 
 The IAdapter class will create a (or access an existing) CBuffer from the
 CBufferManager class.  It will append to its private data the device signals
-specified in the <state> or <command> specification.  It will also update the
+specified in the `<state>` or `<command>` specification.  It will also update the
 CBufferManager for each device signal so the manager knows which buffer each
 device signal resides in.
 
@@ -82,8 +82,8 @@ CBuffer
         map<devsig,int> m_label
 
 
-The current PSCAD-Interface uses a map<devsig,float> to store its data.  This
-buffer uses a vector<float> instead since most of the adapters will deal with
+The current PSCAD-Interface uses a `map<devsig,float>` to store its data.  This
+buffer uses a `vector<float>` instead since most of the adapters will deal with
 byte streams of data and having a vector available eliminates the need to
 reconstruct a buffer each time data must be sent or received.  While a vector
 is not supported for socket operations, it works since the elements are stored
