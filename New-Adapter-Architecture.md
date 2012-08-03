@@ -94,7 +94,7 @@ Accessors through both device signal and integer index are made available.  The
 devices will have to access the data through device signal, whereas the RTDS
 adapter does not even know the device signals of the data it handles.  The
 set and get operations performed by each adapter will be accomplished through
-either swap() and data() or operator[]( devsig ).
+either swap() and data() or `operator[]( devsig )`.
 
 
 ==============
