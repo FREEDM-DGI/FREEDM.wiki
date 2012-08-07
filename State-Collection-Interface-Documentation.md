@@ -157,8 +157,8 @@ LB can print out the states based on the type:
     SC module returned state values: 20
     SC module returned state values: -5
     SC module returned state values: -20
-    SC module returned intransit message: Demand
-    SC module returned intransit message: Accept
+    SC module returned intransit message: Demand from UUID#1 to UUID#2
+    SC module returned intransit message: Accept from UUID#2 to UUID#3
 
 ## State Diagram for State Collection:
 ### For the initiator node:
