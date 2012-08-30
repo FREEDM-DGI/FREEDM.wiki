@@ -30,7 +30,7 @@ The word **state** refers to a value produced by the remote peer and consumed by
 2. For each state variable, repeat the following steps:
 3. Add a new tag `<entry index = "i">` under `<state>`.  The value of _i_ must begin with 1 for the first entry and be consecutive for subsequent entries.  This _index_ refers to the position of the state variable in an array if the adapter communicates with byte streams.  Therefore, for some adapters, the index must correspond to the actual position of the state variable in the data stream, whereas in other adapters the value is arbitrary.
 4. Add the tag `<device>` under `<entry>`.  The value of this tag represents a unique identifier for some device in the system.  As each state variable belongs to some device, this tag specifies the name of the device associated with the next state variable.  The same device can be specified over multiple entries if that device has multiple state variables.
-5. Add the tag `<signal>` under `<entry>`.  The value of this tag represents the name of the next state variable.  For instance, an SST device would have a _gateway_ signal to represent its net generation.  The combination of the _device_ and _signal_ tags must be unique across all adapters as it is the key for each entry.
+5. Add the tag `<signal>` under `<entry>`.  The value of this tag represents the name of the next state variable.  For instance, an SST device would have a _gateway_ signal to represent its net generation.  Note that the value for this tag is not arbitrary and each device has a set number of signals it recognizes.  The string identifiers for these signals can be found inside of the device implementation file as the value sent to the _IDevice::Get_ function.  The combination of the _device_ and _signal_ tags must be unique across all adapters as it is the key for each entry.
 6. Add the tag `<type>` under `<entry>` and set its value to the string identifier of the FREEDM-DGI device class associated with the `<device>` tag.  A list of device classes is available in [Broker/include/device/types](https://github.com/scj7t4/FREEDM/tree/master/Broker/include/device/types) and the string identifiers are the class name without the prefix _CDevice_.  Therefore, if this entry specifies the _gateway_ state variable for a CDeviceSST, the tag would have the value _Sst_.
 
 At this point the file should resemble:
@@ -44,5 +44,29 @@ At this point the file should resemble:
                     <type>Sst</type>
                 </entry>
             </state>
+        </adapter>
+    </root>
+
+# Define the Command Data
+The word **command** refers to a value produced by the FREEDM-DGI and consumed by the remote peer.  In other words, a command issued by the FREEDM-DGI to some physical device.  The command specification is identical to the state specification except it uses the tag `<command>` instead of `<state>`.  Refer to the above section on state data for the detailed steps of the specification.
+
+At this point the file should resemble:
+
+    <root>
+        <adapter name = "MyAdapter" type = "rtds">
+            <state>
+                <entry index = "1">
+                    <device>MySstDevice</device>
+                    <signal>gateway</signal>
+                    <type>Sst</type>
+                </entry>
+            </state>
+            <command>
+                <entry index = "1">
+                    <device>MyDesd</device>
+                    <signal>storage</signal>
+                    <type>Desd</type>
+                </entry>
+            </command>
         </adapter>
     </root>
