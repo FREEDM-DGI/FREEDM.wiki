@@ -19,15 +19,17 @@ Welcome to the FREEDM Wiki!
 * [[CMake Tutorial]] A guide to the compilation and configuration of the FREEDM DGI.
 * [[Faster Compilation of FREEDM]] How to increase your compilation speed by 63%.
 
+## Device and Adapter Tutorials
+* [[Creating a Device Type]] explains how to create a new device type.
+* [[Using The Physical Device Manager]] explains to access and manipulate devices.
+
 ## Design Documentation & Tutorials
 * [Doxygen Documentation](http://scj7t4.github.com/FREEDM/index.html)
 * [[Shared PeerNode Structure]] tells about the base peernode structure used by group management.
-* [[Using The Physical Device Manager]] explains how the physical device manager works with devices, and how to manipulate them.
 * [[Configuring FREEDM]] explains how to configure DGI over multiple computers
 * [[Using Fabric]] explains how to use Python's Fabric to launch DGI networks quickly
 * [[Code Formatting with Astyle]] explains how to use astyle to reformat your old code
 * [[Simulation Server Overview]] explains how to configure and extend the simulation server
-* [[Creating a Device Type]] explains how to introduce a new device type to the FREEDM-DGI
 * [[State Collection Interface Documentation]] explains how state collection works in DGI
 * [[Group Management Interface Documentation]] explains how modules can query group management instances for their current state.
 
