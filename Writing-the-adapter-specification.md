@@ -70,3 +70,15 @@ At this point the file should resemble:
             </command>
         </adapter>
     </root>
+
+# Beware of Exceptions
+There are a large number of exceptions associated with the adapter specification due to the importance of correct configuration for runtime.  All of these exceptions will occur immediately after the FREEDM-DGI is run.  If the FREEDM-DGI runs longer than several seconds, it can be assumed that the configuration was accepted and will produce no future errors.
+
+The following rules must be followed to avoid exceptions:
+
+1. The **name** attribute of each adapter must be unique.
+2. The **type** attribute of each adapter must be one of listed, valid types.
+3. Entries must begin with index 1 and indexes must be consecutive.
+4. A `<device>` cannot be specified in multiple adapters.  Each `<device>` identifier must be restricted to a single adapter.  Within the adapter, the device can have any number of state variables.
+5. A `<device>` + `<signal>` pair must be unique and specified once across all entries in the specification. 
+6. The `<type>` must be recognized by the system as a valid type.  The type should be the name of a device class located in the _Broker/include/device/types/_ folder without the prefix _CDevice_.
