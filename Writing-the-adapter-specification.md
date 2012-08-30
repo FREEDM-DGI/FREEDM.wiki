@@ -71,14 +71,53 @@ At this point the file should resemble:
         </adapter>
     </root>
 
+# Define the Construction Data
+Each adapter type has a different set of values it requires to initialize itself.  All of these values are contained inside of an `<info>` tag located under `<adapter>`.  The exact content of the `<info>` tag will depend on the adapter type.
+
+## RTDS and PSCAD Adapters
+These adapters share the same the same construction data and thus the same `<info>` tag.
+
+1. Add the tag `<info>` as a child of `<adapter>`.
+2. Add the tag `<host>` as a child of `<info>`.  The value of this tag should be the hostname of the remote peer.  This hostname will be used to initialize a TCP socket connection with the peer when the adapter is constructed.
+3. Add the tag `<port>` as a child of `<info>`.  The value of this tag should be the port number used to communicate with the remote peer.
+
+At this point the file should resemble:
+
+    <root>
+        <adapter name = "MyAdapter" type = "rtds">
+            <state>
+                <entry index = "1">
+                    <device>MySstDevice</device>
+                    <signal>gateway</signal>
+                    <type>Sst</type>
+                </entry>
+            </state>
+            <command>
+                <entry index = "1">
+                    <device>MyDesd</device>
+                    <signal>storage</signal>
+                    <type>Desd</type>
+                </entry>
+            </command>
+            <info>
+                <host>r-facts3.device.mst.edu</host>
+                <port>5001</host>
+            </info>
+        </adapter>
+    </root>
+
 # Beware of Exceptions
-There are a large number of exceptions associated with the adapter specification due to the importance of correct configuration for runtime.  All of these exceptions will occur immediately after the FREEDM-DGI is run.  If the FREEDM-DGI runs longer than several seconds, it can be assumed that the configuration was accepted and will produce no future errors.
+There are a large number of exceptions associated with the adapter specification due to the importance of correct configuration for runtime.  Most of these exceptions will occur immediately after the FREEDM-DGI is run.  If the FREEDM-DGI runs longer than several seconds, it can be assumed that the configuration was accepted and will produce no future errors.
 
 The following rules must be followed to avoid exceptions:
 
 1. The **name** attribute of each adapter must be unique.
 2. The **type** attribute of each adapter must be one of listed, valid types.
-3. Entries must begin with index 1 and indexes must be consecutive.
-4. A `<device>` cannot be specified in multiple adapters.  Each `<device>` identifier must be restricted to a single adapter.  Within the adapter, the device can have any number of state variables.
-5. A `<device>` + `<signal>` pair must be unique and specified once across all entries in the specification. 
-6. The `<type>` must be recognized by the system as a valid type.  The type should be the name of a device class located in the _Broker/include/device/types/_ folder without the prefix _CDevice_.
+3. Neither `<state>` nor `<command>` can be omitted.
+4. Entries must begin with index 1 and indexes must be consecutive.
+5. A `<device>` cannot be specified in multiple adapters.  Each `<device>` identifier must be restricted to a single adapter.  Within the adapter, the device can have any number of state variables.
+6. The `<signal>` must be a string recognized by its associated device.
+7. A `<device>` + `<signal>` pair must be unique and specified once across all entries in the specification. 
+8. The `<type>` must be recognized by the system as a valid type.  The type should be the name of a device class located in the _Broker/include/device/types/_ folder without the prefix _CDevice_.
+
+The one rule that is not checked when the FREEDM-DGI is initialized is to check if `<signal>` specifies a valid device signal.  An invalid signal identifier will not produce an error until the adapter attempts to send or receive data related to that signal.  For this reason, it is recommended that all of the signals be thoroughly checked after writing a new specification file.
