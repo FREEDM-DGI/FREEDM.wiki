@@ -20,8 +20,15 @@ Welcome to the FREEDM Wiki!
 * [[Faster Compilation of FREEDM]] How to increase your compilation speed by 63%.
 
 ## Device and Adapter Tutorials
-* [[Creating a Device Type]] explains how to create a new device type.
+* [[Writing the Adapter Specification]] explains how to configure adapters and their devices.
 * [[Using The Physical Device Manager]] explains to access and manipulate devices.
+* [[Creating a Device Type]] explains how to create a new device type.
+* [[Creating an Adapter]] explains how to create a new adapter.
+
+## Simulation Tutorials
+* [[Configuring the Simulation Server]] explains how to configure the adapters.
+* [[Simulation Server Overview]] explains how to configure and extend the simulation server.
+* [[Using Sockets in PSCAD]] explains how to send and receive data in PSCAD using TCP sockets.
 
 ## Design Documentation & Tutorials
 * [Doxygen Documentation](http://scj7t4.github.com/FREEDM/index.html)
@@ -29,7 +36,6 @@ Welcome to the FREEDM Wiki!
 * [[Configuring FREEDM]] explains how to configure DGI over multiple computers
 * [[Using Fabric]] explains how to use Python's Fabric to launch DGI networks quickly
 * [[Code Formatting with Astyle]] explains how to use astyle to reformat your old code
-* [[Simulation Server Overview]] explains how to configure and extend the simulation server
 * [[State Collection Interface Documentation]] explains how state collection works in DGI
 * [[Group Management Interface Documentation]] explains how modules can query group management instances for their current state.
 
