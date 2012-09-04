@@ -1,9 +1,9 @@
 It is no longer possible to add devices through _freedm.cfg_ in the latest version of the FREEDM-DGI.  Devices are introduced to the system through an XML specification file instead.  This file defines a set of adapters that will communicate with a remote peer to exchange device data.  The file is optional and can be omitted, but omission means that the FREEDM-DGI will run without devices.
 
 # Create the Specification File
-1. Create the file _adapter.xml_ in the _Broker/config/_ directory.
-2. Open the file _Broker/config/freedm.cfg_ and add the key `adapter-config=config/adapter.xml`.  Note that the path is relative to the _Broker/_ directory and not the _Broker/config/_ directory and thus requires the _config/_ prefix.
-3. Remove or comment existing references to `adapter-config` in _freedm.cfg_ as it can be specified at most once.
+1. Create a new file named _adapter.xml_ in the _Broker/config/_ directory.
+2. Open _Broker/config/freedm.cfg_ and add the key `adapter-config=config/adapter.xml` on its own line.  Note that the path is relative to the _Broker/_ directory and thus requires the _config/_ prefix.
+3. Remove or comment (with a #) existing references to `adapter-config` in _freedm.cfg_ as it can be specified at most once.
 
 # Define the Adapter
 1. Add the tag `<root>` to the XML file.
