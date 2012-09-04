@@ -12,7 +12,7 @@ Make sure that your freedm.cfg's client-host directive is set to the computer wh
 Configuration of the PSCAD Simulation is the second hardest part of the installation procedure. The integration of PSCAD with TCP Sockets is difficult to debug. A number of common symptoms and possible solutions to internet connection issues with PSCAD are listed at the end of this section.
 
 ## Simulation
-The PSCAD Simulation is included at FREEDM/PSCAD-Interface/pscad/simulation.psc. The simulation can be moved from this folder, but must always be in the same directory as the file psocket.c. The component files in the same directory are not required for the simulation to run and can be safely ignored. The include folder will be discussed in a separate section.
+The PSCAD Simulation is located at https://github.com/scj7t4/FREEDM/downloads The simulation can be moved from this folder, but must always be in the same directory as the file psocket.c. The component files in the same directory are not required for the simulation to run and can be safely ignored. The include folder will be discussed in a separate section.
 
 ## Component Parameters
 Two components named pscad_send and pscad_recv exist in the Simulation.:
