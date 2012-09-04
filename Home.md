@@ -28,6 +28,7 @@ Welcome to the FREEDM Wiki!
 
 ## Simulation Tutorials
 * [[Configuring the Simulation Server]] explains how to configure the adapters.
+* [[Running the PSCAD Simulation]] explains how to download and configure the simulation.
 * [[Simulation Server Overview]] explains how to configure and extend the simulation server.
 * [[Using Sockets in PSCAD]] explains how to send and receive data in PSCAD using TCP sockets.
 
