@@ -3,7 +3,7 @@ It is no longer possible to add devices through _freedm.cfg_ in the latest versi
 # Create the Specification File
 1. Create a new file named _adapter.xml_ in the _Broker/config/_ directory.
 2. Open _Broker/config/freedm.cfg_ and add the key `adapter-config=config/adapter.xml` on its own line.  Note that the path is relative to the _Broker/_ directory and thus requires the _config/_ prefix.
-3. Remove or comment (with a #) existing references to `adapter-config` in _freedm.cfg_ as it can be specified at most once.
+3. Remove or comment (using #) all other references to `adapter-config` in _freedm.cfg_.
 
 # Define the Adapter
 1. Add the tag `<root>` to the XML file.
