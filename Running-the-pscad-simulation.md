@@ -190,3 +190,7 @@ Example _.xml_ file:
 A turning gear icon will appear in the lower-right corner to indicate the simulation is running.  After some time, the current simulation time will appear in this corner below the gear icon.  If the simulation time never appears, and the message log does not indicate a compilation error, then the simulation has been misconfigured and cannot connect to the simulation server.  If the time advances, the connection has been formed.
 
 # Debugging the Simulation
+
+If the simulation does not appear to connect to the simulation server, then debug information can be retrieved from two log files created when the simulation runs.  Suppose the simulation resides in _simulation/multidev.psc_, then the log files will be in the _simulation/multidev.emt_ subdirectory with the file paths _simulation/multidev.emt/pscad_send.txt_ and _simulation/multidev.emt/pscad_recv.txt_.  Each file begins with a timestamp that indicates when the simulation last ran.  This time can be used to verify that the log corresponds to the time when the simulation failed to run.
+
+If the simulation does connect to the simulation server, then debug output can be obtained through the simulation server using higher verbosity levels for debug output.  These levels range from 0 (none) to 8 (complete) and can be activated with the command line option `-v`.  The command `./driver -v8`, then, will cause the simulation server to produce its maximum amount of debug information.
