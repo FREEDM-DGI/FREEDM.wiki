@@ -33,16 +33,19 @@ represents the content of `Broker/include/device/types/CDeviceExample.hpp`:
     #ifndef C_DEVICE_EXAMPLE_HPP
     #define C_DEVICE_EXAMPLE_HPP
 
-    #include "IDevice.hpp" // needed for the inheritance
+    #include "IDevice.hpp"
+
     #include <string>
-    #include <boost/shared_ptr.hpp> // needed for the typedef
+
+    #include <boost/shared_ptr.hpp>
 
     namespace freedm {
     namespace broker {
     namespace device {
 
     // the class must inherit from IDevice using public virtual
-    class CDeviceExample : public virtual IDevice
+    class CDeviceExample
+        : public virtual IDevice
     {
     public:
         // this typedef must exist for a boost::shared_ptr<ClassName>
