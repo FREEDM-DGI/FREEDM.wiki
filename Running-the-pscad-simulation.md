@@ -20,9 +20,14 @@ these components have already been configured to send and receive data signals.
 <br>![recv_component](http://i.imgur.com/cFghc.png)<br>
 
 # Configure the Simulation Server
-1. Open the _.xml_ file downloaded earlier and placed in the _PSCAD-Interface/config_ directory.
-2. Locate the line `<adapter type = "simulation" port="X">`.
-3. Change the value of `port` to be cheese.
+1. Open the _.xml_ file downloaded earlier in the _PSCAD-Interface/config_ directory.
+2. Locate the line `<adapter type = "simulation" port = "X">`.
+3. Change the value of `port` to the port number used to configure both the _send_ and _recv_ components.
+4. Locate the line(s) `<adapter type = "pscad" port = "Y">`.
+5. Change the value(s) of `port` to the port number(s) specified by the FREEDM-DGI in its adapter specification file.
+6. Open the _PSCAD-Interface/config/simserv.cfg_ file.
+7. Add the line `xml=config/filename.xml` where _filename.xml_ is the name of the _.xml_ file included in the simulation download.
+8. Remove or comment other lines that define the `xml=` key.
 
 Example _.xml_ file:
 
@@ -175,11 +180,3 @@ Example _.xml_ file:
             </command>
         </adapter>
     </root>
-
-
-
-
-
-1. Open the _PSCAD-Interface/config/simserv.cfg_ file.
-2. Add the line `xml=config/filename.xml` where _filename.xml_ is the name of the _.xml_ file included in the simulation download.
-3. Remove or comment other lines that define the `xml=` key.
