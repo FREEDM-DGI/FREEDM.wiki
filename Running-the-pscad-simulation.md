@@ -15,6 +15,7 @@ these components have already been configured to send and receive data signals.
 ![send_component](http://i.imgur.com/o0auq.png)
 3. Double-click on the box labeled _pscad\_send_ to access its properties:
 ![send_properties](http://i.imgur.com/JBnAX.png)
+
 4. In the example, the component has been configured to connect to a simulation server located at 131.151.89.229:8000.  The IP address and port number fields should be modified to connect to the machine that will run the simulation server.  Note that the default values should not be used to prevent contention with other simulations run by the FREEDM-DGI team.
 5. Locate the _recv_ component below and configure it in the same manner:
 ![recv_component](http://i.imgur.com/cFghc.png)
