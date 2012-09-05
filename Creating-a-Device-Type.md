@@ -10,7 +10,7 @@ integration of the device with the code base, and be concluded with the logic be
 The automatic code generation (`Broker/src/device/DeviceRegistrationGenerator.cpp`) assumes that each
 device type uses this prefix.  If this requirement is violated, the string identifier for the device
 type will be some nonsensical string.  As such, it will be impossible to refer to the device by its
-string identifier, for instance, inside the freedm.cfg device specification.
+string identifier in the device manager.
 
 # Write the Class Header
 Each device type is a C++ class that resides in its own header and its own implementation file.  The
