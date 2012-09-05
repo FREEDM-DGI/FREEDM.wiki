@@ -16,5 +16,170 @@ these components have already been configured to send and receive data signals.
 3. Double-click on the box labeled _pscad\_send_ to access its properties.
 <br>![send_properties](http://i.imgur.com/JBnAX.png)<br>
 4. In the example, the component has been configured to connect to a simulation server located at 131.151.89.229:8000.  The IP address and port number fields should be modified to connect to the machine that will run the simulation server.  Note that the default values should not be used to prevent contention with other simulations run by the FREEDM-DGI team.
-5. Locate the _recv_ component below and configure it in the same manner.
+5. Locate the _recv_ component below and configure the _pscad\_recv_ box in the same manner.
 <br>![recv_component](http://i.imgur.com/cFghc.png)<br>
+
+# Configure the Simulation Server
+1. Open the _.xml_ file downloaded earlier and placed in the _PSCAD-Interface/config_ directory.
+2. Locate the line `<adapter type = "simulation" port="X">`.
+3. Change the value of `port` to be cheese.
+
+Example _.xml_ file:
+
+    <root>
+        <adapter type = "simulation" port = "5000">
+            <state>
+                <entry index = "1">
+                    <device>DRER1</device>
+                    <signal>generation</signal>
+                </entry>
+                <entry index = "2">
+                    <device>LOAD1</device>
+                    <signal>drain</signal>
+                </entry>
+                <entry index = "3">
+                    <device>DESD1</device>
+                    <signal>storage</signal>
+                </entry>
+                <entry index = "4">
+                    <device>FID1</device>
+                    <signal>state</signal>
+                    <value>1</value>
+                </entry>
+                <entry index = "5">
+                    <device>DRER2</device>
+                    <signal>generation</signal>
+                </entry>
+                <entry index = "6">
+                    <device>LOAD2</device>
+                    <signal>drain</signal>
+                </entry>
+                <entry index = "7">
+                    <device>DESD2</device>
+                    <signal>storage</signal>
+                </entry>
+                <entry index = "8">
+                    <device>FID2</device>
+                    <signal>state</signal>
+                    <value>1</value>
+                </entry>
+                <entry index = "9">
+                    <device>DRER3</device>
+                    <signal>generation</signal>
+                </entry>
+                <entry index = "10">
+                    <device>LOAD3</device>
+                    <signal>drain</signal>
+                </entry>
+                <entry index = "11">
+                    <device>DESD3</device>
+                    <signal>storage</signal>
+                </entry>
+                <entry index = "12">
+                    <device>FID3</device>
+                    <signal>state</signal>
+                    <value>1</value>
+                </entry>
+            </state>
+            <command>
+                <entry index = "1">
+                    <device>DESD1</device>
+                    <signal>storage</signal>
+                </entry>
+                <entry index = "2">
+                    <device>DESD2</device>
+                    <signal>storage</signal>
+                </entry>
+                <entry index = "3">
+                    <device>DESD3</device>
+                    <signal>storage</signal>
+                </entry>
+            </command>
+        </adapter>
+        <adapter type = "pscad" port = "5001">
+            <state>
+                <entry index = "1">
+                    <device>DRER1</device>
+                    <signal>generation</signal>
+                </entry>
+                <entry index = "2">
+                    <device>LOAD1</device>
+                    <signal>drain</signal>
+                </entry>
+                <entry index = "3">
+                    <device>DESD1</device>
+                    <signal>storage</signal>
+                </entry>
+                <entry index = "4">
+                    <device>FID1</device>
+                    <signal>state</signal>
+                </entry>
+            </state>
+            <command>
+                <entry index = "1">
+                    <device>DESD1</device>
+                    <signal>storage</signal>
+                </entry>
+            </command>
+        </adapter>
+        <adapter type = "pscad" port = "5002">
+            <state>
+                <entry index = "1">
+                    <device>DRER2</device>
+                    <signal>generation</signal>
+                </entry>
+                <entry index = "2">
+                    <device>LOAD2</device>
+                    <signal>drain</signal>
+                </entry>
+                <entry index = "3">
+                    <device>DESD2</device>
+                    <signal>storage</signal>
+                </entry>
+                <entry index = "4">
+                    <device>FID2</device>
+                    <signal>state</signal>
+                </entry>
+            </state>
+            <command>
+                <entry index = "1">
+                    <device>DESD2</device>
+                    <signal>storage</signal>
+                </entry>
+            </command>
+        </adapter>
+        <adapter type = "pscad" port = "5003">
+            <state>
+                <entry index = "1">
+                    <device>DRER3</device>
+                    <signal>generation</signal>
+                </entry>
+                <entry index = "2">
+                    <device>LOAD3</device>
+                    <signal>drain</signal>
+                </entry>
+                <entry index = "3">
+                    <device>DESD3</device>
+                    <signal>storage</signal>
+                </entry>
+                <entry index = "4">
+                    <device>FID3</device>
+                    <signal>state</signal>
+                </entry>
+            </state>
+            <command>
+                <entry index = "1">
+                    <device>DESD3</device>
+                    <signal>storage</signal>
+                </entry>
+            </command>
+        </adapter>
+    </root>
+
+
+
+
+
+1. Open the _PSCAD-Interface/config/simserv.cfg_ file.
+2. Add the line `xml=config/filename.xml` where _filename.xml_ is the name of the _.xml_ file included in the simulation download.
+3. Remove or comment other lines that define the `xml=` key.
