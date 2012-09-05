@@ -22,7 +22,7 @@ Welcome to the FREEDM Wiki!
 
 ## Device and Adapter Tutorials
 * [[Writing the Adapter Specification]] explains how to configure adapters and their devices.
-* [[Using The Physical Device Manager]] explains to access and manipulate devices.
+* [[Using the Device Manager]] explains to access and manipulate devices.
 * [[Creating a Device Type]] explains how to create a new device type.
 * [[Creating an Adapter]] explains how to create a new adapter.
 
