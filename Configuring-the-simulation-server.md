@@ -30,8 +30,8 @@ The port number must be unique and refers to the port the TCP server will listen
 client connections.  The type specifies the type of adapter to create and in the current
 build can be either "simulation", "pscad", or "rtds".  "simulation" refers to an adapter
 that communicates with the PSCAD power simulation, "pscad" refers to an adapter to a DGI
-instance with DUSE_DEVICE_PSCAD=ON, and "rtds" refers to an adapter to a DGI instance with
-DUSE_DEVICE_RTDS=ON.
+instance configured to use the PSCAD adapter protocol, and "rtds" refers to an adapter to
+a DGI instance configured to use the RTDS adapter protocol.
 
 There is no hard limit on the number of adapters that can be specified.  There is also
 no limit on how many instances of a specific adapter type can be specified.  It is possible,
