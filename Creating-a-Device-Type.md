@@ -167,12 +167,6 @@ The file `Broker/src/device/CMakeLists.txt` searches the content of this directo
 device types during compilation.  If the source is placed in a different folder, it will not be
 compiled with the rest of the FREEDM-DGI code base and result in link errors.
 
-* The include for the class header file must include the `device/types/` prefix
-
-CMakeLists.txt does not include the `device/types/` folder as part of its standard include path.
-If the `device/types/` prefix is omitted, the compiler will not be able to locate the header as
-its outside of a standard include path.  This will result in a compile error.
-
 # CMake and Compilation
 It is impossible for cmake to determine when a new device type has been added to the system.
 Therefore, without this next step, cmake will fail to detect the new device type and refuse to
@@ -186,19 +180,6 @@ Failure to follow this process will result in runtime errors when the code fails
 new device type.  The code will never recognize a new device type unless `cmake .` is run before
 the next make command.
 
-# Test the Implementation
-PosixMain can be modified to test the implementation of the new device class:
-
-1. Open `Broker/config/freedm.cfg`
-1. Add the line `add-device=test:Example`
-1. Open `Broker/src/PosixMain.cpp`
-1. Locate the line `if (vm.count("add-device") > 0)`
-1. After this if...else... statement closes (not before!):
-1. Add the line `phyManager->GetDevicesOfType<device::CDeviceExample>().at(0)`
-1. Recompile the code and run `./PosixBroker`
-
-If the code compiles and runs, then the device class has been implemented.
-
 # Using the Device Type
 The device type can be used in templated function calls through its class name `CDeviceExample`.  A
 pointer to an instance of the device type can be obtained through `CDeviceExample::Pointer`.  This
@@ -206,6 +187,6 @@ is the preferred method to use devices inside the FREEDM-DGI code.
 
 If the device name must be stored in a string, and the requirements outlined in the above steps have
 been met, the string identifier will be the class name `Example` without the CDevice prefix.  This
-is also the string that will be used in freedm.cfg to create new instances of the device.  No extra
-code must be included to make use of this short string identifier, it will be provided by the code
-generation when a clean instance of the code is compiled.
+is also the string that will be used in the adapter specification file to create new instances of the
+device.  No extra code must be included to make use of this short string identifier, it will be provided
+by the code generation when a clean instance of the code is compiled.
