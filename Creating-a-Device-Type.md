@@ -77,8 +77,8 @@ represents the content of `Broker/include/device/types/CDeviceExample.hpp`:
 **Requirements:**
 * The header file must be inside the folder `Broker/include/device/types/`
 
-The automatic code generation uses the content of this file to determine the devices that should be
-included in the code base.  If the header is placed in a different folder, it will not be registered
+The automatic code generation uses the content of this directory to determine the devices that should be
+included in the code base.  If the header is placed in a different directory, it will not be registered
 as a device type.
 
 * The filename of the header must be identical to the class name
