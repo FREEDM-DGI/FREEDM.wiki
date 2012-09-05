@@ -103,49 +103,56 @@ omitted, there will be a large number of compile errors.
 The source file should be placed in `Broker/src/device/types/` to be consistent with the directory
 structure used for the other device types.  For the example class CDeviceExample:
 
-1. Create a new source file `Broker/src/device/types/CDeviceExample.hpp`
+1. Create a new source file `Broker/src/device/types/CDeviceExample.cpp`
 1. Place the content of the file in the `namespace freedm::broker::device`
 1. Implement the constructor in the example code below
 1. Use `IDevice::Get("signalName")` to implement each accessor function
 1. Use `IDevice::Set("signalName", double)` to implement each mutator
 
 The "signalName" in the `IDevice::Get` and `IDevice::Set` calls refers to the string identifier used
-by the simulation server in its XML specification file.  For instance, if the specification file
+to refer to that variable in the XML specification files.  For instance, if the specification file
 contained an entry for `<device>ExampleInstance<\device> <signal>Readable<\signal>` in its `<state>`
 specification, then `Readable` would be the identifier for the the `IDevice::Get` function.  The
 following code represents the content of `Broker/src/device/types/CDeviceExample.cpp`:
 
     // Broker/src/device/types/CDeviceExample.cpp
 
-    // the full path is required for compilation
-    #include "device/types/CDeviceExample.hpp"
+    #include "CDeviceExample.hpp"
+    #include "CLogger.hpp"
 
     namespace freedm {
     namespace broker {
     namespace device {
 
+    namespace {
+    /// This file's logger.
+    CLocalLogger Logger(__FILE__);
+    }
+
     // the constructor should call its base class constructor in an initialization list
-    CDeviceExample::CDeviceExample(const Identifier device, IPhysicalAdapter::Pointer adapter)
-        : IDevice(device,adapter)
+    CDeviceExample::CDeviceExample(const std::string device, IAdapter::Pointer adapter)
+        : IDevice(device, adapter)
     {
-        // empty
+        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
     }
 
     // an empty virtual destructor is good practice
     CDeviceExample::~CDeviceExample()
     {
-        // empty
+        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
     }
 
     // the accessor should call IDevice::Get with the string identifier for its signal name
-    SettingValue CDeviceExample::GetReadable() const
+    SignalValue CDeviceExample::GetReadable() const
     {
+        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
         return Get("Readable");
     }
 
     // the mutator should call IDevice::Set with the string identifier for its signal name
-    void CDeviceExample::SetWritable(SettingValue value)
+    void CDeviceExample::SetWritable(const SignalValue value)
     {
+        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
         Set("Writable", value);
     }
 
