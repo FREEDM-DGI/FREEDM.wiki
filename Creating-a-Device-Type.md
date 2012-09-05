@@ -34,6 +34,7 @@ represents the content of `Broker/include/device/types/CDeviceExample.hpp`:
     #define C_DEVICE_EXAMPLE_HPP
 
     #include "IDevice.hpp" // needed for the inheritance
+    #include <string>
     #include <boost/shared_ptr.hpp> // needed for the typedef
 
     namespace freedm {
@@ -48,16 +49,16 @@ represents the content of `Broker/include/device/types/CDeviceExample.hpp`:
         typedef boost::shared_ptr<CDeviceExample> Pointer;
 
         // this constructor must exist for these exact parameters
-        CDeviceExample(const Identifier device, IPhysicalAdapter::Pointer adapter);
+        CDeviceExample(const std::string device, IAdapter::Pointer adapter);
 
         // a virtual destructor is a good idea
         virtual ~CDeviceExample();
 
         // each state reading should have an accessor function
-        SettingValue GetReadable() const;
+        SignalValue GetReadable() const;
 
         // each command should have a mutator function
-        void SetWritable(SettingValue value);
+        void SetWritable(const SignalValue value);
     private:
         // these functions should be redefined to private
         using IDevice::Get;
