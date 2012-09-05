@@ -95,7 +95,7 @@ the wrong amount of characters if the extension is not four characters long.
 
 * The `typedef Pointer` must be declared in the public space of the class
 
-The devices are stored as `boost::share_ptr` in CPhysicalDeviceManager and large portions of the code
+The devices are stored as `boost::share_ptr` in CDeviceManager and large portions of the code
 will refer to `CDeviceExample::Pointer` when working with instances of the class.  If the typedef is
 omitted, there will be a large number of compile errors.
 
