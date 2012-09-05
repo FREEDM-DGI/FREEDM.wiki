@@ -180,3 +180,13 @@ Example _.xml_ file:
             </command>
         </adapter>
     </root>
+
+# Running the Simulation
+
+1. Start the simulation server with the command `./driver`.
+2. Run the PSCAD simulation with the green arrow on the top toolbar.
+3. Select `Yes` if the simulation warns that it will use a large amount of memory.
+
+A turning gear icon will appear in the lower-right corner to indicate the simulation is running.  After some time, the current simulation time will appear in this corner below the gear icon.  If the simulation time never appears, and the message log does not indicate a compilation error, then the simulation has been misconfigured and cannot connect to the simulation server.  If the time advances, the connection has been formed.
+
+# Debugging the Simulation
