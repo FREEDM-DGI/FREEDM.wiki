@@ -188,5 +188,5 @@ is the preferred method to use devices inside the FREEDM-DGI code.
 If the device name must be stored in a string, and the requirements outlined in the above steps have
 been met, the string identifier will be the class name `Example` without the CDevice prefix.  This
 is also the string that will be used in the adapter specification file to create new instances of the
-device.  No extra code must be included to make use of this short string identifier, it will be provided
+device.  No extra code must be included to make use of this short string identifier; it will be provided
 by the code generation when a clean instance of the code is compiled.
