@@ -55,3 +55,5 @@ Your new adapter may be able to make use of an existing adapter interface.
 ## ITcpAdapter
 
 `ITcpAdapter` defines an adapter that connects to an external interface via TCP for sending and/or receiving data. Naturally, `ITcpAdapter` possesses a socket used for TCP communications. The constructor expects a `boost::asio::io_service`, which will manage the adapter's TCP socket, and a `boost::property_tree::ptree` containing host and port info. (`CAdapterFactory` will pass the XML subtree of the Info tag, which is expected to contain host and port data, when it constructs an adapter derived from `ITcpAdapter`.) Currently, the entire device architecture uses one `io_service`, which `CAdapterFactory` passes to `ITcpAdapter`s when they are created. (See "Updating CAdapterFactory above.) The socket is connected to an external host and port by calling `ITcpAdapter::Connect`. Subclasses are responsible for calling `ITcpAdapter::Connect` within the implementation of `IBuffer::Start`.
+
+Both `CRtdsAdapter` and `CPscadAdapter` inherit from `ITcpAdapter`.
