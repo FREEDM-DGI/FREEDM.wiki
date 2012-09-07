@@ -1,5 +1,7 @@
 DGI can only communicate with devices through adapters derived from `IAdapter`. This is a short tutorial on how to add a new adapter to the DGI.
 
+# Creating a New Device Class
+
 Create a new class inheriting publicly from `IAdapter`. The class needs to provide a public constructor and implement `IAdapter`'s three pure virtual functions:
 
 ```C++
@@ -16,7 +18,9 @@ Create a new class inheriting publicly from `IAdapter`. The class needs to provi
 
 `IAdapter::Start` will be called by `CAdapterFactory` at the bottom of `CAdapterFactory::CreateAdapter`. `IAdapter::Get` and `IAdapter::Set` are called by `IDevice::Get` and `IDevice::Set`, respectively. IAdapter::Get and IAdapter::Set are responsible for retrieving and updating device signals - this is the main purpose of the adapter.
 
-You will need to update `CAdapterFactory::CreateAdapter` in order to allow creation of a new type of adapter:
+# Updating CAdapterFactory
+
+You will need to update `CAdapterFactory::CreateAdapter` in order to allow creation of a new type of adapter. In the following example, the string variable `type` corresponds to the type of the adapter as read from the [XML specification](https://github.com/scj7t4/FREEDM/wiki/Writing-the-adapter-specification).
 
 ```C++
     // create the adapter
@@ -35,11 +39,6 @@ You will need to update `CAdapterFactory::CreateAdapter` in order to allow creat
     }
 ```
 
-You may also need to modify `CAdapterFactory::InitializeAdapter` if your adapter requires knowledge of the devices it is responsible for.
+Some adapters, like `CRtdsAdapter`, require knowledge of the devices they handle, but others, like `CPscadAdapter`, do not need such information. Currently, devices are only registered with an adapter if the adapter is a subclass of `IBufferAdapter` (such as `CRtdsAdapter`). If your adapter will not subclass `IBufferAdapter` but will require knowledge of the devices it is responsible for, you will need to make significant modifications to `CAdapterFactory::InitializeAdapter`.
 
-Some 
-* how to derive a new class from IAdapter (not IBufferAdapter or ITcpAdapter)
-* how to integrate the adapter with the adapter factory
-* how to specify the adapter in the XML configuration
-* appendix: IBufferAdapter
-* appendix: ITcpAdapter
+# Current Adapter Interfaces: IBufferAdapter and ITcpAdapter
