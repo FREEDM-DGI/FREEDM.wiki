@@ -5,6 +5,7 @@ DGIs can only communicate with devices through adapters derived from `IAdapter`.
 Create a new class inheriting publicly from `IAdapter`. The class needs to provide a public constructor and implement `IAdapter`'s three pure virtual functions:
 
 ```C++
+    /// Starts the adapter.
     virtual void Start() = 0;
     
     /// Retrieves a value from a device.
