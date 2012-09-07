@@ -17,7 +17,7 @@ Create a new class inheriting publicly from _IAdapter_. The class needs to provi
             const SignalValue value) = 0;
 ```
 
-_IAdapter::Start_ will be called by _CAdapterFactory_ at the bottom of _CAdapterFactory::CreateAdapter_. _IAdapter::Get_ and _IAdapter::Set_ are called by _IDevice::Get_ and _IDevice::Set_, respectively. IAdapter::Get and IAdapter::Set are responsible for retrieving and updating device signals - this is the main purpose of the adapter.
+_IAdapter::Start_ will be called by _CAdapterFactory_ at the bottom of _CAdapterFactory::CreateAdapter_. _IAdapter::Get_ and _IAdapter::Set_ are called by _IDevice::Get_ and _IDevice::Set_, respectively. _IAdapter::Get_ and _IAdapter::Set_ are called by the device types themselves, and are responsible for retrieving and updating device signals - this is the main purpose of the adapter.
 
 # Updating CAdapterFactory
 
@@ -48,7 +48,7 @@ Your new adapter may be able to make use of an existing adapter interface.
 
 ## IBufferAdapter
 
-_IBufferAdapter_ defines an adapter that possesses two buffers: a receive buffer and a transmit buffer. The receive buffer holds _DeviceSignals_ (currently floats) sent from an external interface, and the transmit buffer holds desired _DeviceSignal_ commands as determined by the DGI's load balancing module. Each buffer is implemented as a _std::vector_ and each index within the buffer corresponds to one _DeviceSignal_. The adapter possesses _std::maps_ for mapping _DeviceSignal_s to buffer indexes. The maps are populated by _IBufferAdapter::RegisterStateInfo_ and _IBufferAdapter::RegisterCommandInfo_, which are called by _CAdapterFactory_ upon creation of any adapter that inherits from _IBufferAdapter_. See _CAdapterFactory::InitializeAdapter_ for details.
+_IBufferAdapter_ defines an adapter that possesses two buffers: a receive buffer and a transmit buffer. The receive buffer holds _DeviceSignals_ (currently floats) sent from an external interface, and the transmit buffer holds desired _DeviceSignal_ commands as determined by the DGI's load balancing module. Each buffer is implemented as a _std::vector_ and each index within the buffer corresponds to one _DeviceSignal_. The adapter possesses _std::maps_ for mapping _DeviceSignals_ to buffer indexes. The maps are populated by _IBufferAdapter::RegisterStateInfo_ and _IBufferAdapter::RegisterCommandInfo_, which are called by _CAdapterFactory_ upon creation of any adapter that inherits from _IBufferAdapter_. See _CAdapterFactory::InitializeAdapter_ for details.
 
 _CRtdsAdapter_ inherits from _IBufferAdapter_.
 
