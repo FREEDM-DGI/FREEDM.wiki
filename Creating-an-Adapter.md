@@ -1,6 +1,6 @@
 DGIs can only communicate with devices through adapters derived from `IAdapter`. This is a short tutorial on how to add a new adapter to the DGI.
 
-# Creating a New Device Class
+# Creating a New Adapter Class
 
 Create a new class inheriting publicly from `IAdapter`. The class needs to provide a public constructor and implement `IAdapter`'s three pure virtual functions:
 
