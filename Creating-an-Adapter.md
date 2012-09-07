@@ -1,4 +1,4 @@
-DGI can only communicate with devices through adapters derived from `IAdapter`. This is a short tutorial on how to add a new adapter to the DGI.
+DGIs can only communicate with devices through adapters derived from `IAdapter`. This is a short tutorial on how to add a new adapter to the DGI.
 
 # Creating a New Device Class
 
