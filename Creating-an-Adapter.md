@@ -4,7 +4,7 @@ DGIs can only communicate with devices through adapters derived from _IAdapter_.
 
 Create a new class inheriting publicly from _IAdapter_. The class needs to provide a public constructor and implement _IAdapter_'s three pure virtual functions:
 
-___C++
+```C++
     /// Starts the adapter.
     virtual void Start() = 0;
     
@@ -15,7 +15,7 @@ ___C++
     /// Sets a value on a device.
     virtual void Set(const std::string device, const std::string signal,
             const SignalValue value) = 0;
-___
+```
 
 _IAdapter::Start_ will be called by _CAdapterFactory_ at the bottom of _CAdapterFactory::CreateAdapter_. _IAdapter::Get_ and _IAdapter::Set_ are called by _IDevice::Get_ and _IDevice::Set_, respectively. IAdapter::Get and IAdapter::Set are responsible for retrieving and updating device signals - this is the main purpose of the adapter.
 
@@ -48,12 +48,12 @@ Your new adapter may be able to make use of an existing adapter interface.
 
 ## IBufferAdapter
 
-_IBufferAdapter_ defines an adapter that possesses two buffers: a receive buffer and a transmit buffer. The receive buffer holds _DeviceSignal_s (currently floats) sent from an external interface, and the transmit buffer holds desired _DeviceSignal_ commands as determined by the DGI's load balancing module. Each buffer is implemented as a _std::vector_ and each index within the buffer corresponds to one _DeviceSignal_. The adapter possesses _std::map_s for mapping _DeviceSignal_s to buffer indexes. The maps are populated by _IBufferAdapter::RegisterStateInfo_ and _IBufferAdapter::RegisterCommandInfo_, which are called by _CAdapterFactory_ upon creation of any adapter that inherits from _IBufferAdapter_. See _CAdapterFactory::InitializeAdapter_ for details.
+_IBufferAdapter_ defines an adapter that possesses two buffers: a receive buffer and a transmit buffer. The receive buffer holds _DeviceSignals_ (currently floats) sent from an external interface, and the transmit buffer holds desired _DeviceSignal_ commands as determined by the DGI's load balancing module. Each buffer is implemented as a _std::vector_ and each index within the buffer corresponds to one _DeviceSignal_. The adapter possesses _std::maps_ for mapping _DeviceSignal_s to buffer indexes. The maps are populated by _IBufferAdapter::RegisterStateInfo_ and _IBufferAdapter::RegisterCommandInfo_, which are called by _CAdapterFactory_ upon creation of any adapter that inherits from _IBufferAdapter_. See _CAdapterFactory::InitializeAdapter_ for details.
 
 _CRtdsAdapter_ inherits from _IBufferAdapter_.
 
 ## ITcpAdapter
 
-_ITcpAdapter_ defines an adapter that connects to an external interface via TCP for sending and/or receiving data. Naturally, _ITcpAdapter_ possesses a socket used for TCP communications. The constructor expects a _boost::asio::io_service_, which will manage the adapter's TCP socket, and a _boost::property_tree::ptree_ containing host and port info. (_CAdapterFactory_ will pass the XML subtree of the Info tag, which is expected to contain host and port data, when it constructs an adapter derived from _ITcpAdapter_.) Currently, the entire device architecture uses one _io_service_, which _CAdapterFactory_ passes to _ITcpAdapter_s when they are created. (See "Updating CAdapterFactory above.) The socket is connected to an external host and port by calling _ITcpAdapter::Connect_. Subclasses are responsible for calling _ITcpAdapter::Connect_ within the implementation of _IBuffer::Start_.
+_ITcpAdapter_ defines an adapter that connects to an external interface via TCP for sending and/or receiving data. Naturally, _ITcpAdapter_ possesses a socket used for TCP communications. The constructor expects a _boost::asio::io_service_, which will manage the adapter's TCP socket, and a _boost::property_tree::ptree_ containing host and port info. (_CAdapterFactory_ will pass the XML subtree of the Info tag, which is expected to contain host and port data, when it constructs an adapter derived from _ITcpAdapter_.) Currently, the entire device architecture uses one _io_service_, which _CAdapterFactory_ passes to _ITcpAdapters_ when they are created. (See "Updating CAdapterFactory above.) The socket is connected to an external host and port by calling _ITcpAdapter::Connect_. Subclasses are responsible for calling _ITcpAdapter::Connect_ within the implementation of _IBuffer::Start_.
 
 Both _CRtdsAdapter_ and _CPscadAdapter_ inherit from _ITcpAdapter_.
