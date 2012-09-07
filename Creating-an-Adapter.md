@@ -41,4 +41,16 @@ You will need to update `CAdapterFactory::CreateAdapter` in order to allow creat
 
 Some adapters, like `CRtdsAdapter`, require knowledge of the devices they handle, but others, like `CPscadAdapter`, do not need such information. Currently, devices are only registered with an adapter if the adapter is a subclass of `IBufferAdapter` (such as `CRtdsAdapter`). If your adapter will not subclass `IBufferAdapter` but will require knowledge of the devices it is responsible for, you will need to make significant modifications to `CAdapterFactory::InitializeAdapter`.
 
-# Current Adapter Interfaces: IBufferAdapter and ITcpAdapter
+# Current Adapter Interfaces
+
+Your new adapter may be able to make use of an existing adapter interface.
+
+## IBufferAdapter
+
+`IBufferAdapter` defines an adapter that possesses two buffers: a receive buffer and a transmit buffer. The receive buffer holds `DeviceSignal`s (currently floats) sent from an external interface, and the transmit buffer holds desired `DeviceSignal` commands as determined by the DGI's load balancing module. Each buffer is implemented as a `std::vector<DeviceSignal>`. Each index within the buffer corresponds to one `DeviceSignal`. The adapter possesses maps for mapping `DeviceSignal`s to buffer indexes. The maps are populated by `IBufferAdapter::RegisterStateInfo` and `IBufferAdapter::RegisterCommandInfo`, which are called by `CAdapterFactory` upon creation of any adapter that inherits from `IBufferAdapter`. See `CAdapterFactory::InitializeAdapter` for details.
+
+`CRtdsAdapter` inherits from `IBufferAdapter`.
+
+## ITcpAdapter
+
+`ITcpAdapter` defines an adapter that connects to an external interface via TCP for sending and/or receiving data. Naturally, `ITcpAdapter` possesses a socket used for TCP communications. The constructor expects a `boost::asio::io_service`, which will manage the adapter's TCP socket. Currently, the entire device architecture uses one `io_service`, which `CAdapterFactory` passes to `ITcpAdapter`s when they are created. (See "Updating CAdapterFactory above.)
