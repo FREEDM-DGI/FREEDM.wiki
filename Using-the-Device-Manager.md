@@ -1,8 +1,19 @@
 _CDeviceManager_ is the interface between broker modules and the device architecture. _CDeviceManager_ allows modules to access sets of devices through a convenient interface and read device signals.
 
+This page will cover the more commonly-used operations of _CDeviceManager_ from the perspective of a broker module.
+
+# Singleton
+
 _CDeviceManager_ is a singleton, accessed through _CDeviceManager::Instance()_ and responsible for managing all of the devices attached to a DGI. It is therefore not possible to copy _CDeviceManager_.
 
-This page will cover the more commonly-used operations of _CDeviceManager_ from the perspective of a broker module.
+The following example obtains a reference to the device manager within local scope:
+
+```C++
+using namespace device;
+CDeviceManager & manager = CDeviceManager::Instance();
+```
+
+But generally you will access the device manager "on the fly," as shown in the examples below.
 
 # Retrieving and Using a Device
 
@@ -39,7 +50,7 @@ Of course, you can only call _CDeviceManager::GetDevice_ with the string name of
 
 # Working with Sets of Devices
 
-- This section is WIP -
+- This section is a work in progress!
 
 ## GetDevicesOfType
 
@@ -55,6 +66,12 @@ _CDeviceManager::GetNetValue_ is a convenient way to add up the total value of a
 
 ```C++
 using namespace device;
-typedef CDeviceDrer DRER;
-totalStorage = CDeviceManager::Instance().GetNetValue<DRER>(&DRER::GetGeneration);
+SignalValue totalGen = CDeviceManager::Instance().GetNetValue<CDeviceDrer>(&CDeviceDrer::GetGeneration);
+```
+
+A less-safe version accepting strings is also provided:
+
+```C++
+using namespace device;
+SignalValue totalGen = CDeviceManager::Instance().GetNetValue("Drer", "generation");
 ```
