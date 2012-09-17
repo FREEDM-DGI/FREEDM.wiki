@@ -1,10 +1,10 @@
-_CDeviceManager_ is the interface between broker modules and the device architecture. _CDeviceManager_ allows modules to access sets of devices and read device signals through a convenient interface.
+CDeviceManager is the interface between broker modules and the device architecture. CDeviceManager allows modules to access sets of devices and read device signals through a convenient interface.
 
-This page will cover the more commonly-used operations of _CDeviceManager_ from the perspective of a broker module.
+This page will cover the more commonly-used operations of CDeviceManager from the perspective of a broker module.
 
 # Singleton
 
-_CDeviceManager_ is a singleton, accessed through _CDeviceManager::Instance()_ and responsible for managing all of the devices attached to a DGI. It is therefore not possible to copy _CDeviceManager_.
+CDeviceManager is a singleton, accessed through _CDeviceManager::Instance()_ and responsible for managing all of the devices attached to a DGI. It is therefore not possible to copy CDeviceManager.
 
 The following example obtains a reference to the device manager within local scope:
 
