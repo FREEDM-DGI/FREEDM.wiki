@@ -50,9 +50,22 @@ Of course, you can only call _CDeviceManager::GetDevice_ with the string name of
 
 # Working with Groups of Devices
 
+The device manager provides several functions for working with groups of devices. They are presented here, in order of increasing abstraction.
+
 ## Get All Devices
 
-You can use _CDeviceManager::begin_ and _CDeviceManager::end_ to iterate through all devices in the array. These functions operate in the expected manner and return objects of type _CDeviceManager::iterator_. The device manager internally keeps devices as a map from string name to device pointer; although the map is private, this representation is guaranteed due to the exposed iterators. Therefore, dereferencing a _CDeviceManager::iterator_ will return a _std::pair<std::string, IDevice::Pointer>_. The devices are sorted alphabetically in order of device name.
+You can use _CDeviceManager::begin_ and _CDeviceManager::end_ to iterate through all devices in the array. These functions operate in the expected manner and return objects of type _CDeviceManager::iterator_. The device manager internally keeps devices as a map from string name to device pointer; although the map is private, this representation is guaranteed due to the exposed iterators. Therefore, dereferencing a _CDeviceManager::iterator_ will return a _std::pair<std::string, IDevice::Pointer>_. The devices are sorted alphabetically in order of device name. The following example iterates over all devices on the DGI:
+
+```C++
+using namespace device;
+CDeviceManager::iterator begin = CDeviceManager::Instance().begin();
+CDeviceManager::iterator end = CDeviceManager::Instance().end();
+for( CDeviceManager::iterator it = begin; it != end; ++it )
+{
+  std::pair<std::string, IDevice::Pointer> device = *it;
+  // Do something with the <name, device> pair
+}
+```
 
 ## GetDevicesOfType
 
@@ -70,9 +83,11 @@ using namespace device;
 std::multiset<CDeviceDrer> drers = CDeviceManager::instance().GetDevicesOfType("Drer");
 ```
 
+If you want to access all devices in the system without iterating over them, you can call this function templated on _IDevice_. (This is not possible with the string version of the function.)
+
 ## GetValues
 
-_CDeviceManager::GetValues_ might be a bit unintuitive. You give it a type of device and a signal of that type of device, and it returns a multiset containing the value for that signal on every device of that type on the DGI. For example, if the DGI has four DESDs, each with storage 1.0, 1.0, 1.5, and 2.0, the following call would return a multimap containing those values:
+_CDeviceManager::GetValues_ might be a bit unintuitive. You give it a type of device and a signal of that type of device, and it returns a multiset containing the value for that signal on every device of that type on the DGI. This is equivalent to calling _CDeviceManager::GetDevicesOfType_ and then calling a getter function on each of the returned devices. For example, if the DGI has four DESDs, each with storage 1.0, 1.0, 1.5, and 2.0, the following call would return a multimap containing those values:
 
 ```C++
 using namespace device;
