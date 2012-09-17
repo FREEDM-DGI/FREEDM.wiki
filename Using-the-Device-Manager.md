@@ -19,7 +19,7 @@ But generally you will access the device manager "on the fly," as shown in the e
 
 A device object (of type _IDevice::Pointer_) can be retrieved using _CDeviceManager::GetDevice_. This function expects a string containing the name of the device, as specified in the adapter specification.
 
-For example, if the adapter specification contains the following device:
+For example, if the adapter specification contains the following device, and you want to know its current gateway value:
 
 ```
 <entry index = "1">
@@ -29,7 +29,7 @@ For example, if the adapter specification contains the following device:
 </entry>
 ```
 
-Say you want to know the current gateway value of this device. You can then get an _IDevice::Pointer_ to the device, cast it to a _CDeviceSst::Pointer_, and find the gateway with the following code:
+The following code gets an _IDevice::Pointer_ to the device, casts it to a _CDeviceSst::Pointer_, and finds the gateway:
 
 ```C++
 using namespace device;
