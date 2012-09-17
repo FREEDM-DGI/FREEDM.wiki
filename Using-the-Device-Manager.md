@@ -21,15 +21,17 @@ For example, if the adapter specification contains the following device:
 Say you want to know the current gateway value of this device. You can then get an _IDevice::Pointer_ to the device, cast it to a _CDeviceSst::Pointer_, and find the gateway with the following code:
 
 ```C++
-device::IDevice::Pointer devPtr = device::CDeviceManager::Instance().GetDevice("MySstDevice");
-device::CDeviceSst::Pointer sstPtr = device::device_cast<device::CDeviceSst>(devPtr);
+using namespace device;
+IDevice::Pointer devPtr = CDeviceManager::Instance().GetDevice("MySstDevice");
+CDeviceSst::Pointer sstPtr = device_cast<CDeviceSst>(devPtr);
 SignalValue gateway = sstPtr->GetGateway();
 ```
 
 You could also avoid the cast by passing a string to _IDevice::Get_, at the expense of compile-time error checking:
 
 ```C++
-device::IDevice::Pointer devPtr = device::CDeviceManager::Instance().GetDevice("MySstDevice");
+using namespace device;
+IDevice::Pointer devPtr = CDeviceManager::Instance().GetDevice("MySstDevice");
 SignalValue gateway = devPtr->Get("gateway");
 ```
 
@@ -37,14 +39,22 @@ Of course, you can only call _CDeviceManager::GetDevice_ with the string name of
 
 # Working with Sets of Devices
 
+- This section is WIP -
+
 ## GetDevicesOfType
 
 You can use _CDeviceManager::GetDevicesOfType_ to access a vector containing every device of a particular type attached to the DGI.
 
 ## GetValueVector
 
+_CDeviceManager::GetValueVector_ returns
+
 ## GetNetValue
 
-# Adding and Removing Devices
+_CDeviceManager::GetNetValue_ is a convenient way to add up the total value of all signals for a particular type of device. It's basically the same as summing all the terms returned by _CDeviceManager::GetValueVector_, but with nicer syntax. For example, the following retrieves the total generation of all DESDs on the DGI:
 
-TODO should broker modules ever be doing this... ALMOST CERTAINLY NOT!! so why are they public?
+```C++
+using namespace device;
+typedef CDeviceDrer DRER;
+totalStorage = CDeviceManager::Instance().GetNetValue<DRER>(&DRER::GetGeneration);
+```
