@@ -46,7 +46,7 @@ IDevice::Pointer devPtr = CDeviceManager::Instance().GetDevice("MySstDevice");
 SignalValue gateway = devPtr->Get("gateway");
 ```
 
-Of course, you can only call _CDeviceManager::GetDevice_ with the string name of a device that you know is attached to the DGI. If the device does not exist, a warning will be logged and an invalid pointer will be returned. Attempting to dereference this pointer will cause a segfault. Similarly, you should only use _IDevice::Get_ when you are sure that the string parameter you are sending represents a valid signal for that device (as defined in the adapter specification); behavior when the device signal is invalid is adapter-defined, though it's reasonable to expect adapters to throw a _std::runtime_error_ on an invalid get operation.
+Of course, you can only call _CDeviceManager::GetDevice_ with the string name of a device that you know is attached to the DGI. If the device does not exist, a warning will be logged and an invalid pointer will be returned. Attempting to dereference this pointer will cause a segfault. Similarly, you should only use _IDevice::Get_ when you are sure that the string parameter you are sending represents a valid signal for that device (as defined in the adapter specification); behavior when the device signal is invalid is adapter-defined, though it's reasonable to expect adapters to throw a _std::runtime_error_ on an invalid get operation (crashing the system).
 
 # Working with Groups of Devices
 
