@@ -1,8 +1,8 @@
-_CDeviceManager_ is the interface between broker modules and the device architecture. _CDeviceManager_ allows modules to add and remove devices from the DGI, access sets of devices through a convenient interface, and read device signals.
+_CDeviceManager_ is the interface between broker modules and the device architecture. _CDeviceManager_ allows modules to access sets of devices through a convenient interface and read device signals.
 
 _CDeviceManager_ is a singleton, accessed through _CDeviceManager::Instance()_ and responsible for managing all of the devices attached to a DGI. It is not possible to copy _CDeviceManager_.
 
-# Retrieving a Device
+# Retrieving and Using a Device
 
 A device object (of type _IDevice::Pointer_) can be retrieved using _CDeviceManager::GetDevice_. This function expects a string containing the name of the device, as specified in the adapter specification.
 
@@ -24,14 +24,25 @@ device::CDeviceSst::Pointer sstPtr = device::device_cast<device::CDeviceSst>(dev
 SignalValue gateway = sstPtr->GetGateway();
 ```
 
-You can also avoid the cast by passing a string to _IDevice::Get_, at the expense of compile-time error checking:
+You could also avoid the cast by passing a string to _IDevice::Get_, at the expense of compile-time error checking:
 
 ```C++
 device::IDevice::Pointer devPtr = device::CDeviceManager::Instance().GetDevice("MySstDevice");
 SignalValue gateway = devPtr->Get("gateway");
 ```
 
-* how to retrieve device based on class & member function
-* how to retrieve device based on string identifiers
-* how to know what identifiers are available for devices & device signals
-* documentation / sample usage of the device access functions (not covered above)
+Of course, you can only call _CDeviceManager::GetDevice_ with the string name of a device that you know is attached to the DGI. If the device does not exist, a warning will be logged and an invalid pointer will be returned. Attempting to dereference this pointer will cause a segfault. Similarly, you should only use _IDevice::Get_ when you are sure that the string parameter you are sending represents a valid signal for that device (as defined in the adapter specification); behavior when the device signal is invalid is adapter-defined.
+
+# Working with Sets of Devices
+
+## GetDevicesOfType
+
+You can use _CDeviceManager::GetDevicesOfType_ to access a vector containing every device of a particular type attached to the DGI.
+
+## GetValueVector
+
+## GetNetValue
+
+# Adding and Removing Devices
+
+TODO should broker modules ever be doing this... ALMOST CERTAINLY NOT!! so why are they public?
