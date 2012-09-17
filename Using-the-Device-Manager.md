@@ -1,10 +1,10 @@
-CDeviceManager is the interface between broker modules and the device architecture. CDeviceManager allows modules to access sets of devices and read device signals through a convenient interface.
+CDeviceManager is the interface between broker modules and the device architecture. CDeviceManager allows modules to access sets of devices and read device signals through a convenient interface. It's important to remember that the manager is responsible only for the devices attached to its DGI - you can't use this class to learn about the devices of another DGI in the system.
 
 This page will cover the more commonly-used operations of CDeviceManager from the perspective of a broker module.
 
 # Singleton
 
-CDeviceManager is a singleton, accessed through _CDeviceManager::Instance()_ and responsible for managing all of the devices attached to a DGI. It is therefore not possible to copy CDeviceManager.
+CDeviceManager is a singleton, accessed through _CDeviceManager::Instance()_. It is therefore not possible to copy CDeviceManager.
 
 The following example obtains a reference to the device manager within local scope:
 
@@ -54,7 +54,7 @@ The device manager provides several functions for working with groups of devices
 
 ## Get All Devices
 
-You can use _CDeviceManager::begin_ and _CDeviceManager::end_ to iterate through all devices in the array. These functions operate in the expected manner and return objects of type _CDeviceManager::iterator_. The device manager internally keeps devices as a map from string name to device pointer; although the map is private, this representation is guaranteed due to the exposed iterators. Therefore, dereferencing a _CDeviceManager::iterator_ will return a _std::pair<std::string, IDevice::Pointer>_. The devices are sorted alphabetically in order of device name. The following example iterates over all devices on the DGI:
+You can use _CDeviceManager::begin_ and _CDeviceManager::end_ to iterate through all devices on the DGI. These functions operate in the expected manner and return objects of type _CDeviceManager::iterator_. The device manager internally keeps devices as a map from string name to device pointer; although the map is private, this representation is guaranteed due to the exposed iterators. Therefore, dereferencing a _CDeviceManager::iterator_ will return a _std::pair<std::string, IDevice::Pointer>_. The devices are sorted alphabetically in order of device name. The following example iterates over all devices on the DGI:
 
 ```C++
 using namespace device;
