@@ -1,4 +1,3 @@
-## Brief Introduction
 This documentation is mainly for some changes in State Collection to work for multiple devices states request from other module.
 
 ## Data Structure in State Collection:
@@ -14,12 +13,12 @@ TakeSnapshot() will be called to obtain the states of various devices through fu
 
 HandleAny() will be called to save any in-transit messages during the state collection cycle. Each in-transit message will be added as a sub ptree.
 
-        ptree sub_ptree;
-        sub_ptree.add("type", "Message");
-        sub_ptree.add("signal", "inchannel");
-        sub_ptree.add("value", intransit);
-        m_.m_submessages.add_child("sc.collects.collect", sub_ptree);
-        m_curstate = m_.GetSubMessages();
+    ptree sub_ptree;
+    sub_ptree.add("type", "Message");
+    sub_ptree.add("signal", "inchannel");
+    sub_ptree.add("value", intransit);
+    m_.m_submessages.add_child("sc.collects.collect", sub_ptree);
+    m_curstate = m_.GetSubMessages();
 
 ## State Collection Interface:
 State Collection is a passive process that won’t be started until it receives a message from other modules. It communicates with other modules through message passing.
@@ -57,38 +56,37 @@ The following example illustrates the Load Balance (LB) calling State Collection
 LB can print out the states based on the type: 
 
     ptree pt = msg.GetSubMessages();
-
     if(pt.get_child_optional("CollectedState.gateway"))
     {
-	BOOST_FOREACH(ptree::value_type &v, pt.get_child("CollectedState.gateway"))
-	{
-	    Logger.Notice << "SC module returned gateway values: "
-			  << v.second.data() << std::endl;
-	}
+        BOOST_FOREACH(ptree::value_type &v, pt.get_child("CollectedState.gateway"))
+        {
+            Logger.Notice << "SC module returned gateway values: "
+                          << v.second.data() << std::endl;
+        }
     }
     else if(pt.get_child_optional("CollectedState.geneartion"))
     {
-	BOOST_FOREACH(ptree::value_type &v, pt.get_child("CollectedState.generation"))
-	{
-	    Logger.Notice << "SC module returned generation values: "
-			  << v.second.data() << std::endl;
-	}
+        BOOST_FOREACH(ptree::value_type &v, pt.get_child("CollectedState.generation"))
+        {
+            Logger.Notice << "SC module returned generation values: "
+                          << v.second.data() << std::endl;
+        }
     }
     else if(pt.get_child_optional("CollectedState.storage"))
     {
-	BOOST_FOREACH(ptree::value_type &v, pt.get_child("CollectedState.storage"))
-	{
-	    Logger.Notice << "SC module returned storage values: "
-			  << v.second.data() << std::endl;
-	}
+        BOOST_FOREACH(ptree::value_type &v, pt.get_child("CollectedState.storage"))
+        {
+            Logger.Notice << "SC module returned storage values: "
+                          << v.second.data() << std::endl;
+        }
     }
     else if(pt.get_child_optional("CollectedState.drain"))
     {
-	BOOST_FOREACH(ptree::value_type &v, pt.get_child("CollectedState.drain"))
-	{
-	    Logger.Notice << "SC module returned drain values: "
-			  << v.second.data() << std::endl;
-	}
+        BOOST_FOREACH(ptree::value_type &v, pt.get_child("CollectedState.drain"))
+        {
+            Logger.Notice << "SC module returned drain values: "
+                          << v.second.data() << std::endl;
+        }
     }
     else if(pt.get_child_optional("CollectedState.intransit"))
     {
