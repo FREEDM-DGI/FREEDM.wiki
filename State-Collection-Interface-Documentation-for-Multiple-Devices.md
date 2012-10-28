@@ -96,3 +96,16 @@ LB can print out the states based on the type:
                           << v.second.data() << std::endl;
         }
     }
+
+## Test Environment Requirement:
+Load_Timeout, State_Timeout in LoadBalance.hpp and phase for State Collection in PosixMain.cpp need increasing as the number of device is increasing.
+
+Two devices: 
+* Load_Timeout = 400ms
+* State_Timeout = 800ms
+* SC_timer = 800ms
+
+Three devices:
+* Load_Timeout = 400ms
+* State_Timeout = 1000ms
+* SC_timer = 1000ms
