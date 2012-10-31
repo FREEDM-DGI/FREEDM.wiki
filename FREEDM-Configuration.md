@@ -32,7 +32,7 @@ This section lists system requirements for the FREEDM-DGI. Because the FREEDM-DG
 
 ### Broker Requirements:
 
-- Boost 1.46 with binaries:
+- Boost 1.49 with binaries:
   - Boost.System
   - Boost.Thread
   - Boost.Serialization
@@ -40,14 +40,14 @@ This section lists system requirements for the FREEDM-DGI. Because the FREEDM-DG
 
 ### Interface Requirements:
 
-- Boost 1.46 with binaries:
+- Boost 1.49 with binaries:
   - Boost.System
   - Boost.Thread
   - Boost.ProgramOptions
 
 ### Simulation Requirements:
 
-- PSCAD V4.4 Educational Edition
+- PSCAD v4.4 Educational Edition
 - GFortran Compiler
 - sys/socket.h
 - netdb.h
@@ -62,8 +62,6 @@ This section lists system requirements for the FREEDM-DGI. Because the FREEDM-DG
 ## Installation Outline
 This section gives an outline of the steps required to install a FREEDM-DGI component. It is meant to be used as a reference once the remainder of the tutorial has been understood:
 
-**Changed from 1.0: The PosixBroker binary is now created in FREEDM/Broker and all config files must be placed in FREEDM/Broker/config**
-
     navigate to the base directory (FREEDM/Broker)
     cmake CMakeLists.txt -DUSE_DEVICE_(PSCAD|RTDS)=On -DUSE_DEVICE_(RTDS|PSCAD)=Off
     cp config/samples/freedm.cfg config/
@@ -74,8 +72,8 @@ This section gives an outline of the steps required to install a FREEDM-DGI comp
     navigate to where the binary was created (FREEDM/Broker)
     run the executable (./PosixBroker)
 
-## Boost 1.46
-The recommended method to install Boost is through your system's package manager. In Ubuntu, install the package for libboost-all-dev of version 1.46.1 or newer. If a package is unavailable, refer to the [Boost documentation](http://www.boost.org/doc/libs/1_46_1/more/getting_started/unix-variants.html) on the manual installation procedure. [Section 1](http://www.boost.org/doc/libs/1_46_1/more/getting_started/unix-variants.html#get-boost) and [Section 5](http://www.boost.org/doc/libs/1_46_1/more/getting_started/unix-variants.html#prepare-to-use-a-boost-library-binary) are both relevant. For manual installations, remember to prepare binaries for the system requirements stated earlier, and remember to set the system path variable to include the Boost directory by adding `export BOOST_ROOT=/usr/local/boost/` to ~/.bashrc (assuming Boost is installed to that location).
+## Boost 1.49
+The recommended method to install Boost is through your system's package manager. In Ubuntu, install the package for libboost-all-dev of version 1.49 or newer. If a package is unavailable, refer to the [Boost documentation](http://www.boost.org/doc/libs/1_49/more/getting_started/unix-variants.html) on the manual installation procedure. [Section 1](http://www.boost.org/doc/libs/1_49/more/getting_started/unix-variants.html#get-boost) and [Section 5](http://www.boost.org/doc/libs/1_49/more/getting_started/unix-variants.html#prepare-to-use-a-boost-library-binary) are both relevant. For manual installations, remember to prepare binaries for the system requirements stated earlier, and remember to set the system path variable to include the Boost directory by adding `export BOOST_ROOT=/usr/local/boost/` to ~/.bashrc (assuming Boost is installed to that location).
 
 ## freedm.cfg
 freedm.cfg is the main configuration file for the FREEDM software. Configuration of this file is the hardest part of the installation procedure. This section should be well understood. A sample configuration file is available in FREEDM/Broker/config/samples and should be copied to FREEDM/Broker/config and modified.
