@@ -3,34 +3,9 @@
 This tutorial covers the installation and use of the FREEDM-DGI.
 
 ## Download
-**[FREEDM DGI 1.1.0 Download](https://github.com/scj7t4/FREEDM/zipball/1.1.0)**
+**[FREEDM DGI 1.2.0 Download](https://github.com/downloads/scj7t4/FREEDM/freedm-dgi-1.2.0.tar.gz)**
 
 You should acquire FREEDM-DGI from the above link and nowhere else. If you choose to checkout the repository from github, be aware that the branch for the above release is [release](https://github.com/scj7t4/FREEDM/tree/release), not master. **The master branch is unsupported.**
-
-Note that we've changed some of the organization of the project since the last release. Please re-read this document carefully to avoid any problems. We recommend you setup FREEDM 1.1 in a directory independent of the 1.0 release.
-
-This release includes an experimental driver for RTDS that no longer requires the CLineServer. However, if you run into issues, the PSCAD-Interface code remains unchanged since the last release and any interfacing solutions involving modifications to the PSCAD-Interface should still work. (Your mileage may vary.)
-
-## What's New in This Release
-* Stability improvements for State Collection and Load Balancing
-* Prototype Real-Time Round Robin Scheduling Service (See [[Keeping It Real-Time]] and [[Timer Settings in the Real time code]] for information on the scheduler and how to adjust the RT parameters)
-* Experimental RTDS Interface code
-* Enhanced debugging
-
-## Notice!
-
-Some machines require the -lpthread flag to compile FREEDM, whereas others require that this flag is not present. If during compilation you get this error:
-
-    Linking CXX executable PosixBroker
-    /usr/bin/ld: src/libbroker.a(GroupManagement.cpp.o): undefined reference to symbol 'pthread_mutexattr_settype@@GLIBC_2.2.5'
-    /usr/bin/ld: note: 'pthread_mutexattr_settype@@GLIBC_2.2.5' is defined in DSO /lib/x86_64-linux-gnu/libpthread.so.0 so try adding it to the linker command line
-    /lib/x86_64-linux-gnu/libpthread.so.0: could not read symbols: Invalid operation
-    collect2: ld returned 1 exit status
-    make[2]: *** [PosixBroker] Error 1
-    make[1]: *** [CMakeFiles/PosixBroker.dir/all] Error 2
-    make: *** [all] Error 2
-
- Open the file FREEDM/Broker/CMakeLists.txt, locate the line `set(COMMON_FLAGS "-g -lpthread")`, and change it to `set(COMMON_FLAGS "-g")`
 
 # System Overview
 ## FREEDM Architecture
