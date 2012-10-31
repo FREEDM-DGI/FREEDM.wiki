@@ -2,9 +2,7 @@ Welcome to the FREEDM Wiki!
 
 Developers outside of Missouri S&T are encouraged to use the stable [release branch](https://github.com/scj7t4/FREEDM/tree/release), rather than master. The master branch is our unstable development branch and is not always ready for use.
 
-Please note that the latest device architecture changes (needed for the RSC project) are not yet in either the release or master branches. We are aiming to verify and merge these changes as soon as possible.
-
-## FREEDM 1.1 User Guide
+## FREEDM 1.2 User Guide
 * [[FREEDM Configuration]] Tutorial for the current release
 * [[Setting up PSCAD]] Details how to use the PSCAD Driver
 * [[Run with RTDS]] Explains how to run FREEDM code using the RTDS simulation
@@ -25,7 +23,7 @@ Please note that the latest device architecture changes (needed for the RSC proj
 * [[Faster Compilation of FREEDM]] How to increase your compilation speed by 63%.
 
 ## Device and Adapter Tutorials
-These pages document the latest device/adapter changes in the AdapterRefactor branch. These changes are not yet available in the release branch or the master.
+These pages document the latest device/adapter changes in the AdapterRefactor branch. This documentation does not cover the old architecture in FREEDM 1.2.
 * [[Writing the Adapter Specification]] explains how to configure adapters and their devices.
 * [[Using the Device Manager]] explains to access and manipulate devices.
 * [[Creating a Device Type]] explains how to create a new device type.
