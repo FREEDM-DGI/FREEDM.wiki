@@ -36,6 +36,7 @@ These pages document the latest device/adapter changes in the AdapterRefactor br
 * [[Using Sockets in PSCAD]] explains how to send and receive data in PSCAD using TCP sockets.
 
 ## Design Documentation & Tutorials
+* [[FREEDM Cluster II: The-Wrath of Kahn]] Stuff about the cluster
 * [Doxygen Documentation](http://scj7t4.github.com/FREEDM/index.html)
 * [[Shared PeerNode Structure]] tells about the base peernode structure used by group management.
 * [[Configuring FREEDM]] explains how to configure DGI over multiple computers
