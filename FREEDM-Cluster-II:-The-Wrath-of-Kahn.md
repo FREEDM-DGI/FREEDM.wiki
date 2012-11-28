@@ -31,7 +31,7 @@ Note that Port 22 is the default port of ssh
 * Port 2023 -> manectric.freedm:22
 * Port 2024 -> galvantula.freedm:22
 * Port 2025 -> zapdos.freedm:22
-* Port 2026 -> raiku.freedm:22
+* Port 2026 -> raikou.freedm:22
 * Port 2027 -> thundurus.freedm:22
 * Port 2028 -> voltorb.freedm:22
 * Port 2029 -> chinchou.freedm:22
