@@ -23,7 +23,7 @@ Developers outside of Missouri S&T are encouraged to use the stable [release bra
 * [[Faster Compilation of FREEDM]] How to increase your compilation speed by 63%.
 
 ## Device and Adapter Tutorials
-These pages document the latest device/adapter changes in the AdapterRefactor branch. This documentation does not cover the old architecture in FREEDM 1.2.
+These pages document the latest device/adapter changes in the master branch. _This documentation does not apply to FREEDM v1.2._
 * [[Writing the Adapter Specification]] explains how to configure adapters and their devices.
 * [[Using the Device Manager]] explains to access and manipulate devices.
 * [[Creating a Device Type]] explains how to create a new device type.
