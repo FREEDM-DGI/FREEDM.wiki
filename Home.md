@@ -37,7 +37,6 @@ These pages document the latest device/adapter changes in the master branch. _Th
 
 ## Design Documentation & Tutorials
 * [[FREEDM Cluster II: The-Wrath of Kahn]] Stuff about the cluster
-* [Doxygen Documentation](http://scj7t4.github.com/FREEDM/index.html)
 * [[Shared PeerNode Structure]] tells about the base peernode structure used by group management.
 * [[Configuring FREEDM]] explains how to configure DGI over multiple computers
 * [[Using Fabric]] explains how to use Python's Fabric to launch DGI networks quickly
