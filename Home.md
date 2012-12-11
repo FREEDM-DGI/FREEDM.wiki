@@ -44,6 +44,7 @@ These pages document the latest device/adapter changes in the master branch. _Th
 * [[Code Formatting with Astyle]] explains how to use astyle to reformat your old code
 * [[State Collection Interface Documentation]] explains how state collection works in DGI
 * [[Group Management Interface Documentation]] explains how modules can query group management instances for their current state.
+* [[Cross Compile Guide For TS 7800]] Explains how to cross compile FREEDM for a TS-7800.
 
 ## Old Docs
 * [[FREEDM Configuration (1.0)]] This is the only tutorial to use for installation of FREEDM v1.0
