@@ -27,6 +27,8 @@ All external access can be done via the router for the internal network (Posted 
 
 Note that Port 22 is the default port of ssh
 
+r02scj7t4.device.mst.edu:xxxx
+
 * Port 2022 -> raichu.freedm:22
 * Port 2023 -> manectric.freedm:22
 * Port 2024 -> galvantula.freedm:22
