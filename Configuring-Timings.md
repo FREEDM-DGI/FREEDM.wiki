@@ -4,7 +4,7 @@ A snapshot of the in development TimingsConfig branch that this article is writt
 
 This particular snapshot includes the new changes to the device adapters. Upgrading from release 1.2.0 requires additional configuration changes (See [[Writing the adapter specification]]; This replaces fpga.xml)
 
-A sample timings file is available in the `config/samples` folder. This timing setup is based on the currently established timings in master. I will make more timings available as I figure them out; they will be posted as download links in this article.
+A sample timings file is available in the `config/samples` folder. This timing setup is based on the currently established timings in master. I will make more timings available as I figure them out; they will be posted as download links in this article. A timing profile should be `config/timings.cfg`
 
 ## Timing Settings
 
