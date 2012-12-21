@@ -6,6 +6,9 @@ This particular snapshot includes the new changes to the device adapters. Upgrad
 
 A sample timings file is available in the `config/samples` folder. This timing setup is based on the currently established timings in master. I will make more timings available as I figure them out; they will be posted as download links in this article. A timing profile should be `config/timings.cfg`
 
+### Timing Samples
+* [TS-7800](https://raw.github.com/scj7t4/FREEDM/TimingsConfig/Broker/config/samples/timings-ts7800.cfg) - A config that works with one TS-7800 forming five node groups.
+
 ## Timing Settings
 
 A quick reminder about the real-time scheduler. We currently operate a round robin real-time scheduler. I will refer to a modules individual processing time as its "Phase". A round is composed of a GM Phase, an SC Phase and a LB Phase.
