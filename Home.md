@@ -29,6 +29,9 @@ These pages document the latest device/adapter changes in the master branch. _Th
 * [[Using the Device Manager]] explains to access and manipulate devices.
 * [[Creating a Device Type]] explains how to create a new device type.
 * [[Creating an Adapter]] explains how to create a new adapter.
+
+These pages document the PlugNPlay sidebranch. These changes are not yet in master.
+
 * [[Plug and Play Configuration]] explains how to configure plug and play devices.
 * [[Plug and Play TCP Protocol]] explains the packet format used by plug and play devices.
 
