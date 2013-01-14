@@ -68,6 +68,7 @@ The first line of the packet differs depending on whether it is sent by the cont
     \r\n
 
 An example sent by the DGI would be:
+
     DeviceCommands\r\n
     Device Signal Value\r\n
     Device Signal Value\r\n
