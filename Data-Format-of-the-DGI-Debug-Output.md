@@ -3,10 +3,9 @@ This document describes data format of the DGI debug output. Currently, we offer
 # Settings in FREEDM/Broker/config/logger.cfg
 
  `LoadBalance.cpp=4`
- `StateCollection.cpp=4`
 
 # DGI Debug Output
 The output format contains time, corresponding filename and its output status.
 
 ## Debug output for LoadBalance.cpp=4
-## Debug output for StateCollection.cpp=4
+![Debug Output for LB](http://i.imgur.com/g0Aw7XK.jpg)
