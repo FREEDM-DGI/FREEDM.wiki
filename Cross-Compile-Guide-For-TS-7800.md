@@ -5,7 +5,7 @@ Compiling FREEDM on the TS-7800 takes a long time. We can do it faster by cross 
 I am assuming you are using the 2.6.34 kernel provided for the TS-7800. It is my understanding it is the only one you can get boost working on.
 
 What you need:
-* A copy of the source tarball for the kernel for the TS-7800. You can grab it from [this link](ftp://ftp.embeddedarm.com/ts-arm-sbc/ts-7800-linux/sources/2.6.34.tar.gz)
+* A copy of the source tarball for the kernel for the TS-7800. You can grab it from [this link](ftp://ftp.embeddedarm.com/ts-arm-sbc/ts-7800-linux/sources/linux-2.6.34-ts-src-nov-11-2011.tar.gz)
 * A copy of crosstool-ng installed on your system. On Archlinux it is available from AUR so I assume it is available via Apt on debian and ubuntu. My version was 1.17.0. Other versions may not have the correct versions of the various libraries, YMMV.
 * An internet connection on the machine you are building crosstool on
 * g++, gcc, and subversion.
