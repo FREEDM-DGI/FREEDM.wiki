@@ -8,6 +8,7 @@ What you need:
 * A copy of the source tarball for the kernel for the TS-7800. You can grab it from [this link](ftp://ftp.embeddedarm.com/ts-arm-sbc/ts-7800-linux/sources/2.6.34.tar.gz)
 * A copy of crosstool-ng installed on your system. On Archlinux it is available from AUR so I assume it is available via Apt on debian and ubuntu. My version was 1.17.0. Other versions may not have the correct versions of the various libraries, YMMV.
 * An internet connection on the machine you are building crosstool on
+* g++, gcc, and subversion.
 
 Cross compilation will be possible in FREEDM v1.3.  *Please note that cross compilation of FREEDM v1.2 is not possible.* 
 
