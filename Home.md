@@ -12,6 +12,7 @@ Developers outside of Missouri S&T are encouraged to use the stable [release bra
 * [[Keeping it Real Time]] Shows how the real time scheduler could work.
 * [[Timer Settings in the Real Time Code]] A note about the use of timers. 
 * [[ReadHandler Changes]] Documents the changes to the module ReadHandlers pushed on 7-25-2012
+* [[Reading Group State From CDeviceLogger]] Allows accessing the group status via a device.
 
 ## Using Git
 * [[Using Git for Fun and Profit]] Gets you started with git
