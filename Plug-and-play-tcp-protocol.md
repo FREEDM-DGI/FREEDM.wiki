@@ -35,7 +35,7 @@ DGI may encounter an error and choose to terminate a connection when it receives
 
 ## Messages sent by Device Controller
 ### Hello
-The device controller must indicate to CAdapterFactory (a) to which port the DGI's session messages should be sent, and (b) the names and types of all of its devices. The packet shall be sent to a port specified in a configuration file and its format shall be:
+The device controller must indicate to CAdapterFactory the names and types of all of its devices. The packet shall be sent to a port on the DGI specified in a configuration file and its format shall be:
 
     Hello\r\n
     Device1Type Device1Name\r\n
