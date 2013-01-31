@@ -38,6 +38,7 @@ DGI may encounter an error and choose to terminate a connection when it receives
 The device controller must indicate to CAdapterFactory the names and types of all of its devices. The packet shall be sent to a port on the DGI specified in a configuration file and its format shall be:
 
     Hello\r\n
+    unique-name-of-controller\r\n
     Device1Type Device1Name\r\n
     Device2Type Device2Name\r\n
     …
