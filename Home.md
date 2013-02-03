@@ -8,6 +8,7 @@ Developers outside of Missouri S&T are encouraged to use the stable [release bra
 * [[Run with RTDS]] Explains how to run FREEDM code using the RTDS simulation
 
 ## In Development
+* [[FREEDM 1.3 Configuration]] Tutorial for the next release
 * [[Configuring Timings]] Tips on how to adjust the real time parameters
 * [[Keeping it Real Time]] Shows how the real time scheduler could work.
 * [[Timer Settings in the Real Time Code]] A note about the use of timers. 
