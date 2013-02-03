@@ -1,6 +1,6 @@
 Welcome to the FREEDM Wiki!
 
-Developers outside of Missouri S&T are encouraged to use the stable [release branch](https://github.com/scj7t4/FREEDM/tree/release), rather than master. The master branch is our unstable development branch and is not always ready for use.
+Developers outside of Missouri S&T are encouraged to use the stable [release branch](https://github.com/scj7t4/FREEDM/tree/release), rather than master. The master branch is our unstable development branch and contains experimental, unsupported code.
 
 ## FREEDM 1.2 User Guide
 * [[FREEDM Configuration]] Tutorial for the current release
