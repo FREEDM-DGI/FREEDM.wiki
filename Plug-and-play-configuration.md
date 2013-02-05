@@ -10,6 +10,7 @@ This document describes how to configure FREEDM to use plug and play devices. Pl
 # Device Configuration
 1. Navigate to the `DeviceController` directory.
 1. Copy the sample file `controller.cfg.sample` to `controller.cfg`.
+1. Change `name=x` in controller.cfg to any name that no other controller connecting to this DGI will have.
 1. Change `host=X` in controller.cfg to the hostname of the machine that will run the DGI.
 1. Change `port=X` in controller.cfg to the port number the device will use to initiate communication with DGI. This value must be the same as the `factory-port` option listed above.
 1. Copy the sample file `dsp-script.txt.sample` to `dsp-script.txt`.
