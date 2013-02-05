@@ -5,6 +5,7 @@ Developers outside of Missouri S&T are encouraged to use the stable [release bra
 ## FREEDM 1.2 User Guide
 * [[FREEDM Configuration]] Tutorial for the current release
 * [[Setting up PSCAD]] Details how to use the PSCAD Driver
+* [[CMake Tutorial]] A guide to the compilation and configuration of the FREEDM DGI.
 * [[Run with RTDS]] Explains how to run FREEDM code using the RTDS simulation
 
 ## In Development
@@ -20,10 +21,6 @@ Developers outside of Missouri S&T are encouraged to use the stable [release bra
 * [[A General Git Work Flow]] A workflow that will cause very few heart-aches.
 * [Git Workflow Presentation](https://docs.google.com/presentation/d/1xkzZtB6TdljOmJN1C4SgU_VMdfKsSfza6E8jPOZHJsQ/edit) Stephen's presentation showing a good Git workflow.
 * [Git Pull Requests Presentation](https://docs.google.com/presentation/d/1VDBac6PDuUK6Ivcz5Te1RGgDI6mPP64R7qexaCAb4rE/edit) Another git presentation, this one is on how to use the pull request system.
-
-## Compiling FREEDM
-* [[CMake Tutorial]] A guide to the compilation and configuration of the FREEDM DGI.
-* [[Faster Compilation of FREEDM]] How to increase your compilation speed by 63%.
 
 ## Device and Adapter Tutorials
 These pages document the latest device/adapter changes in the master branch. _This documentation does not apply to FREEDM v1.2._
