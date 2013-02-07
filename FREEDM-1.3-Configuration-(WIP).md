@@ -1,19 +1,20 @@
-This tutorial covers the installation and use of the FREEDM DGI release 1.3.
-
-## Download
-**FIXME update this link; it should point to a git tag**
-**[FREEDM DGI 1.3.0 Download](https://github.com/downloads/scj7t4/FREEDM/freedm-dgi-1.2.0.tar.gz)**
+This tutorial covers the installation and use of the [FREEDM DGI version 1.3.0](https://github.com/downloads/scj7t4/FREEDM/freedm-dgi-1.2.0.tar.gz).  (TODO: fix link)
 
 You should acquire the DGI from the above link and nowhere else. If you choose to checkout the repository from GitHub, be aware that the branch for the above release is [release](https://github.com/scj7t4/FREEDM/tree/release), not master. The master branch is *unsupported* and *experimental*.
 
-# System Overview
-## FREEDM Architecture
 The FREEDM simulation consists of two separate programs: the FREEDM DGI and the PSCAD Interface. A typical simulation environment will include multiple DGI, typically three or five, which may run on the same Linux machine or on different machines. The simulation runs on Windows, either in PSCAD, in which case the DGI will communicate with the PSCAD Interface on a Linux machine, or in RSCAD with an RTDS, in which case the DGI will communicate with FPGAs.
 
-## System Requirements
+# Outline
+
+1. System Requirements
+2. DGI Installation
+3. Configuring Device Drivers
+4. Obtaining Support
+
+# System Requirements
 This section lists system requirements for the FREEDM simulation.
 
-### DGI and PSCAD Interface Requirements
+## DGI and PSCAD Interface Requirements
 
 The DGI and PSCAD Interface are tested on recent versions of popular GNU/Linux distributions and require components that can generally be installed from your package manager; however, for slower distributions (specifically Debian) you may need newer versions of these components than provided by your package manager. The version numbers provided are known-good versions, NOT minimum versions -- we recommend installing these components with your package manager and only upgrading to the specified versions if you experience problems.
 
@@ -22,21 +23,21 @@ The DGI and PSCAD Interface are tested on recent versions of popular GNU/Linux d
 - Boost 1.50, including binaries
 - Python 2.7 (required by the DGI but not the PSCAD Interface)
 
-### Boost
+## Boost
 The recommended method to install Boost is through your system's package manager. However, if you get Boost-related errors when compiling the DGI then you may require a newer version of Boost than provided by your distribution; for example, Boost 1.42, provided by Debian Squeeze, is known to be too old. In this case, refer to the [Boost documentation](http://www.boost.org/doc/) for instructions on compiling a newer version of Boost and installing it to `/usr/local/boost`. Some binary libraries are required; CMake will tell you which ones you are missing when you attempt to compile the DGI. Also remember to set the system path variable to include the Boost directory: `echo 'export BOOST_ROOT=/usr/local/boost/' >> ~/.bashrc`
 
-### Python
+## Python
 
 FREEDM v1.3 uses Python 2. The python2 environment variable is required and must point to your python2 executable. This is set automatically on recent distributions, but for older systems like Debian Squeeze you will need to export it yourself: `echo 'export python2=/usr/bin/python' >> ~/.bashrc`
 
-### PSCAD Simulation Requirements:
+## PSCAD Simulation Requirements:
 
 - PSCAD v4.4 Educational Edition
 - GFortran compiler
 - sys/socket.h
 - netdb.h
 
-# DGI Broker Installation
+# DGI Installation
 ## Installation Outline
 This section gives an outline of the steps required to install the DGI. It is meant to be used as a reference once the remainder of the tutorial has been understood:
 
@@ -98,6 +99,4 @@ This error occurs when the system path directory is not set to include the Boost
 By this point you should have selected either PSCAD or RTDS for your device driving solution. Please continue from [[Run with RTDS]] or [[Setting Up PSCAD]] to continue.
 
 # Obtaining Support
-** This is wrong, issues are for real problems, not support requests. We should take support at freedm-dgi-grp@mst.edu but we need to "open" the group to allow posts from nonmembers (this does not mean nonmembers should be able to read the group).**
-
-The FREEDM DGI authors are not required to respond to personal requests for help via e-mail. If there is an issue with the installation or use of the FREEDM DGI software, open an issue on the GitHub issue tracker to receive support. The issue tracker can be located [here](https://github.com/scj7t4/FREEDM/issues). Direct e-mail communication with a FREEDM-DGI author may not be acknowledged and is discouraged. Use the issue tracker for maximum support.
+If there is an issue with the installation or use of the FREEDM DGI software, open an issue on the GitHub issue tracker to receive support. The issue tracker can be located [here](https://github.com/scj7t4/FREEDM/issues). Direct e-mail communication with a FREEDM-DGI author may not be acknowledged and is discouraged. Use the issue tracker for maximum support.
