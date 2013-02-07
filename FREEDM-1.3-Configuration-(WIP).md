@@ -4,12 +4,14 @@ You should acquire the DGI from the above link and nowhere else. If you choose t
 
 The FREEDM simulation consists of two separate programs: the FREEDM DGI and the PSCAD Interface. A typical simulation environment will include multiple DGI, typically three or five, which may run on the same Linux machine or on different machines. The simulation runs on Windows, either in PSCAD, in which case the DGI will communicate with the PSCAD Interface on a Linux machine, or in RSCAD with an RTDS, in which case the DGI will communicate with FPGAs.
 
+
 # Guide Outline
 
 1. System Requirements
 2. DGI Installation
 3. Configuring Device Drivers
 4. Obtaining Support
+
 
 # System Requirements
 This section lists system requirements for the FREEDM simulation.
@@ -36,6 +38,7 @@ FREEDM v1.3 uses Python 2. The python2 environment variable is required and must
 - GFortran compiler
 - sys/socket.h
 - netdb.h
+
 
 # DGI Installation
 ## Installation Outline
@@ -94,9 +97,11 @@ Navigate to FREEDM/Broker and run the command `cmake . -DUSE_DEVICE_(RTDS|PSCAD)
 
 This error occurs when the system path directory is not set to include the Boost directory, and CMake cannot locate the required binaries and header files to continue. Either set the system path to include the Boost directory, or set BOOST_ROOT as indicated by the error message.
 
+
 # Configuring Device Drivers
 
 By this point you should have selected either PSCAD or RTDS for your device driving solution. Please continue from [[Run with RTDS]] or [[Setting Up PSCAD]] to continue.
 
+
 # Obtaining Support
-If there is an issue with the installation or use of the FREEDM DGI software, open an issue on the GitHub issue tracker to receive support. The issue tracker can be located [here](https://github.com/scj7t4/FREEDM/issues). Direct e-mail communication with a FREEDM-DGI author may not be acknowledged and is discouraged. Use the issue tracker for maximum support.
+If there is an issue with the installation or use of the FREEDM DGI software, please contact the DGI developers at <freedm-dgi-grp@mst.edu>. The issue tracker should be used only if a software bug is suspected or a new feature required.
