@@ -104,4 +104,4 @@ By this point you should have selected either PSCAD or RTDS for your device driv
 
 
 # Obtaining Support
-If there is an issue with the installation or use of the FREEDM DGI software, please contact the DGI developers at <freedm-dgi-grp@mst.edu>. The issue tracker should be used only if a software bug is suspected or a new feature required.
+If there is an issue with the installation or use of the FREEDM DGI software, please contact the DGI developers at freedm-dgi-grp at mst dot edu. The issue tracker should be used only if a software bug is suspected or a new feature required.
