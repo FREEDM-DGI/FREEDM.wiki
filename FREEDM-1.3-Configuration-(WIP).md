@@ -1,6 +1,4 @@
-# FREEDM Configuration
-
-This tutorial covers the installation and use of the FREEDM DGI.
+This tutorial covers the installation and use of the FREEDM DGI release 1.3.
 
 ## Download
 **FIXME update this link; it should point to a git tag**
@@ -10,26 +8,16 @@ You should acquire the DGI from the above link and nowhere else. If you choose t
 
 # System Overview
 ## FREEDM Architecture
-**FIXME we need to rewrite this entire section**
-
-The FREEDM Simulation Environment consists of at least three machines. Three Linux machines run an instance of the DGI Agent known as the FREEDM/Broker code. For PSCAD, One Windows machine runs an instance of the PSCAD Simulation and one additional Linux machine runs an instance of the Simulation Server known as the FREED/PSCAD-Interface code.
-
-Note that in FREEDM 1.1, ./PosixBroker must be invoked from FREEDM/Broker rather than FREEDM/Broker/src. 
-
-For RTDS based simulations, the DGI instead interacts with an FPGA using the RTDS driver, which is selected at compile time. 
-
-The DGI Agents (Broker) communicate over an Ethernet connection that authenticates peers based on hostname. All Broker instances must use the same hostname list to prevent the system from entering a state where peers are unable to identify and communicate with each other.
-
-The PSCAD Simulation (Simulation) communicates over an Ethernet connection to the Simulation Server (Interface). Signals from the Simulation are tabulated at the Interface where they reside until a query is received from a Broker instance. All communication between the Broker and the Simulation occurs at the Interface; there is no direct socket connection from Broker to Simulation.
+The FREEDM simulation consists of two separate programs: the FREEDM DGI and the PSCAD Interface. A typical simulation environment will include multiple DGI, typically three or five, which may run on the same Linux machine or on different machines. The simulation runs on Windows, either in PSCAD, in which case the DGI will communicate with the PSCAD Interface on a Linux machine, or in RSCAD with an RTDS, in which case the DGI will communicate with FPGAs.
 
 ## System Requirements
 This section lists system requirements for the FREEDM simulation.
 
 ### DGI and PSCAD Interface Requirements
 
-The DGI and PSCAD Interface are tested on recent versions of GNU/Linux and require components that can generally be installed from your package manager; however, for slower distributions (specifically Debian) you may need newer versions of these components than provided by your package manager. The version numbers provided are known-good versions, NOT minimum versions -- we recommend installing these components with your package manager and only upgrading to the specified versions if you experience problems.
+The DGI and PSCAD Interface are tested on recent versions of popular GNU/Linux distributions and require components that can generally be installed from your package manager; however, for slower distributions (specifically Debian) you may need newer versions of these components than provided by your package manager. The version numbers provided are known-good versions, NOT minimum versions -- we recommend installing these components with your package manager and only upgrading to the specified versions if you experience problems.
 
-- ISO-compliant C++98 compiler (e.g. GCC 4.7.1 or Clang 3.1)
+- ISO-compliant C++98 compiler (GCC 4.7.2, Clang 3.1)
 - CMake 2.8
 - Boost 1.50, including binaries
 - Python 2.7 (required by the DGI but not the PSCAD Interface)
