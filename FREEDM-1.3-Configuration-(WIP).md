@@ -22,9 +22,9 @@ The recommended method to install Boost is through your system's package manager
 
 ## Python
 
-FREEDM v1.3 uses Python 2. The python2 environment variable is required and must point to your python2 executable. This is set automatically on recent distributions, but for older systems like Debian Squeeze you will need to export it yourself: `echo 'export python2=/usr/bin/python' >> ~/.bashrc`
+FREEDM v1.3 uses Python 2. The python2 environment variable is required and must point to your python2 executable. This is set by default on recent distributions, but for older systems like Debian Squeeze you will need to export it yourself: `echo 'export python2=/usr/bin/python' >> ~/.bashrc`
 
-## PSCAD Simulation Requirements:
+## PSCAD Simulation Requirements
 
 - PSCAD v4.4 Educational Edition
 - GFortran compiler
