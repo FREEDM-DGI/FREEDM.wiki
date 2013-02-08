@@ -28,7 +28,8 @@ All times are in milliseconds.
 * GM_PREMERGE_GRANULARITY - The step size for the premerge timeout. I recommend 1 RTT.
 * GM_PREMERGE_MAX_TIMEOUT - The maximum amount of time that a node should wait before deciding all other nodes with higher priority have crashed. I recommend N (number of nodes) * RTT.
 * GM_CHECK_TIMEOUT - How often coordinators should check for other coordinators in the system. I suggest once per round (GM_PHASE_TIME+10)
-* GM_RESPONSE_TIMEOUT - How long nodes have to respond to invitations from a coordinator If you have trouble establishing groups this is a good parameter to adjust.
+* GM_AYC_RESPONSE_TIMEOUT - How long nodes have to respond to the coordinator before being removed from the group.
+* GM_INVITE_RESPONSE_TIMEOUT - How long nodes have to respond to invitations from a coordinator If you have trouble establishing groups this is a good parameter to adjust.
 * GM_AYT_RESPONSE_TIMEOUT - How long the coordinator has to respond to keep alive messages from the member nodes. If groups break often, try increasing this parameter.
 * GM_TIMEOUT_TIMEOUT - How long between checks by the group members to see if their coordinator is still alive. I suggest once per round.
 
@@ -82,4 +83,3 @@ To generate a set of timing parameters one must first collect the requisite data
 ```
 
 The large block shows all the timings you can produce, given that you want to accept all messages that arrive within a specific quartile. For example, selecting 4, you would be able to accept all messages since to that node since Q4 is the maximum of all the values collected. Three is the upper quartile and so on.
-
