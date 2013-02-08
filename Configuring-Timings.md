@@ -62,13 +62,13 @@ As part of 1.3 we have made an excel sheet available which can be used to comput
 
 ### Using The Sheet
 
-To generate a set of timing parameters one must first collect the requisite data. Here are the parameters that must be collected and the techniques that can be used to find them.
+To generate a set of timing parameters one must first collect the requisite data. Here are the parameters that must be collected and the techniques that can be used to find them. THE SHEET IS IN SECONDS.
 
 * TPTM -- Collect this value by performing a ping, preferably with packets of at least the maximum size you intend to send. For 1.3, messages tend to stay at less than 1 MTU so approximately 1400 bytes is sufficient. This value is typically small, but OPNET or other network simulators can drive this value up significantly. Found as named cell TPTM, located at H1
 
 * Nodes -- This cell should be the maximum number of nodes you intend to run simultaneously. Located at R2 (Not named)
 
-* TProc -- TProc is actually computed using data collected in a run of the system. To capture the requisite data, run a small slice of the system with ONLY two (More nodes will mislead the calculations because of how the processing queue works) nodes and capture a log with the Group Management log level set to 6. From there, grep out the lines containing the phrase "after query sent" and copy the timings from these lines into the excel sheet. Here's an example of what you are looking for.
+* TProc -- TProc is actually computed using data collected in a run of the system. To capture the requisite data, run a small slice of the system with ONLY two (More nodes will mislead the calculations because of how the processing queue works) nodes and capture a log with the Group Management log level set to 6. From there, grep out the lines containing the phrase "after query sent" and copy the timings from these lines into the excel sheet. There's an example of what you are looking for below. These values can go directly into the A column (it doesn't matter if they are AYC or AYT; the formula is the same). The B column computes TProc. In The H column there are some statistics about the data collected, specifically, how the values are divided into quartiles. 
 
 ```
     AYC response received 00:00:00.038365 after query sent
@@ -81,6 +81,5 @@ To generate a set of timing parameters one must first collect the requisite data
     AYT response received 00:00:00.055169 after query sent
 ```
 
-These values can go directly into the A column (it doesn't matter if they are AYC or AYT; the formula is the same)
-
+The large block shows all the timings you can produce, given that you want to accept all messages that arrive within a specific quartile. For example, selecting 4, you would be able to accept all messages since to that node since Q4 is the maximum of all the values collected. Three is the upper quartile and so on.
 
