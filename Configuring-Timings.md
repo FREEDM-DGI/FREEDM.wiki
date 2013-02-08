@@ -1,19 +1,18 @@
 This article is a quick how to on configuring timings.
 
-A snapshot of the in development TimingsConfig branch that this article is written about is available as tag [1.2.0-Timings1](https://github.com/scj7t4/FREEDM/archive/1.2.0-Timings1.zip) (Download Link).
+TimingsConfig has been merged into master since this article was written and will be available as part of the 1.3.0 release.
 
-This particular snapshot includes the new changes to the device adapters. Upgrading from release 1.2.0 requires additional configuration changes (See [[Writing the adapter specification]]; This replaces fpga.xml)
+A sample timings file is available in the `config/samples` folder. This timing setup is based on the currently established timings in master. I will make more timings available as I figure them out; they will be available as samples in the configs folder. As part of 1.3 I've made a excel sheet for computing these values available as well.
 
-A sample timings file is available in the `config/samples` folder. This timing setup is based on the currently established timings in master. I will make more timings available as I figure them out; they will be posted as download links in this article. A timing profile should be `config/timings.cfg`
+## Timing Samples
 
-### Timing Samples
-* [TS-7800](https://raw.github.com/scj7t4/FREEDM/TimingsConfig/Broker/config/samples/timings-ts7800.cfg) - A config that works with one TS-7800 forming five node groups.
+* timings.cfg -- A timing profile we developed to run on our FREEDM Cluster.
+* timings-ts7800.cfg -- A timing profile developed for an entirely arm based system. Since the performance of freedm depends on the worst node, this should be appropriate for any configuration using a ARM board.
+* timings-mamba.cfg -- (New in 1.3) A timing profile we developed based on the response times we've observed running experiments at FSU. It is slightly slower (??) than timings.cfg
 
 ## Timing Settings
 
 A quick reminder about the real-time scheduler. We currently operate a round robin real-time scheduler. I will refer to a modules individual processing time as its "Phase". A round is composed of a GM Phase, an SC Phase and a LB Phase.
-
-Note also that round trip time includes not only UDP transmission, but also the processing of the message by the DGI. I have observed that unpacking the XML format used by the messaging module takes at least 25 ms on the TS-7800.
 
 **Every DGI instance must have the same timing profile.**
 
@@ -56,3 +55,27 @@ All times are in milliseconds.
 * Group stability is dependent on the GM_AYT_RESPONSE_TIMEOUT parameter. If this is set to low the member nodes won't give the coordinator enough time to respond to all their requests, and will leave the group. If you see the group membership changing frequently, or the group id constantly changing, try increasing this parameter.
 * There is no hard boundary between modules. If your groups are stable, but state collections are not finishing, then consider reducing the number of LB migrations per phase or increasing state collection's time.
 * Watch the output of the Broker module. It can report how long it is scheduling modules for. If you frequently see modules being schedule for less than their phase time then you should increase the time for other modules; they are plundering another module's time.
+
+## Using The Excel Sheet And Understanding The Timings
+
+As part of 1.3 we have made an excel sheet available which can be used to compute the timing for various modules. There are three parameters which dictate how the sheet produces values. One (TProc) is computed using experimental data and the others (Nodes and TPTM) are adjustable by the user.
+
+### Using The Sheet
+
+To generate a set of timing parameters one must first collect the requisite data. Here are the parameters that must be collected and the techniques that can be used to find them.
+
+* TPTM -- Collect this value by performing a ping, preferably with packets of at least the maximum size you intend to send. For 1.3, messages tend to stay at less than 1 MTU so approximately 1400 bytes is sufficient. This value is typically small, but OPNET or other network simulators can drive this value up significantly. Found as named cell TPTM, located at H1
+
+* Nodes -- This cell should be the maximum number of nodes you intend to run simultaneously. Located at R2 (Not named)
+
+* TProc -- TProc is actually computed using data collected in a run of the system. To capture the requisite data, run a small slice of the system with two nodes and capture a log with the Group Management log level set to 6. From there, grep out the lines containing the phrase "after query sent" and copy the timings from these lines into the excel sheet. Here's an example of what you are looking for.
+
+	AYC response received 00:00:00.038365 after query sent
+	AYT response received 00:00:00.054224 after query sent
+	AYT response received 00:00:00.055469 after query sent
+	AYT response received 00:00:00.056330 after query sent
+	AYT response received 00:00:00.056489 after query sent
+	AYT response received 00:00:00.056032 after query sent
+	AYT response received 00:00:00.055191 after query sent
+	AYT response received 00:00:00.055169 after query sent
+
