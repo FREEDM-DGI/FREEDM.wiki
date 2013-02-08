@@ -70,6 +70,7 @@ To generate a set of timing parameters one must first collect the requisite data
 
 * TProc -- TProc is actually computed using data collected in a run of the system. To capture the requisite data, run a small slice of the system with ONLY two (More nodes will mislead the calculations because of how the processing queue works) nodes and capture a log with the Group Management log level set to 6. From there, grep out the lines containing the phrase "after query sent" and copy the timings from these lines into the excel sheet. Here's an example of what you are looking for.
 
+```
     AYC response received 00:00:00.038365 after query sent
     AYT response received 00:00:00.054224 after query sent
     AYT response received 00:00:00.055469 after query sent
@@ -78,6 +79,7 @@ To generate a set of timing parameters one must first collect the requisite data
     AYT response received 00:00:00.056032 after query sent
     AYT response received 00:00:00.055191 after query sent
     AYT response received 00:00:00.055169 after query sent
+```
 
 These values can go directly into the A column (it doesn't matter if they are AYC or AYT; the formula is the same)
 
