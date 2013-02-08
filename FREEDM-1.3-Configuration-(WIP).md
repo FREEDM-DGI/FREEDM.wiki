@@ -5,14 +5,6 @@ You should acquire the DGI from the above link and nowhere else. If you choose t
 The FREEDM simulation consists of two separate programs: the FREEDM DGI and the PSCAD Interface. A typical simulation environment will include multiple DGI, typically three or five, which may run on the same Linux machine or on different machines. The simulation runs on Windows, either in PSCAD, in which case the DGI will communicate with the PSCAD Interface on a Linux machine, or in RSCAD with an RTDS, in which case the DGI will communicate with FPGAs.
 
 
-# Guide Outline
-
-1. System Requirements
-2. DGI Installation
-3. Configuring Device Drivers
-4. Obtaining Support
-
-
 # System Requirements
 This section lists system requirements for the FREEDM simulation.
 
