@@ -83,3 +83,5 @@ To generate a set of timing parameters one must first collect the requisite data
 ```
 
 The large block shows all the timings you can produce, given that you want to accept all messages that arrive within a specific quartile. For example, selecting 4, you would be able to accept all messages since to that node since Q4 is the maximum of all the values collected. Three is the upper quartile and so on.
+
+Do yourself a favor and round them up a little when entering them into your timing.cfg
