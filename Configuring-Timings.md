@@ -22,7 +22,7 @@ All times are in milliseconds.
 
 ### Group Management Settings
 
-* GM_PHASE_TIME - The time allotted to Group Management as a whole should be greater than max(2*GM_RESPONSE_TIMEOUT + GM_PREMERGE_MAX_TIMEOUT,GM_AYT_RESPONSE_TIMEOUT)
+* GM_PHASE_TIME - The time allotted to Group Management as a whole should be greater than max(GM_AYC_RESPONSE_TIMEOUT + GM_PREMERGE_MAX_TIMEOUT + GM_INVITE_RESPONSE_TIMEOUT,GM_AYT_RESPONSE_TIMEOUT)
 * GM_FID_TIMEOUT - The time between checks of the FID. I suggest once per round (GM_PHASE_TIME+10), depending on how long the queries take.
 * GM_PREMERGE_MIN_TIMEOUT - The minimum amount of time that a node should wait before deciding the node with highest priority has crashed. I recommend 1 Round Trip Time (RTT).
 * GM_PREMERGE_GRANULARITY - The step size for the premerge timeout. I recommend 1 RTT.
