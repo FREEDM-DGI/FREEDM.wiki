@@ -1,4 +1,4 @@
-This tutorial covers the installation and use of the [FREEDM DGI version 1.3.0](https://github.com/downloads/scj7t4/FREEDM/freedm-dgi-1.2.0.tar.gz).  (TODO: fix link)
+This tutorial covers the installation and use of the [FREEDM DGI version 1.3.0](https://github.com/scj7t4/FREEDM/archive/1.3.0.tar.gz).
 
 You should acquire the DGI from the above link and nowhere else. If you choose to checkout the repository from GitHub, be aware that the branch for the above release is [release](https://github.com/scj7t4/FREEDM/tree/release), not master. The master branch is *unsupported* and *experimental*.
 
