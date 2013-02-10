@@ -1,8 +1,6 @@
-This tutorial covers the installation and use of the [FREEDM DGI version 1.3.0](https://github.com/scj7t4/FREEDM/archive/1.3.0.tar.gz).
+This tutorial covers the installation and use of the [FREEDM DGI version 1.3.0](https://github.com/scj7t4/FREEDM/archive/1.3.0.tar.gz). You should acquire this link or the [release](https://github.com/scj7t4/FREEDM/tree/release) branch on GitHub. If you choose to checkout the master branch from GitHub instead of the release branch, you should understand that the code you are pulling is experimental and unsupported.
 
-You should acquire the DGI from the above link and nowhere else. If you choose to checkout the repository from GitHub, be aware that the branch you should use is [release](https://github.com/scj7t4/FREEDM/tree/release), not master. The master branch is *unsupported* and *experimental*.
-
-The FREEDM simulation consists of two separate programs: the FREEDM DGI and the PSCAD Interface. A typical simulation environment will include multiple DGI, typically three or five, which may run on the same Linux machine or on different machines. The simulation runs on Windows, either in PSCAD, in which case the DGI will communicate with the PSCAD Interface on a Linux machine, or in RSCAD with an RTDS, in which case the DGI will communicate with FPGAs.
+The FREEDM codebase consists of two separate programs: the FREEDM DGI and the PSCAD Interface. A typical simulation environment will include multiple DGI, typically three or five, which may run on the same Linux machine or on different machines. The simulation itself runs on Windows, either in PSCAD, in which case the DGI will communicate with the PSCAD Interface on a Linux machine, or in RSCAD with an RTDS, in which case the DGI will communicate with FPGAs.
 
 # System Requirements
 This section lists system requirements for the FREEDM simulation.
@@ -11,8 +9,7 @@ This section lists system requirements for the FREEDM simulation.
 
 The DGI and PSCAD Interface are tested on recent versions of popular GNU/Linux distributions and require components that can generally be installed from your package manager. The version numbers provided are known-good versions that we have tested; they are NOT minimum versions and we recommend installing these components with your package manager even if your distribution packages an older version. You should manually upgrade to the specified versions only if you experience problems.
 
-- ISO-compliant C++98 compiler
--- We test with GCC 4.7.2 and Clang 3.1
+- ISO-compliant C++98 compiler (GCC 4.7.2, Clang 3.1)
 - CMake 2.8
 - Boost 1.50, including binaries
 - Python 2.7 (required by the DGI but not the PSCAD Interface)
