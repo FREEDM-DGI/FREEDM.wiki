@@ -1,4 +1,4 @@
-Welcome to the FREEDM Wiki!
+Welcome to the FREEDM Wiki! Documentation for users outside of Missouri S&T comes first; documentation for devs at Missouri S&T follows.
 
 # User Documentation
 
