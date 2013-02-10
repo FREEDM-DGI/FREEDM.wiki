@@ -2,19 +2,26 @@ Welcome to the FREEDM Wiki!
 
 Developers outside of Missouri S&T are encouraged to use the stable [release branch](https://github.com/scj7t4/FREEDM/tree/release), rather than master. The master branch is our unstable development branch and contains experimental, unsupported code.
 
-## FREEDM 1.2 User Guide
-* [[FREEDM Configuration]] Tutorial for the current release
-* [[Setting up PSCAD]] Details how to use the PSCAD Driver
-* [[CMake Tutorial]] A guide to the compilation and configuration of the FREEDM DGI.
-* [[Run with RTDS]] Explains how to run FREEDM code using the RTDS simulation
+# Core User Documentation
 
-## In Development
-* [[FREEDM 1.3 Configuration (WIP)]] Tutorial for the next release
+_FREEDM 1.3 is not yet released but we are in the process of documenting it on this Wiki. Expect the release shortly._
+
+* [[FREEDM 1.3 Configuration]] How to install and configure the FREEDM simulation
+* [[Writing the Adapter Specification]] How to configure adapters and their devices
+* [[Run with RTDS]] How to use the RTDS driver
+* [[Setting up PSCAD]] How to use the PSCAD driver
+
+# Supplemental User Documentation
+
 * [[Configuring Timings]] Tips on how to adjust the real time parameters
+* [[Reading Group State From CDeviceLogger]] Allows accessing the group status via a device.
+
+# Developer Documentation
+
 * [[Keeping it Real Time]] Shows how the real time scheduler could work.
 * [[Timer Settings in the Real Time Code]] A note about the use of timers. 
 * [[ReadHandler Changes]] Documents the changes to the module ReadHandlers pushed on 7-25-2012
-* [[Reading Group State From CDeviceLogger]] Allows accessing the group status via a device.
+* [[CMake Tutorial]] A guide to the compilation and configuration of the FREEDM DGI.
 
 ## Using Git
 * [[Using Git for Fun and Profit]] Gets you started with git
@@ -23,13 +30,12 @@ Developers outside of Missouri S&T are encouraged to use the stable [release bra
 * [Git Pull Requests Presentation](https://docs.google.com/presentation/d/1VDBac6PDuUK6Ivcz5Te1RGgDI6mPP64R7qexaCAb4rE/edit) Another git presentation, this one is on how to use the pull request system.
 
 ## Device and Adapter Tutorials
-These pages document the latest device/adapter changes in the master branch. _This documentation does not apply to FREEDM v1.2._
-* [[Writing the Adapter Specification]] explains how to configure adapters and their devices.
+
 * [[Using the Device Manager]] explains to access and manipulate devices.
 * [[Creating a Device Type]] explains how to create a new device type.
 * [[Creating an Adapter]] explains how to create a new adapter.
 
-These pages document the PlugNPlay sidebranch. These changes are not yet in master.
+The following pages document the PlugNPlay sidebranch. These changes are not yet in master.
 
 * [[Plug and Play Configuration]] explains how to configure plug and play devices.
 * [[Plug and Play TCP Protocol]] explains the packet format used by plug and play devices.
@@ -52,3 +58,4 @@ These pages document the PlugNPlay sidebranch. These changes are not yet in mast
 
 ## Old Docs
 * [[FREEDM Configuration (1.0)]] This is the only tutorial to use for installation of FREEDM v1.0
+* [[FREEDM 1.2 Configuration]] Tutorial for FREEDM v1.2
