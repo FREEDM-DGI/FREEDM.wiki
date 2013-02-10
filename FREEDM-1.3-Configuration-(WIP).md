@@ -41,50 +41,34 @@ This section gives an outline of the steps required to install the DGI. It is me
 
 ## Configuration Files
 
-*FIXME*
+You will need to copy some sample configuration files from `Broker/config/samples/` into `Broker/config/` and then edit them to your needs.
 
-### freedm.cfg
-freedm.cfg is the main configuration file for the FREEDM software. Configuration of this file is the hardest part of the installation procedure. This section should be well understood. A sample configuration file is available in FREEDM/Broker/config/samples and should be copied to FREEDM/Broker/config and modified.
+The following files are mandatory:
 
-Each add-host direction is an identifier for one of the linux machines running the DGI software in the FREEDM Simulation Environment. The client-host and client-port line identifies the hostname and port number of the machine running the simulation Interface (either PSCAD or RTDS).
+* `Broker/config/freedm.cfg`
+* `Broker/config/logger.cfg`
+* `Broker/config/timings.cfg`
 
-The content of each add-host entry should be the hostname of a linux machine. The hostname that should be used is the result of the linux 'hostname' command. Therefore, for each linux machine involved in the simulation environment, run the 'hostname' command and record the result. These results should be placed in the freedm.cfg file like so:
+freedm.cfg is the main configuration file for the DGI, containing a variety of settings with comments to explain each one. The most important settings here specify the hostnames and ports of the other DGI to attempt to form groups with, and the port to use for outgoing communications with other DGI. Be very careful to ensure that each hostname you specify here is resolvable on your network. We recommend simply using the same port for every DGI in the network; the sample configuration uses port 51870 for every DGI and you probably will not need to change this.
 
-    add-host=hostname-result1:1870
-    add-host=hostname-result2:1870
-    add-host=hostname-result3:1870
+logger.cfg is useful for overriding the global verbosity level of the simulation (specified in freedm.cfg) for specific source files. This is primarily useful for developers at Missouri S&T and so you can leave this file unaltered; we will probably make it optional in the future.
 
-The colon (:) is required and should have no extraneous characters before or after it. The number after the colon indicates the port number that will be used for that Interface / Broker instance. These port numbers can be changed, and they do not have to be identical.
+timings.cfg contains timings for the DGI; we recommend simply pointing to one of the provided timings samples in freedm.cfg; see [[Configuring Timings]] if you want to try generating timings specific to your system. *Each host in the simulation must use the same timings* which must be appropriate for the slowest DGI in the system, so if a system has two Core-2 computers and a TS-7800, all should use the TS-7800 timings.
 
-The client-host and client-port directives define the interfaces which the RTDS and PSCAD drivers connect to. Typically the same hostname is specified in each freedm.cfg but the port number is different for each machine. For further information, please see our directions for configuring PSCAD and RTDS.
+Additionally, `Broker/config/adapter.xml` is required if RTDS or PSCAD devices are desired. (FREEDM will run without devices if this file is not specified in freedm.cfg.) Please see [[Run with RTDS]] or [[Setting Up PSCAD]] for instructions on configuring this file.
 
-Editing freedm.cfg needs to be done on each machine. The add-host entries for a machine may contain itself without issue.
-
-### logger.cfg
-
-*FIXME*
-
-The verbose directive sets the global output level of the logger. We recommend a setting of 4 or 5 for this. Higher numbers can mean lots of output which can be overwhelming. In this version we offer a per-file logger for debugging purposes during development. The per file logger is configured in FREEDM/Broker/config/logger.cfg
-
-### timings.cfg
-
-*FIXME* talk about this
-
-### adapter.xml
-
-*FIXME* should have a bit more info here
-
-This file is not needed to run the DGI but is needed to use PSCAD or RTDS devices. Please continue from [[Run with RTDS]] or [[Setting Up PSCAD]] to continue.
+Alternate locations for all configuration files can be specified in freedm.cfg.
 
 ## CMake and make
 
 CMake is used to generate the project makefile. It's pretty simple to use. From the Broker folder:
 
-`cmake .
+```
+cmake .
 make
-`
+```
 
-make will produce the PosixBroker executable in the Broker directory. (You will probably want to use make's -j flag to set the number of parallel jobs.)
+make will produce the PosixBroker executable in the Broker directory. (You will probably want to use make's -j flag to set the number of parallel jobs.) For this release there should not be any need to change any CMake options.
 
 # Obtaining Support
-If there is an issue with the installation or use of the FREEDM DGI software, please contact the DGI developers at freedm-dgi-grp at mst dot edu. The issue tracker should be used only if a software bug is suspected or a new feature required.
+If there is an issue with the installation or use of the FREEDM DGI software, please contact the DGI developers at freedm-dgi-grp at <spamfree> mst dot edu. The issue tracker should be used only if a software bug is suspected or a new feature required.
