@@ -16,11 +16,6 @@ _FREEDM 1.3 is not yet released but we are in the process of documenting it on t
 
 # Developer Documentation
 
-* [[Keeping it Real Time]] Shows how the real time scheduler could work.
-* [[Timer Settings in the Real Time Code]] A note about the use of timers. 
-* [[ReadHandler Changes]] Documents the changes to the module ReadHandlers pushed on 7-25-2012
-* [[CMake Tutorial]] A guide to the compilation and configuration of the FREEDM DGI.
-
 ## Using Git
 * [[Using Git for Fun and Profit]] Gets you started with git
 * [[A General Git Work Flow]] A workflow that will cause very few heart-aches.
@@ -43,6 +38,13 @@ The following pages document the PlugNPlay sidebranch. These changes are not yet
 * [[Running the PSCAD Simulation]] explains how to download and configure the simulation.
 * [[Simulation Server Overview]] explains how to configure and extend the simulation server.
 * [[Using Sockets in PSCAD]] explains how to send and receive data in PSCAD using TCP sockets.
+
+## Miscellaneous Documentation
+
+* [[Keeping it Real Time]] Shows how the real time scheduler could work.
+* [[Timer Settings in the Real Time Code]] A note about the use of timers. 
+* [[ReadHandler Changes]] Documents the changes to the module ReadHandlers pushed on 7-25-2012
+* [[CMake Tutorial]] A guide to the compilation and configuration of the FREEDM DGI.
 
 ## Design Documentation & Tutorials
 * [[FREEDM Cluster II: The-Wrath of Kahn]] Stuff about the cluster
