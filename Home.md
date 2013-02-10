@@ -49,13 +49,8 @@ The following pages document the PlugNPlay sidebranch. These changes are not yet
 ## Design Documentation & Tutorials
 * [[FREEDM Cluster II: The-Wrath of Kahn]] Stuff about the cluster
 * [[Shared PeerNode Structure]] tells about the base peernode structure used by group management.
-* [[Configuring FREEDM]] explains how to configure DGI over multiple computers
 * [[Using Fabric]] explains how to use Python's Fabric to launch DGI networks quickly
 * [[Code Formatting with Astyle]] explains how to use astyle to reformat your old code
 * [[State Collection Interface Documentation]] explains how state collection works in DGI
 * [[Group Management Interface Documentation]] explains how modules can query group management instances for their current state.
 * [[Cross Compile Guide For TS 7800]] Explains how to cross compile FREEDM for a TS-7800.
-
-## Old Docs
-* [[FREEDM Configuration (1.0)]] This is the only tutorial to use for installation of FREEDM v1.0
-* [[FREEDM 1.2 Configuration]] Tutorial for FREEDM v1.2
