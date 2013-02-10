@@ -46,15 +46,37 @@ The following files are mandatory:
 * `Broker/config/logger.cfg`
 * `Broker/config/timings.cfg`
 
+Alternate locations for all configuration files can be specified in freedm.cfg, and an alternate location for freedm.cfg can be specified when running DGI: `./PosixBroker --config config/alternate-freedm.cfg`
+
+### freedm.cfg
+
 freedm.cfg is the main configuration file for the DGI, containing a variety of settings with comments to explain each one. The most important settings here specify the hostnames and ports of the other DGI to attempt to form groups with, and the port to use for outgoing communications with other DGI. Be very careful to ensure that each hostname you specify here is resolvable on your network. We recommend simply using the same port for every DGI in the network; the sample configuration uses port 51870 for every DGI and you probably will not need to change this.
+
+After setting up the DGI, you'll want to run `./PosixBroker -u` to print the ID of the current DGI and ensure it exactly matches an `add-host` directive of each peer DGI. For example:
+
+```
+[michael@victory-road Broker]$ ./PosixBroker -u
+victory-road:51870
+```
+
+I want to form a group between this DGI and another DGI on a different machine. The other DGI's freedm.cfg must specify the following:
+
+`
+# Add some hosts to the peer list
+add-host=victory-road:51870
+`
+
+### logger.cfg
 
 logger.cfg is useful for overriding the global verbosity level of the simulation (specified in freedm.cfg) for specific source files. This is primarily useful for developers at Missouri S&T and so you can leave this file unaltered; we will probably make it optional in the future.
 
+### timings.cfg
+
 timings.cfg contains timings for the DGI; we recommend simply pointing to one of the provided timings samples in freedm.cfg; see [[Configuring Timings]] if you want to try generating timings specific to your system. *Each host in the simulation must use the same timings* which must be appropriate for the slowest DGI in the system, so if a system has two Core-2 computers and a TS-7800, all should use the TS-7800 timings.
 
-Additionally, `Broker/config/adapter.xml` is required if RTDS or PSCAD devices are desired. (FREEDM will run without devices if this file is not specified in freedm.cfg.) Please see [[Run with RTDS]] or [[Setting Up PSCAD]] for instructions on configuring this file.
+### adapter.xml
 
-Alternate locations for all configuration files can be specified in freedm.cfg.
+Additionally, `Broker/config/adapter.xml` is required if RTDS or PSCAD devices are desired. (FREEDM will run without devices if this file is not specified in freedm.cfg.) Please see [[Run with RTDS]] or [[Setting Up PSCAD]] for instructions on configuring this file.
 
 ## CMake and make
 
