@@ -2,7 +2,7 @@ Welcome to the FREEDM Wiki!
 
 # Core User Documentation
 
-_FREEDM 1.3 is not yet released but we are in the process of documenting it on this Wiki. Expect the release shortly._
+_FREEDM 1.3 is not yet released._
 
 * [[FREEDM 1.3 Configuration]] How to install and configure the FREEDM simulation
 * [[Writing the Adapter Specification]] How to configure adapters and their devices
