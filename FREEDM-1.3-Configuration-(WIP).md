@@ -1,6 +1,6 @@
 This tutorial covers the installation and use of the [FREEDM DGI version 1.3.0](https://github.com/scj7t4/FREEDM/archive/1.3.0.tar.gz).
 
-You should acquire the DGI from the above link and nowhere else. If you choose to checkout the repository from GitHub, be aware that the branch for the above release is [release](https://github.com/scj7t4/FREEDM/tree/release), not master. The master branch is *unsupported* and *experimental*.
+You should acquire the DGI from the above link and nowhere else. If you choose to checkout the repository from GitHub, be aware that the branch you should use is [release](https://github.com/scj7t4/FREEDM/tree/release), not master. The master branch is *unsupported* and *experimental*.
 
 The FREEDM simulation consists of two separate programs: the FREEDM DGI and the PSCAD Interface. A typical simulation environment will include multiple DGI, typically three or five, which may run on the same Linux machine or on different machines. The simulation runs on Windows, either in PSCAD, in which case the DGI will communicate with the PSCAD Interface on a Linux machine, or in RSCAD with an RTDS, in which case the DGI will communicate with FPGAs.
 
