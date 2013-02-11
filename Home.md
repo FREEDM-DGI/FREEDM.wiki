@@ -11,7 +11,6 @@ Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T 
 ## PSCAD Tutorials
 
 * [[Running the PSCAD Simulation]] explains how to download and configure the simulation.
-* [[Setting up PSCAD]] How to use the PSCAD driver
 * [[Configuring the Simulation Server]] explains how to configure the adapters.
 * [[Using Sockets in PSCAD]] explains how to send and receive data in PSCAD using TCP sockets.
 
