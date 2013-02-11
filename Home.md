@@ -9,53 +9,53 @@ Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T 
 
 ## PSCAD Tutorials
 
-* [[Running the PSCAD Simulation]] explains how to download and configure the simulation.
-* [[Configuring the Simulation Server]] explains how to configure the adapters.
-* [[Using Sockets in PSCAD]] explains how to send and receive data in PSCAD using TCP sockets.
+* [[Running the PSCAD Simulation]] How to download and configure the simulation
+* [[Configuring the Simulation Server]] How to configure device adapters
+* [[Using Sockets in PSCAD]] How to send and receive data in PSCAD using TCP sockets
 
 ## Supplemental Documentation
 
-* [[Cross Compile Guide For TS-7800]] Explains how to cross compile FREEDM for a TS-7800.
+* [[Cross Compile Guide For TS-7800]] How to cross compile FREEDM for a TS-7800
 * [[Configuring Timings]] Tips on how to adjust the real time parameters
-* [[Reading Group State From CDeviceLogger]] Allows accessing the group status via a device.
+* [[Reading Group State From CDeviceLogger]] Allows accessing the group status via a device
 
 # Developer Documentation
 
 ## Getting Started
 
-* [[CMake Tutorial]] A guide to the compilation and configuration of the FREEDM DGI.
+* [[CMake Tutorial]] Compilation and configuration of the FREEDM DGI
 * [[FREEDM Cluster II: The-Wrath of Kahn]] Stuff about the cluster
-* [[Using Fabric]] explains how to use Python's Fabric to launch DGI networks quickly
-* [[Code Formatting with Astyle]] explains how to use astyle to reformat your old code
+* [[Using Fabric]] How to use Python's Fabric to launch DGI networks quickly
+* [[Code Formatting with Astyle]] Hhow to use astyle to reformat your old code
 
 ## Git
 * [[Using Git for Fun and Profit]] Gets you started with Git
-* [[A General Git Work Flow]] A workflow that will cause very few heart-aches.
-* [Git Workflow Presentation](https://docs.google.com/presentation/d/1xkzZtB6TdljOmJN1C4SgU_VMdfKsSfza6E8jPOZHJsQ/edit) Stephen's presentation showing a good Git workflow.
-* [Git Pull Requests Presentation](https://docs.google.com/presentation/d/1VDBac6PDuUK6Ivcz5Te1RGgDI6mPP64R7qexaCAb4rE/edit) Another Git presentation; this one is on how to use the pull request system.
+* [[A General Git Work Flow]] A workflow that will cause very few heart-aches
+* [Git Workflow Presentation](https://docs.google.com/presentation/d/1xkzZtB6TdljOmJN1C4SgU_VMdfKsSfza6E8jPOZHJsQ/edit) Stephen's presentation showing a good Git workflow
+* [Git Pull Requests Presentation](https://docs.google.com/presentation/d/1VDBac6PDuUK6Ivcz5Te1RGgDI6mPP64R7qexaCAb4rE/edit) Another Git presentation; this one is on how to use the pull request system
 
 ## DGI Design
 
-* [[Keeping it Real Time]] Shows how the real time scheduler could work.
-* [[State Collection Interface Documentation]] explains how state collection works in DGI
-* [[Group Management Interface Documentation]] explains how modules can query group management instances for their current state.
-* [[Simulation Server Overview]] explains how to configure and extend the simulation server.
+* [[Keeping it Real Time]] How the real time scheduler works
+* [[State Collection Interface Documentation]] How state collection works in DGI
+* [[Group Management Interface Documentation]] How modules can query group management instances for their current state
+* [[Simulation Server Overview]] How to configure and extend the simulation server
 
 ## About the Code
 
-* [[Timer Settings in the Real Time Code]] A note about the use of timers. 
-* [[Shared PeerNode Structure]] tells about the base peernode structure used by group management.
+* [[Timer Settings in the Real Time Code]] A note about the use of timers
+* [[Shared PeerNode Structure]] Tells about the base peernode structure used by group management
 * [[ReadHandler Changes]] Documents the changes to the module ReadHandlers pushed on 7-25-2012
 
 ## Device and Adapter Tutorials
 
 ### Master Branch
 
-* [[Using the Device Manager]] explains to access and manipulate devices.
-* [[Creating a Device Type]] explains how to create a new device type.
-* [[Creating an Adapter]] explains how to create a new adapter.
+* [[Using the Device Manager]] How to access and manipulate devices
+* [[Creating a Device Type]] How to create a new device type
+* [[Creating an Adapter]] How to create a new adapter
 
 ### Plug and Play Branch
 
-* [[Plug and Play Configuration]] explains how to configure plug and play devices.
-* [[Plug and Play TCP Protocol]] explains the packet format used by plug and play devices.
+* [[Plug and Play Configuration]] explains how to configure plug and play devices
+* [[Plug and Play TCP Protocol]] explains the packet format used by plug and play devices
