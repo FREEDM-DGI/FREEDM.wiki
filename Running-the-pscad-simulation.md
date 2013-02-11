@@ -213,7 +213,7 @@ This error message occurs when the Broker is unable to connect to the Interface 
 This error occurs when the Broker attempts to use a port number that its machine has already reserved. Modify the freedm.cfg entry for the machine that causes the error to use a different port number.
 
 ### Exception in main():Permission denied
-This error occurs when the Broker uses a system-restricted port (0-1023). Modify the hostname.cfg entry for the machine that causes the error to use a larger port number outside of the restricted range.
+This error occurs when the Broker uses a system-restricted port (0-1023). Modify the freedm.cfg entry for the machine that causes the error to use a larger port number outside of the restricted range.
 
 ## Common Solutions
 Check that Windows Firewall has not blocked PSCAD. PSCAD is not designed to work with TCP Sockets, and therefore it is blocked the first time it attempts to run a simulation. Adding the simulation.psc file to the firewall white list is necessary if the firewall prompt does not appear the first time you run the simulation.
