@@ -8,6 +8,10 @@ these components have already been configured to send and receive data signals.
 2. Extract the _.psc_ file and the _psocket.c_ file to a new directory dedicated to the simulation.  The _.psc_ file contains the PSCAD simulation, which relies on the _psocket.c_ file to run.
 3. Move the provided _.xml_ file to the `PSCAD-Interface/config/` folder of the machine running the simulation server.  This file has been configured to work with the provided simulation.
 
+# Download Headers for GFortan
+
+FREEDM/PSCAD-Interface/pscad/include contains two header files that are not included in the default GFortran installation. These header files must be moved to the compiler's include folder for the simulation to compile. This include folder can be found at ProgramFiles/GFortran/version/include/. Move the content of the pscad include folder into the GFortran include folder.
+
 # Configure the PSCAD Simulation
 
 1. Open the _.psc_ file.  This will require a machine that runs PSCAD and a PSCAD Educational license.
@@ -189,8 +193,33 @@ Example _.xml_ file:
 
 A turning gear icon will appear in the lower-right corner to indicate the simulation is running.  After some time, the current simulation time will appear in this corner below the gear icon.  If the simulation time never appears, and the message log does not indicate a compilation error, then the simulation has been misconfigured and cannot connect to the simulation server.  If the time advances, the connection has been formed.
 
-# Debugging the Simulation
+## Common Errors
+Note that it is impossible to run the PSCAD Simulation in isolated. Refer to the simulation section of this tutorial for further details. Therefore, these error messages may be encountered during a later part of the guide.
 
-If the simulation does not appear to connect to the simulation server, then debug information can be retrieved from two log files created when the simulation runs.  Suppose the simulation resides in _simulation/multidev.psc_, then the log files will be in the _simulation/multidev.emt_ subdirectory with the file paths _simulation/multidev.emt/pscad_send.txt_ and _simulation/multidev.emt/pscad_recv.txt_.  Each file begins with a timestamp that indicates when the simulation last ran.  This time can be used to verify that the log corresponds to the time when the simulation failed to run.
+### User Source File does not exist
+psocket.c is not in the same directory as simulation.psc - verify the files have been kept together, or obtain a new version of psocket.c from the repository.
 
-If the simulation does connect to the simulation server, then debug output can be obtained through the simulation server using higher verbosity levels for debug output.  These levels range from 0 (none) to 8 (complete) and can be activated with the command line option `-v`.  The command `./driver -v8`, then, will cause the simulation server to produce its maximum amount of debug information.
+### psocket.c:7:19: error: netdb.h: No such file or directory
+netdb.h has not been moved from the pscad/include folder to the GFortran/version/include folder - move the file
+
+### psocket.c:8:24: error: sys/socket.h: No such file or directory
+socket.h has not been moved from the pscad/include/sys folder to the GFortran/version/include/src folder - move the file
+
+### The simulation stalls or stops responding
+The TCP Sockets are set to block until a connection is made to the Interface. If the simulation stalls, either the Interface code is not running or the pscad_send and pscad_recv components have not been configured to use the correct Interface IPv4 address. Run the Interface, or correct the IP Address and Port Number fields.
+
+### Broken Pipe
+This error message occurs when the Broker is unable to connect to the Interface server. The Interface is either not running or hostname.cfg does not include the correct hostname / port number for the Interface server.
+
+### Exception in main():Port in use
+This error occurs when the Broker attempts to use a port number that its machine has already reserved. Modify the hostname.cfg entry for the machine that causes the error to use a different port number.
+
+### Exception in main():Permission denied
+This error occurs when the Broker uses a system-restricted port (0-1023). Modify the hostname.cfg entry for the machine that causes the error to use a larger port number outside of the restricted range.
+
+## Common Solutions
+Check that Windows Firewall has not blocked PSCAD. PSCAD is not designed to work with TCP Sockets, and therefore it is blocked the first time it attempts to run a simulation. Adding the simulation.psc file to the firewall white list is necessary if the firewall prompt does not appear the first time you run the simulation.
+
+Check that Windows Firewall has not re-blocked PSCAD. Because PSCAD is not designed to work with TCP Sockets, each PSCAD simulation is considered a separate program. If you move or rename the simulation, the firewall exception will no longer be valid, and the firewall will re-block PSCAD as a different program.
+
+Verify that the problem is not with another component of the simulation environment. Two files are generated in the temporary folder created by PSCAD during simulation: pscad_send.txt and pscad_recv.txt. If these files show a series of GET and SET messages followed by some amount of data, and the timestamp at the top of the file corresponds to the current time, the simulation is working and another component has failed. Otherwise, these files may include debug information useful to determine why the PSCAD Simulation will not work.
