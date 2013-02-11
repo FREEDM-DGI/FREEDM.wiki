@@ -194,8 +194,6 @@ Example _.xml_ file:
 A turning gear icon will appear in the lower-right corner to indicate the simulation is running.  After some time, the current simulation time will appear in this corner below the gear icon.  If the simulation time never appears, and the message log does not indicate a compilation error, then the simulation has been misconfigured and cannot connect to the simulation server.  If the time advances, the connection has been formed.
 
 ## Common Errors
-Note that it is impossible to run the PSCAD Simulation in isolated. Refer to the simulation section of this tutorial for further details. Therefore, these error messages may be encountered during a later part of the guide.
-
 ### User Source File does not exist
 psocket.c is not in the same directory as simulation.psc - verify the files have been kept together, or obtain a new version of psocket.c from the repository.
 
