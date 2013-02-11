@@ -207,10 +207,10 @@ socket.h has not been moved from the pscad/include/sys folder to the GFortran/ve
 The TCP Sockets are set to block until a connection is made to the Interface. If the simulation stalls, either the Interface code is not running or the pscad_send and pscad_recv components have not been configured to use the correct Interface IPv4 address. Run the Interface, or correct the IP Address and Port Number fields.
 
 ### Broken Pipe
-This error message occurs when the Broker is unable to connect to the Interface server. The Interface is either not running or hostname.cfg does not include the correct hostname / port number for the Interface server.
+This error message occurs when the Broker is unable to connect to the Interface server. The Interface is either not running or freedm.cfg does not include the correct hostname / port number for the Interface server.
 
 ### Exception in main():Port in use
-This error occurs when the Broker attempts to use a port number that its machine has already reserved. Modify the hostname.cfg entry for the machine that causes the error to use a different port number.
+This error occurs when the Broker attempts to use a port number that its machine has already reserved. Modify the freedm.cfg entry for the machine that causes the error to use a different port number.
 
 ### Exception in main():Permission denied
 This error occurs when the Broker uses a system-restricted port (0-1023). Modify the hostname.cfg entry for the machine that causes the error to use a larger port number outside of the restricted range.
