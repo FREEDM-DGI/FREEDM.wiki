@@ -1,4 +1,4 @@
-This article describes the changes made in the Real Time DGI branch. Note that the changes cited in this article only describe the prototype implementation and additional features may require changes in the interfaces presented here!
+This article describes how the the real-time round robin scheduler is implemented in the DGI.
 
 # The Scheduler
 
@@ -32,7 +32,7 @@ Phases proceed in a round robin fashion. However, there are some observations to
 * **B** Since group management has no work to do while waiting for replies, the system is idle.
 * **C** Message(s) arrive. Since one of them is addressed to group management and it is currently GroupManagement's phase, the worker immediately fulfills the request.
 * **D** Processing the message makes GroupManagement over-run its phase.
-* **E** There is a "No-man's" land where the group management task is completing work outside of its phase, but the scheduler is ready to switch phases to state collection. When the phase change is complete, the state collection module is not penalized for the No-man's land.
+* **E** There is a "No-man's" land where the group management task is completing work outside of its phase, but the scheduler is ready to switch phases to state collection. Because phases are aligned in order to form groups, state collection is penalized for by the overflow.
 * **F** The scheduler has changed phases, but the broker does work on a received message before calling state collection's readied method. Note that the message is put into the ready queue for its intended process, so the message processing time is only spent by the Broker and communication stack
 * **G** Finally, the state collection module begins.
 
