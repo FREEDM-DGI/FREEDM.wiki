@@ -6,7 +6,6 @@ Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T 
 
 * [[FREEDM 1.3 Configuration]] How to install and configure the FREEDM simulation
 * [[Writing the Adapter Specification]] How to configure adapters and their devices
-* [[Run with RTDS]] How to use the RTDS driver
 
 ## PSCAD Tutorials
 
