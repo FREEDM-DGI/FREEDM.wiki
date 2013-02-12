@@ -5,6 +5,7 @@ Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T 
 ## General Configuration
 
 * [[FREEDM 1.3 Configuration]] How to install and configure the FREEDM simulation
+* [[New Features in FREEDM 1.3]] Cool new stuff in this release
 * [[Writing the Adapter Specification]] How to configure adapters and their devices
 
 ## PSCAD Tutorials
