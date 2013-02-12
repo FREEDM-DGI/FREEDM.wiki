@@ -15,6 +15,7 @@ Here's a rundown of the major changes since FREEDM 1.2.0.
 * The PSCAD Interface can now be used to test CRtdsAdapter; see [[Configuring the simulation server]].
 * A new device class provides easy access to the group state with the RTDS simulation; see [[Reading Group State From CDeviceLogger]].
 * Ignore commands of value 0.0 at the simulation server; this is a temporary workaround to avoid a serious race condition in the CRtdsAdapter protocol.
+* Also, most of the device code has been rewritten. You probably won't notice.
 
 # Group Management
 
