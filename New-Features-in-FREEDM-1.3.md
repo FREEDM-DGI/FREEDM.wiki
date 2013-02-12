@@ -1,4 +1,4 @@
-Here's a rundown of the major changes since FREEDM 1.2.0.
+Here's a rundown of the major changes since FREEDM 1.2.
 
 # General
 
