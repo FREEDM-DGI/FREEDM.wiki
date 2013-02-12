@@ -5,9 +5,9 @@ Here's a rundown of the major changes since FREEDM 1.2.
 * We now use Python instead of C++ for code generation, allowing the DGI to be cross-compiled onto a TS-7800. This will save tons of time. See [[Cross Compile Guide for TS-7800]]
 * Timings are now specified in a configuration file instead of hardcoded; see [[FREEDM 1.3 Configuration]]. Sample configurations are provided for groups with the Arch machines at S&T, the Mamba machines at FSU, and the TS-7800.
 * A utility is provided to assist with generating timings for your machine; see [[Configuring Timings]] if you have issues with the default timings.
-* hostname:port strings are now used directly by the DGI to identify peers, instead of an inscrutable 32-byte UUID.
-* Don't segfault if we can't connect to a peer.
+* hostname:port strings are now used directly by the DGI to identify peers, instead of inscrutable 32-byte UUIDs.
 * Internal message passing is now 5/2 times faster!
+* Don't segfault if we can't connect to a peer.
 
 # Device Management
 
