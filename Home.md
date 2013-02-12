@@ -15,7 +15,7 @@ Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T 
 
 ## Supplemental Documentation
 
-* [[Cross Compile Guide For TS-7800]] How to cross compile FREEDM for a TS-7800
+* [[Cross Compile Guide for TS-7800]] How to cross compile FREEDM for a TS-7800
 * [[Configuring Timings]] Tips on how to adjust the real time parameters
 * [[Reading Group State From CDeviceLogger]] Allows accessing the group status via a device
 
