@@ -16,7 +16,7 @@ The DGI and PSCAD Interface are tested on recent versions of popular GNU/Linux d
 
 The recommended method to install Boost is through your system's package manager. However, if you get Boost-related errors when compiling the DGI then you may require a newer version of Boost than provided by your distribution; for example, Boost 1.42, provided by Debian Squeeze, is known to be too old. In this case, refer to the [Boost documentation](http://www.boost.org/doc/) for instructions on compiling a newer version of Boost and installing it to `/usr/local/boost`. Some binary libraries are required; CMake will tell you which ones you are missing when you attempt to compile the DGI. Also remember to set the system path variable to include the Boost directory: `echo 'export BOOST_ROOT=/usr/local/boost/' >> ~/.bashrc`
 
-FREEDM v1.3 uses python2 for the time being. The python2 environment variable is required for compatibility with systems where /usr/bin/python points to python3. This is set by default on most distributions, but for older systems like Debian Squeeze you will need to either modify the shebang on `Broker/src/device/DeviceRegistrationGenerator.py` to point to your Python binary (typically /usr/bin/python) or export it yourself `echo 'export python2=/usr/bin/python' >> ~/.bashrc && exit`.
+FREEDM v1.3 uses python2 for the time being. You must have a binary in your path named python2; this is generally /usr/bin/python2. If you don't have this binary then /usr/bin/python is probably python2 and you can safely create a symlink: `ln -s /usr/bin/python /usr/bin/python2`
 
 ## PSCAD Simulation Requirements
 
