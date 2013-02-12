@@ -23,12 +23,11 @@ Here's a rundown of the major changes since FREEDM 1.2.
 
 # State Collection
 
-* Fix a bug that could cause State Collection to not work.
+* Fix two bugs that could cause State Collection to not work.
 * Fix a bug that could cause incorrect normal values.
-* Fix messages expiring too soon, which could cause State Collection to not work.
 
 # Load Balancing
 
-* Fix running past its phase and stealing time from Group Management.
+* Don't run past its phase, stealing time from Group Management.
 * The load table is now nicer.
 * There are lots of known bugs with Load Balancing. This module will be a target for future development.
