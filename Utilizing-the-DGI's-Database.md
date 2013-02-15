@@ -1,8 +1,4 @@
-The DGI generates a significant amount of data when it is run; if a permanent copy of this data is saved, it becomes the DGI's database.
-
-# Generating the Database
-
-By default the data is sent to stderr as the DGI runs, but this is not particularly useful as the data will not be saved. To create the database, redirect stderr when starting the DGI. The following command runs the DGI and redirects stderr to stdout and pipes it to tee, which will save the data to a file named database while also printing it to the screen:
+The DGI generates a significant amount of data when it is run; if a permanent copy of this data is saved, it becomes the DGI's database. By default the data is sent to stderr as the DGI runs, but this is not particularly useful as the data will not be saved. To create the database, redirect stderr when starting the DGI. The following command runs the DGI and redirects stderr to stdout and pipes it to tee, which will save the data to a file named database while also printing it to the screen:
 
 `./PosixBroker 2>&1 | tee database`
 
@@ -28,10 +24,6 @@ There are three methods for adjusting the level of data generation to n:
 
 Sometimes you will want more data from a particular source file or module. In this case you should utilize logger.cfg. For example, you may want to run Group Management at greater verbosity in order to pick up AYT and AYC response delays, which are printed at level 6 (Info).
 
-# Querying the Database
-
-The database file is stored in text format, allowing it to be processed by a wide range of existing text processing facilities. We expect grep to be extremely useful for querying the database. For example, if you're interested in grabbing AYT/AYC response delays, grep the database for "response" and then format the result to your liking with gawk. As there is really no limit to the data processing capabilities already available for text-based data, you can use whatever tools you want to do whatever you want.
-
-# Why Not a Database Management System?
+The database file is stored in text format, allowing it to be processed by a wide range of existing text processing facilities. We expect grep to be extremely useful for querying the database given its advanced regular expression capabilities and adjustable levels of output context. If you're interested in grabbing AYT response delays, grep the database for "AYT response received" and then format the result to your liking with gawk or copy it directly into a spreadsheet. As there is really no limit to the data processing capabilities already available for text-based data, you can use whatever tools you want to do whatever you want.
 
 You may have been expecting a more sophisticated database format. However, this would be inappropriate considering (a) the performance and resource demands of maintaining data in a more complex format, (b) that the DGI is designed to run in an embedded environment with highly limited computing resources and storage space, and (c) the lack of any defined requirements that cannot be satisfied with a textual database. As previously mentioned, the DGI is a real-time system with strict performance requirements that would be impacted by the overhead of maintaining a more complicated database, so the database must be as simple as possible.
