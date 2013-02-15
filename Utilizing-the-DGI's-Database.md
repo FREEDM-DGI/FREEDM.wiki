@@ -28,7 +28,7 @@ There are three methods for adjusting the level of data generation to n:
 
 Sometimes you will want more data from a particular source file or module. In this case you should utilize logger.cfg. For example, you may want to run Group Management at greater verbosity in order to pick up AYT and AYC response delays, which are printed at level 6 (Info).
 
-# Using the Database
+# Querying the Database
 
 The database file is stored in text format, allowing it to be processed by a wide range of existing text processing facilities. We expect grep to be extremely useful for querying the database. For example, if you're interested in grabbing AYT/AYC response delays, grep the database for "response" and then format the result to your liking with gawk. As there is really no limit to the data processing capabilities already available for text-based data, you can use whatever tools you want to do whatever you want.
 
