@@ -11,13 +11,13 @@ The DGI and PSCAD Interface are tested on recent versions of popular GNU/Linux d
 
 - ISO-compliant C++98 compiler (such as recent versions of GCC or Clang)
 - CMake 2.6 or higher
-- Boost 1.47 or higher, including binaries
+- Boost 1.46 or higher, including binaries
 - Python 2.7 exactly (not required if only running the PSCAD interface)
 - chrony, ntpd, or another NTP implementation (not required if only running the PSCAD interface)
 
 ### Boost
 
-The recommended method to install Boost is through your system's package manager. However, we make use of features added in Boost 1.47, so any older versions will surely not work. In this case, refer to the [Boost documentation](http://www.boost.org/doc/) for instructions on compiling a newer version of Boost and installing it to `/usr/local/boost`. Some binary libraries are required; CMake will tell you which ones you are missing when you attempt to compile the DGI. Also remember to set the system path variable to include the Boost directory: `echo 'export BOOST_ROOT=/usr/local/boost/' >> ~/.bashrc`
+The recommended method to install Boost is through your system's package manager. If your distribution does not package a sufficiently recent version of Boost, refer to the [Boost documentation](http://www.boost.org/doc/) for instructions on compiling a newer version of Boost and installing it to `/usr/local/boost`. Some binary libraries are required; CMake will tell you which ones you are missing when you attempt to compile the DGI. Also remember to set the system path variable to include the Boost directory: `echo 'export BOOST_ROOT=/usr/local/boost/' >> ~/.bashrc`
 
 ### Python
 
