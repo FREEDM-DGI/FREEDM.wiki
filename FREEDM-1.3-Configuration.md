@@ -7,16 +7,27 @@ This section lists system requirements for the FREEDM simulation.
 
 ## DGI and PSCAD Interface Requirements
 
-The DGI and PSCAD Interface are tested on recent versions of popular GNU/Linux distributions and require components that can generally be installed from your package manager. The version numbers provided are known-good versions that we have tested; they are NOT minimum versions and we recommend installing these components with your package manager even if your distribution packages an older version. You should manually upgrade to the specified versions only if you experience problems.
+The DGI and PSCAD Interface are tested on recent versions of popular GNU/Linux distributions and require components that can generally be installed from your package manager:
 
-- ISO-compliant C++98 compiler (GCC 4.7.2, Clang 3.1)
-- CMake 2.8
-- Boost 1.50, including binaries
-- Python 2.7 (required by the DGI but not the PSCAD Interface)
+- ISO-compliant C++98 compiler (such as recent versions of GCC or Clang)
+- CMake 2.6 or higher
+- Boost 1.47 or higher, including binaries
+- Python 2.7 exactly (not required if only running the PSCAD interface)
+- chrony, ntpd, or another NTP implementation (not required if only running the PSCAD interface)
+
+
+### Boost
 
 The recommended method to install Boost is through your system's package manager. However, if you get Boost-related errors when compiling the DGI then you may require a newer version of Boost than provided by your distribution; we make use of features added in Boost 1.47, so any older versions will surely not work. In this case, refer to the [Boost documentation](http://www.boost.org/doc/) for instructions on compiling a newer version of Boost and installing it to `/usr/local/boost`. Some binary libraries are required; CMake will tell you which ones you are missing when you attempt to compile the DGI. Also remember to set the system path variable to include the Boost directory: `echo 'export BOOST_ROOT=/usr/local/boost/' >> ~/.bashrc`
 
+
+### Python
+
 FREEDM v1.3 uses python2 for the time being. You must have a binary in your path named python2; this is generally /usr/bin/python2. If you don't have this binary then /usr/bin/python is probably python2 and you can safely create a symlink: `ln -s /usr/bin/python /usr/bin/python2`
+
+### NTP
+
+All DGI nodes MUST have synchronized clocks. The DGI runs its own fine-grained clock synchronizer designed to correct very small clock skews. However if two nodes' system clocks aren't synced to the nearest second then there is no chance that the clock synchronizer will work and you will be unable to form groups. As such an NTP implementation is required; we recommend chrony, though ntpd or any other method that ensures the clocks stay synced will be fine.
 
 ## PSCAD Simulation Requirements
 
