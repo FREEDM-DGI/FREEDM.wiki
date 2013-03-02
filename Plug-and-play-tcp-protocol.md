@@ -2,6 +2,7 @@ A couple of initial considerations:
 * Where do the messages go?
     * The controller will send Hello messages to a preconfigured port that will be read by DGI's CAdapterFactory.  The controller's other messages shall be sent directly to a DGI's adapter using the StatePort specified in the DGI's Start message.
     * All of the DGI's messages must be sent over the client socket created when accepting the device controller's Hello message.
+    * All communication is just ASCII, so byte order does not matter.
 
 # Session Layer
 ## Messages sent by DGI
