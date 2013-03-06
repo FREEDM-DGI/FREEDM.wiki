@@ -28,4 +28,4 @@ If the node update lambda N times to reach its converge value, then the messages
 
 If the node update lambda N times to reach its converge value, then the messages for the leader are 4 times N, for the follower are N.
 
-Currently, 
+Currently, since DGIs in the FREEDM are fully connected, a hard-coded network matrix in ICCInit.xml is applied to deal with received lambda and power generation. Thus, the follower will still receive lambda from other followers but it will discard those messages.
