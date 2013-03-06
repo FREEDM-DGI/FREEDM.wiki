@@ -2,11 +2,15 @@ This page introduces implementation of the Incremental Cost Consensus (ICC) Algo
 
 ## ICC Implementation Flow Chart
 ## ICC Implementation Details
-ICC is implemented in LoadBalance(LB) module. It adds or updates some functions in LB. A config file named "ICCInit.xml" is under folder config. In this file, two main parts are cost parameters and network topology. There are two more message handlers registered for ICC, which should be registered before "any" handler in LB module. 
+ICC is implemented in LoadBalance(LB) module. It adds or updates some functions in LB. A config file named "ICCInit.xml" is under folder config.  
+
 ### ICCInit.xml
+In this file, two main parts are cost parameters and network topology.
+* Cost parameters include alpah, beta, gama, lambda, epsilon and initial power value.
+* Network Topology contains row-stochastic matrix information for lambda update. 
 
 ### Updating Exist Functions
-* LB(): Cost parameters (alpah, beta, gama, lambda, epsilon and initial power value) will be obtained from reading file "ICCInit.xml".
+* LB(): Cost parameters will be obtained from reading file "ICCInit.xml".
 * HandlePeerList(): Once receiving PeerList from GM, if the number of nodes is larger than 3, network parameters will be obtained from reading file "ICCInit.xml"; follower nodes need to send their initial lambda to others.
 * HandleCollectedState(): The leader could collect total demands after state collection return collected states. Then leader could call LeaderICC() to update its lambda if it has already received all lambdas from other followers.
 
@@ -18,6 +22,7 @@ ICC is implemented in LoadBalance(LB) module. It adds or updates some functions 
 ### Creating New Message Handlers
 * HandleLamda(): The leader obtains and saves lamdas from other followers.
 * HandleUpdate(): Based on received lambda and power generation, the nodes call LeaderICC() or FollowerICC().
+Those two message handlers should be registered before "any" handler in LB module.
 
 ## Results
 ### Test1: Three-unit system in case study 1 from [1]
