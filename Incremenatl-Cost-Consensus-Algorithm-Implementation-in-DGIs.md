@@ -2,15 +2,21 @@ This page introduces implementation of the Incremental Cost Consensus (ICC) Algo
 
 ## ICC Implementation Flow Chart
 ## ICC Implementation Details
-ICC is implemented in LoadBalance(LB) module. It adds or updates some functions in LB. A config file named "ICCInit.xml" is under folder config. In this file, two main parts are cost parameters and network topology.
+ICC is implemented in LoadBalance(LB) module. It adds or updates some functions in LB. A config file named "ICCInit.xml" is under folder config. In this file, two main parts are cost parameters and network topology. There are two more message handlers registered for ICC, which should be registered before "any" handler in LB module. 
+### ICCInit.xml
 
+### Updating Exist Functions
 * LB(): Cost parameters (alpah, beta, gama, lambda, epsilon and initial power value) will be obtained from reading file "ICCInit.xml".
 * HandlePeerList(): Once receiving PeerList from GM, if the number of nodes is larger than 3, network parameters will be obtained from reading file "ICCInit.xml"; follower nodes need to send their initial lambda to others.
-* HandleLamda(): The leader obtains and saves lamdas from other followers.
 * HandleCollectedState(): The leader could collect total demands after state collection return collected states. Then leader could call LeaderICC() to update its lambda if it has already received all lambdas from other followers.
+
+### Creating New Functions
 * LeaderICC(): The leader updates its lambda based on equation 12 and calculate its power generation. Then it calls Update().
 * FollowerICC(): The follower updates its lambda based on equation 10 and calculate its power generation. Then it calls Update().
 * Update(): The node send out its lambda and generation power to the leader or other nodes.
+
+### Creating New Message Handlers
+* HandleLamda(): The leader obtains and saves lamdas from other followers.
 * HandleUpdate(): Based on received lambda and power generation, the nodes call LeaderICC() or FollowerICC().
 
 ## Results
@@ -29,3 +35,7 @@ If the node update lambda N times to reach its converge value, then the messages
 If the node update lambda N times to reach its converge value, then the messages for the leader are 4 times N, for the follower are N.
 
 Currently, since DGIs in the FREEDM are fully connected, a hard-coded network matrix in ICCInit.xml is applied to deal with received lambda and power generation. Thus, the follower will still receive lambda from other followers but it will discard those messages.
+
+
+## Reference:
+[1] Ziang Zhang, Mo-Yuan Chow. Incremental Cost Consensus Algorithm in a Smart Grid Environment.
