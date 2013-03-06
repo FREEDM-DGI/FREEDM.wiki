@@ -11,11 +11,21 @@ ICC is implemented in LoadBalance(LB) module. It adds or updates some functions 
 * LeaderICC(): The leader updates its lambda based on equation 12 and calculate its power generation. Then it calls Update().
 * FollowerICC(): The follower updates its lambda based on equation 10 and calculate its power generation. Then it calls Update().
 * Update(): The node send out its lambda and generation power to the leader or other nodes.
-* HandleUpdate(): Based on received lambda and generation power, the nodes call LeaderICC() or FollowerICC().
+* HandleUpdate(): Based on received lambda and power generation, the nodes call LeaderICC() or FollowerICC().
 
 ## Results
 ### Test1: Three-unit system in case study 1 from [1]
 ![Three Nodes Fully Connection](http://i.imgur.com/tgaNWhY.jpg)
+* For the leader, it will receive lambda and power generation (packed in one message)from the other two followers.
+* For the follower, it will receive lambda from the leader and another follower.
+
+If the node update lambda N times to reach its converge value, then the messages for each node is 2 times N.
 
 ### Test2: Five-unit system in case study 2 from [1]
 ![Five Nodes Star Connection](http://i.imgur.com/oH6zwQh.jpg)
+* For the leader, it will receive lambda and Power generation from other four followers.
+* For the follower, it will only receive lambda from the leader.
+
+If the node update lambda N times to reach its converge value, then the messages for the leader are 4 times N, for the follower are N.
+
+Currently, 
