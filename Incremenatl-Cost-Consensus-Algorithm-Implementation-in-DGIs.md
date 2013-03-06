@@ -1,7 +1,7 @@
 This page introduces implementation of the Incremental Cost Consensus (ICC) Algorithm within DGIs for the FREEDM project. The ICC is based on paper [1].
 
-# ICC Implementation Flow Chart
-# ICC Implementation Details
+## ICC Implementation Flow Chart
+## ICC Implementation Details
 ICC is implemented in LoadBalance(LB) module. It adds or updates some functions in LB. A config file named "ICCInit.xml" is under folder config. In this file, two main parts are cost parameters and network topology.
 
 * LB(): Cost parameters (alpah, beta, gama, lambda, epsilon and initial power value) will be obtained from reading file "ICCInit.xml".
@@ -13,6 +13,9 @@ ICC is implemented in LoadBalance(LB) module. It adds or updates some functions 
 * Update(): The node send out its lambda and generation power to the leader or other nodes.
 * HandleUpdate(): Based on received lambda and generation power, the nodes call LeaderICC() or FollowerICC().
 
-# Results
-## Test1: Three-unit system in case study 1 from [1]
-![Three Nodes Fully Connected](http://i.imgur.com/tgaNWhY.jpg)
+## Results
+### Test1: Three-unit system in case study 1 from [1]
+![Three Nodes Fully Connection](http://i.imgur.com/tgaNWhY.jpg)
+
+### Test2: Five-unit system in case study 2 from [1]
+![Five Nodes Star Connection](http://i.imgur.com/oH6zwQh.jpg)
