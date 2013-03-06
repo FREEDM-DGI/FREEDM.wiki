@@ -15,3 +15,4 @@ ICC is implemented in LoadBalance(LB) module. It adds or updates some functions 
 
 # Results
 ## Test1: Three-unit system in case study 1 from [1]
+![Three Nodes Fully Connected](http://imgur.com/tgaNWhY)
