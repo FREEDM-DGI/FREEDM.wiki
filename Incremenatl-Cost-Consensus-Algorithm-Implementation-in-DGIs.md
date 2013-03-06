@@ -1,9 +1,17 @@
-This page introduces implementation of the Incremental Cost Consensus (ICC) Algorithm within DGIs for the FREEDM project. The ICC is based on paper from Ziang Zhang and Mo-Yuen Chow.
+This page introduces implementation of the Incremental Cost Consensus (ICC) Algorithm within DGIs for the FREEDM project. The ICC is based on paper [1].
 
 # ICC Implementation Flow Chart
 # ICC Implementation Details
 ICC is implemented in LoadBalance(LB) module. It adds or updates some functions in LB. A config file named "ICCInit.xml" is under folder config. In this file, two main parts are cost parameters and network topology.
 
 * LB(): Cost parameters (alpah, beta, gama, lambda, epsilon and initial power value) will be obtained from reading file "ICCInit.xml".
-* HandlePeerList(): once receiving PeerList from GM, if the number of nodes is larger than 3, network parameters will be obtained from reading file "ICCInit.xml"; follower nodes need to send their initial lambda to others.
-* HandleCollectedState(): 
+* HandlePeerList(): Once receiving PeerList from GM, if the number of nodes is larger than 3, network parameters will be obtained from reading file "ICCInit.xml"; follower nodes need to send their initial lambda to others.
+* HandleLamda(): The leader obtains and saves lamdas from other followers.
+* HandleCollectedState(): The leader could collect total demands after state collection return collected states. Then leader could call LeaderICC() to update its lambda if it has already received all lambdas from other followers.
+* LeaderICC(): The leader updates its lambda based on equation 12 and calculate its power generation. Then it calls Update().
+* FollowerICC(): The follower updates its lambda based on equation 10 and calculate its power generation. Then it calls Update().
+* Update(): The node send out its lambda and generation power to the leader or other nodes.
+* HandleUpdate(): Based on received lambda and generation power, the nodes call LeaderICC() or FollowerICC().
+
+# Results
+## Test1: Three-unit system in case study 1 from [1]
