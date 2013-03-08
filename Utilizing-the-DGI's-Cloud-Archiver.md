@@ -4,7 +4,9 @@ The DGI generates a significant amount of data when it is run. This data is save
 
 where DGIx is the DGI process on a particular SST, x.
 
-The DGI is a real-time system and its correctness depends on its performance. However, the amount of data generated significantly reduces the performance of the system. Were it to be run at full verbosity, it would not operate correctly; for example, our DGI are unable to form groups when running at full verbosity. We generally recommend running the DGI with a global verbosity level of 4 (Status) or 5 (Notice). If greater verbosity levels are desired, a sacrifice in performance must be made (by increasing the timings as explained in [[Configuring Timings]]).
+The data is stored in the cloud in a text format database, allowing it to be processed by a wide range of existing text processing facilities. We expect the Unix "grep" command to be extremely useful for querying the database given its advanced regular expression capabilities and adjustable levels of output context. If you're interested in grabbing AYT response delays, grep cloud.DGIx for "AYT response received" and then format the result to your liking with gawk or copy it directly into a spreadsheet. As there is really no limit to the data processing capabilities already available for text-based data, you can use whatever tools you want to do whatever you need to do.
+
+The DGI is a real-time system and its correctness depends on its performance. However, the amount of data generated significantly reduces the performance of the system. Were it to be run at full verbosity, it would not operate correctly; for example, our DGI are unable to form groups when running at full verbosity. We generally recommend running the DGI with a global verbosity level of 4 (Status) or 5 (Notice).
 
 The DGI provides nine levels of data generation:
 
@@ -27,7 +29,5 @@ There are three methods for adjusting the level of data generation to n:
 As greater verbosity levels are desired, a sacrifice in performance must be made (by increasing the timings as explained in [[Configuring Timings]]).
 
 Sometimes you will want more data from a particular source file or module. In this case you should utilize logger.cfg. For example, you may want to run Group Management at greater verbosity in order to pick up AYT and AYC response delays, which are printed at level 6 (Info).
-
-The data is stored in the cloud in a text format database, allowing it to be processed by a wide range of existing text processing facilities. We expect the Unix "grep" command to be extremely useful for querying the database given its advanced regular expression capabilities and adjustable levels of output context. If you're interested in grabbing AYT response delays, grep cloud.DGIx for "AYT response received" and then format the result to your liking with gawk or copy it directly into a spreadsheet. As there is really no limit to the data processing capabilities already available for text-based data, you can use whatever tools you want to do whatever you need to do.
 
 The timestamped cloud structure is the most appropriate for DGI as it coordinates multiple DGIs into a single, centralized, picture of the DGI’s operation.
