@@ -25,7 +25,7 @@ FREEDM v1.3 uses Python 2.7 for the time being; newer versions will not work. Yo
 
 ### NTP
 
-All DGI nodes MUST have synchronized clocks. The DGI runs its own fine-grained clock synchronizer designed to correct very small clock skews. However if two nodes' system clocks aren't synced to the nearest second then there is no chance that the clock synchronizer will work and you will be unable to form groups. As such an NTP implementation is required; we recommend chrony, though ntpd or any other method that ensures the clocks stay synced will be fine.
+All DGI nodes must run an NTP daemon (such as chrony or ntpd) to synchronize their clocks. The DGI runs its own fine-grained clock synchronizer designed to correct _very small_ clock skews. However if two nodes' system clocks are off by a big amount, like one second or more, then there is no chance that the DGI's clock synchronizer will work and you will be unable to form groups.
 
 ## PSCAD Simulation Requirements
 
