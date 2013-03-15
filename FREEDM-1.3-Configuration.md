@@ -13,7 +13,7 @@ The DGI and PSCAD Interface are tested on recent versions of popular GNU/Linux d
 - CMake 2.6 or higher
 - Boost 1.46 or higher, including binaries
 - Python 2.7 exactly (not required if only running the PSCAD interface)
-- chrony, ntpd, or another NTP implementation (not required if only running the PSCAD interface)
+- NTP daemon (not required if only running the PSCAD interface)
 
 ### Boost
 
