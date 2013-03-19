@@ -19,9 +19,7 @@ The new cluster is composed of 8 nodes:
 
 ## Accessing The Machines
 
-The new cluster is segmented from the main Missouri S&T network in order to try and maximize how well the network works and to make it much easier to configure. This does however make it a little harder to use. There are two methods of accessing machines: special ports, or VPN into the network.
-
-### Access Via Ports
+The new cluster is segmented from the main Missouri S&T network in order to try and maximize how well the network works and to make it much easier to configure. This does however make it a little harder to use.
 
 All external access can be done via the router for the internal network (Posted in the lab) connecting to this machine on specific ports redirects you to specific machines inside the cluster:
 
@@ -48,7 +46,3 @@ In addition, you can use these ports for general purpose connections into the cl
 * Port 3250-3299 -> thundurus.freedm:3000-3049
 * Port 3300-3349 -> voltorb.freedm:3000-3049
 * Port 3350-3399 -> chinchou.freedm:3000-3049
-
-### Access Via VPN
-
-Alternatively, you can create a new VPN connection from your computer to the router and have your entire computer join the FREEDM cluster.
