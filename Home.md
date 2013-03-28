@@ -31,7 +31,7 @@ Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T 
 * [[CMake Tutorial]] Compilation and configuration of the FREEDM DGI
 * [[FREEDM Cluster II: The-Wrath of Kahn]] Stuff about the cluster
 * [[Using Fabric]] How to use Python's Fabric to launch DGI networks quickly
-* [[Code Formatting with Astyle]] Hhow to use astyle to reformat your old code
+* [[Code Formatting with Astyle]] How to use astyle to reformat your old code
 
 ## Git
 * [[Using Git for Fun and Profit]] Gets you started with Git
