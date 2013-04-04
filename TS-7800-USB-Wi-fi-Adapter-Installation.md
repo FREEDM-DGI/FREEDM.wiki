@@ -10,7 +10,7 @@ deb http://ftp.us.debian.org/debian squeeze main contrib non-free
 apt-get update && apt-get install wireless-tools zd1211-firmware
 ```
 
-1. Build the device driver.  On the machine set up with the cross compiler, navigate to the source directory for the TS 7800 kernel.  (If the Cross Compile Guide was followed exactly, it will be in `/home/xxxx/ts7800/linux-2.6.34/`  If for some reason the directory isn't there, extract the 2.6.34.tar.gz)  * Execute the following (changing the directory if you installed the cross compiler into a different directory)
+1. Build the device driver.  On the machine set up with the cross compiler, navigate to the source directory for the TS 7800 kernel.  (If the Cross Compile Guide was followed exactly, it will be in `/home/xxxx/ts7800/linux-2.6.34/`  If for some reason the directory isn't there, extract the 2.6.34.tar.gz) Execute the following (changing the directory if you installed the cross compiler into a different directory)
 ```bash
 export CROSS_COMPILE=${HOME}/x-tools/arm-unknown-linux-gnueabi/bin/arm-unknown-linux-gnueabi-
 export ARCH=arm
@@ -18,7 +18,7 @@ make ts7800_defconfig
 make menuconfig
 ```
 
-1. From here you will need to enable the options that your device's driver depend on.  If you know the name of the driver, you can use "/" to find its dependencies and location in the menu.  For the zd1211 driver, modularize the following options (hit the space bar until <M> appears next to them):
+1. From here you will need to enable the options that your device's driver depend on.  If you know the name of the driver, you can use "/" to find its dependencies and location in the menu.  For the zd1211 driver, modularize the following options (hit the space bar until \<M\> appears next to them):
 ```bash
 Networking support -> Wireless -> cfg80211
 Networking support -> Wireless -> Generic IEEE 802.11 Networking Stack (mac80211)
