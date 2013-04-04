@@ -1,4 +1,4 @@
-A minimalist installation of the linux kernel on the TS 7800 does not normally support Wifi USB adapters, but the support for these devices can be built in using the [[Cross Compile Guide For TS 7800]]. The following instructions assume that at least the **Configuring Crosstool & Building Compilers** of the guide has been completed.  This guide is written for the ZyDAS ZD1211/ZD1211B device, but the same general process can be followed for another supported device.
+A minimalist installation of the linux kernel on the TS 7800 does not normally support Wifi USB adapters, but the support for these devices can be built in using the cross compiler created here: [[Cross Compile Guide For TS 7800]]. The following instructions assume that at least the **Configuring Crosstool & Building Compilers** of the guide has been completed.  This guide is written for the ZyDAS ZD1211/ZD1211B device, but the same general process can be followed for another supported device.
 
 1. Install the firmware for the device.  This is done on the actual TS 7800 terminal.  The zd1211 firmware package requires adding the following to /etc/apt/sources.list:
 ```bash
