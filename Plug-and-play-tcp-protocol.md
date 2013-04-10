@@ -52,7 +52,7 @@ When the device controller wishes to politely disconnect, it will send the follo
 If its request to disconnect is rejected, it must send device states at least once more before requesting another disconnect. In terms of the state diagram, it must transition to the active state before looping back on another quit request.
 
 # Protocol Overview
-When in the active state, the DGI and device controller take turns sending device packets. The device controller first sends a state message to DGI that contains the current values of its attached devices. DGI processes the states, and responds with a set of commands for each device. This exchange continues until the session is torn down. The controller will send these messages to the DGI's StatePort, as specified in its Start message.  The DGI shall respond on the same socket.
+When in the active state, the DGI and device controller take turns sending device packets. The device controller first sends a state message to DGI that contains the current values of its attached devices. DGI processes the states, and responds with a set of commands for each device. This exchange continues until the session is torn down.
 
 The first line of the packet differs depending on whether it is sent by the controller or by DGI. The controller shall send “DeviceStates\r\n” and the DGI shall send “DeviceCommands\r\n”. Otherwise, the format is identical. The version sent by the controller is:
 
@@ -79,28 +79,10 @@ The state and command messages must explicitly specify state/command values for 
 
 In certain conditions, both sides can be doing everything correctly, so no BadRequest is warranted, yet a problem can still occur. In this case an error message shall be sent instead of a BadRequest. All defined errors must be handled as specified. Also, no errors may be sent asides from those specified here - this means you don't have to check every operation for an error, only those operations that could cause one of the specified errors.
 
-## Errors sent by DGI
-
-### Insufficient adapter ports
-
-If the DGI does not have enough adapter ports to accept a controller, it shall send the following error:
-
-    Error\r\n
-    Insufficient adapter ports\r\n
-    \r\n
-
-When the controller receives this error, it shall attempt to reconnect on a regular basis.
-
-### Duplicate session
-
-If a controller disconnects and then promptly reconnects, the DGI may still have an adapter open for it. In this case the DGI shall send the following error:
+Currently only one error is defined. If a controller disconnects and then promptly reconnects, the DGI may still have an adapter open for it. In this case the DGI shall send the following error:
 
     Error\r\n
     Duplicate session for <name of controller>\r\n
     \r\n
 
 When the controller receives this error, it shall attempt to reconnect on a regular basis.
-
-## Errors sent by Controller
-
-Currently the controller is a perfect being and does not send any errors. If you wish your controller to send an Error, it needs to be added here.
