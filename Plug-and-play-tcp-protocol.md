@@ -1,4 +1,28 @@
-All communication is ASCII, so byte order does not matter.
+All communication is ASCII - byte order does not matter. It is expected that both sides will convert the ASCII setting values into architecture-appropriate floats.
+
+# Protocol Overview
+The DGI is a sever and the device controller is its client.  The controller connects to the DGI by sending a Hello message; the DGI responds with a Start message. At this point the session has been established. First the device controller sends a state message to DGI that contains the current values of its attached devices. DGI processes the states, and responds with a set of commands for each device. The format of these packets is virtually identical, although the first line differs depending on whether it is sent by the controller or by DGI. The version sent by the controller is:
+
+    DeviceStates\r\n
+    Device Signal Value\r\n
+    Device Signal Value\r\n
+    ...
+    \r\n
+
+Whereas the DGI will send:
+
+    DeviceCommands\r\n
+    Device Signal Value\r\n
+    Device Signal Value\r\n
+    ...
+    \r\n
+
+The DGI must remember that the device name sent by the device controller is not the same as the device's name in DGI.  The DGI must internally store the device's name as the name of the device sent by the controller prefixed (or postfixed) with the port number of the adapter communicating with that controller.
+The controller must guarantee that its list of devices in its Hello message is unique, and the DGI must refuse a connection from the controller if it sends two duplicate devices in its Hello message.
+
+The state and command messages must explicitly specify state/command values for all devices on the controller.  Absent signals are BadRequests; the values do not default to zero. The DGI may choose to not send a new command for a particular device signal. This signal must still be included in the DeviceCommands message, but its value may be set to NaN (not a number) to indicate that the value should not be changed.
+
+If the controller wants to disconnect, it must send a PoliteDisconnect request to DGI, which can either reject or approve the request. If the request is rejected, the controller must send states at least once more before submitting another disconnect request.
 
 # Messages sent by DGI
 ## Start
@@ -8,7 +32,7 @@ This packet is pretty simple:
     \r\n
 
 ## Heartbeat
-The heartbeat message does not exist in the TCP implementation. (The device controller will instead use the time since the last command packet was received as the heartbeat.) The DGI shall free its adapter when the controller times out. A timeout is defined as five seconds without receiving a state packet from the controller.
+The device controller will use the time since the last command packet was received as a heartbeat, so there are no explicit heartbeat messages. The DGI shall free its adapter when the controller times out. A timeout is defined as five seconds without receiving a state packet from the controller.
 
 ## PoliteDisconnect
 DGI must decide whether to accept or reject a request from a device controller to go offline. The format for the two responses are:
@@ -50,30 +74,6 @@ When the device controller wishes to politely disconnect, it will send the follo
     \r\n
 
 If its request to disconnect is rejected, it must send device states at least once more before requesting another disconnect. In terms of the state diagram, it must transition to the active state before looping back on another quit request.
-
-# Protocol Overview
-When in the active state, the DGI and device controller take turns sending device packets. The device controller first sends a state message to DGI that contains the current values of its attached devices. DGI processes the states, and responds with a set of commands for each device. This exchange continues until the session is torn down.
-
-The first line of the packet differs depending on whether it is sent by the controller or by DGI. The controller shall send “DeviceStates\r\n” and the DGI shall send “DeviceCommands\r\n”. Otherwise, the format is identical. The version sent by the controller is:
-
-    DeviceStates\r\n
-    Device Signal Value\r\n
-    Device Signal Value\r\n
-    ...
-    \r\n
-
-An example sent by the DGI would be:
-
-    DeviceCommands\r\n
-    Device Signal Value\r\n
-    Device Signal Value\r\n
-    ...
-    \r\n
-
-The DGI must remember that the device name sent by the device controller is not the same as the device's name in DGI.  The DGI must internally store the device's name as the name of the device sent by the controller prefixed (or postfixed) with the port number of the adapter communicating with that controller.
-The controller must guarantee that its list of devices in its Hello message is unique, and the DGI must refuse a connection from the controller if it sends two duplicate devices in its Hello message.
-
-The state and command messages must explicitly specify state/command values for all devices on the controller.  Absent devices are BadRequests; the values do not default to 0.0f. The DGI may choose to not send a new command for a particular device signal. This signal must still be included in the DeviceCommands message, but its value may be set to NaN (not a number) to indicate that the value should not be changed.
 
 # Defined Errors
 
