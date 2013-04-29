@@ -27,6 +27,10 @@ FREEDM v1.3 uses Python 2.7 for the time being; newer versions will not work. Yo
 
 All DGI nodes must run an NTP daemon (such as chrony or ntpd) to synchronize their clocks. The DGI runs its own fine-grained clock synchronizer designed to correct _very small_ clock skews. However if two nodes' system clocks are off by a big amount, like one second or more, then there is no chance that the DGI's clock synchronizer will work and you will be unable to form groups.
 
+### Hostnames
+
+Each DGI must have a hostname and each node must be able to reach the host by that name. For directions [[Statically Configuring Hostnames For FREEDM]]
+
 ## PSCAD Simulation Requirements
 
 - PSCAD v4.4 Educational Edition
