@@ -1,4 +1,4 @@
-This page introduces implementation of the Incremental Cost Consensus (ICC) Algorithm within DGIs for the FREEDM project. The ICC is based on paper [1].
+This page introduces implementation of the Incremental Cost Consensus (ICC) Algorithm within DGIs for the FREEDM project. The ICC is based on paper [1] and implemented on PlugNPlay branch.
 
 ## ICC Implementation Flow Chart
 ## ICC Implementation Details
@@ -31,6 +31,8 @@ Those two message handlers should be registered before "any" handler in LB modul
 * For the follower, it will receive lambda from the leader and another follower.
 
 If the node update lambda N times to reach its converge value, then the messages for each node is 2 times N.
+
+The test scenarios contain fixed demand converge and step load converge. The step load converge is implemented through PlugNPlay device controller.
 
 ### Test2: Five-unit system in case study 2 from [1]
 ![Five Nodes Star Connection](http://i.imgur.com/oH6zwQh.jpg)
