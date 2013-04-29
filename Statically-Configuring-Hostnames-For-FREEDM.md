@@ -39,7 +39,7 @@ Here is an example of a well done /etc/hosts file:
     192.168.100.21 TS7800-5
     192.168.100.22 TS7800-6
 
- * Each line is of the form "ip address<space>hostname". 
+ * Each line is of the form "ipaddress hostname". 
  * The first entry in the file should be "127.0.0.1 localhost"
  * The machine should appear in its own hosts file. 
  * Make sure that each machine you want to reach is defined in the hosts file.
