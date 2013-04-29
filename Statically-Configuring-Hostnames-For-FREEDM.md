@@ -16,7 +16,7 @@ The hostname is specified in /etc/hostname as the only contents of that file. Wh
 You can confirm that the hostname has been loaded correctly by invoking `./PosixBroker -u` (again, on raichu.freedm):
 
     $ ./PosixBroker -u
-    raichu-freedm:1870
+    raichu.freedm:1870
 
 ## Making Other Nodes Reachable
 Each node must also know how to reach each other node by the name you assigned them in the /etc/hostname file. This is done using /etc/hosts.  **Be sure to take special care to ensure that each name in /etc/hosts is exactly as you specified in each of the /etc/hostname files.**
