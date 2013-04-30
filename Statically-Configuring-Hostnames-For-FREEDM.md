@@ -2,14 +2,14 @@ In order for clients to correctly connect to each other, each client must have a
 
 This can also be achieved dynamically, through the clever use of DNS and DHCP, but in this article we will target static configuration of the hostnames and hosts file.
 
-## Assigning A Host-name To A Computer
+## Assigning A Hostname To A Computer
 
 DGI loads the hostname automatically: there is no need to specify a hostname in freedm.cfg. The hostname DGI loads can be found by running `hostname`; here is an example from our testing system:
 
     $ hostname
     raichu.freedm
 
-The hostname is specified in /etc/hostname as the only contents of that file. When you set the hostname you must restart the machine for it to take effect. 
+On Debian, the hostname is specified in /etc/hostname as the only contents of that file. When you set the hostname you must restart the machine for it to take effect. 
 
 **Each node in the system must have a unique host name specified in /etc/hostname**
 
