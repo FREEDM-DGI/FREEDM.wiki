@@ -1,7 +1,7 @@
 This page introduces implementation of the Incremental Cost Consensus (ICC) Algorithm within DGIs for the FREEDM project. The ICC is based on paper [1] and implemented on PlugNPlay branch.
 
 ## ICC Implementation Flow Chart
-![ICC Implementation in LoadBalancing](http://i.imgur.com/LpqnbtG.png?1)
+![ICC Implementation in LoadBalancing](http://i.imgur.com/zYkYJhe.jpg?1)
 ## ICC Implementation Details
 ICC is implemented in LoadBalance(LB) module. It adds or updates some functions in LB. A config file named "ICCInit.xml" is under folder config.  
 
