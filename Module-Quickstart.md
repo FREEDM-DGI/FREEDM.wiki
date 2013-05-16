@@ -44,7 +44,7 @@ Here is a sample header.
         /// Handles recieving peerlists; recommended
         void HandlePeerList(MessagePtr msg,PeerNodePtr peer);
         /// Handles recieving a message of type "SomeType"; one for each type of message you expect recieve
-        void HandlePeerList(MessagePtr msg,PeerNodePtr peer);
+        void HandleSomeType(MessagePtr msg,PeerNodePtr peer);
         /// Called to start the system
         int	Run();
       protected:
@@ -67,3 +67,107 @@ Here are the highlights:
 * **Message Handlers:** The functions which handle incoming message. Each expected message type should have its own handling function. There is an additional, recommended handler, "Any" which is to handle any message not processed by the other handlers
 * **Timer Handle:** (Optional) if you need to run some task(s) periodically, you'll need a timer. This is an example timer handle. You'll need to request the Broker to allocate you one (See the constructor implementation).
 * **Reference to the Broker**: It is handy to have and stuff.
+
+And here's a .cpp
+
+    #include "YourModule.hpp"
+
+    #include "CBroker.hpp"
+    #include "CConnection.hpp"
+    #include "CLogger.hpp"
+    #include "CMessage.hpp"
+    #include "SRemoteHost.hpp"
+    #include "CDeviceManager.hpp"
+    #include "PhysicalDeviceTypes.hpp"
+    #include "CTimings.hpp"
+
+    #include <algorithm>
+    #include <cassert>
+    #include <cstdlib>
+    #include <exception>
+    #include <fstream>
+    #include <iomanip>
+    #include <iostream>
+    #include <string>
+    #include <vector>
+    #include <stack>
+
+    #include <boost/asio.hpp>
+    #include <boost/assign/list_of.hpp>
+    #include <boost/bind.hpp>
+    #include <boost/date_time/posix_time/posix_time.hpp>
+    #include <boost/date_time/posix_time/posix_time_types.hpp>
+    #include <boost/foreach.hpp>
+    #include <boost/function.hpp>
+    #include <boost/functional/hash.hpp>
+    #include <boost/property_tree/ptree.hpp>
+    #include <boost/range/adaptor/map.hpp>
+    #include <boost/serialization/string.hpp>
+    #include <boost/serialization/vector.hpp>
+    #include <boost/serialization/shared_ptr.hpp>
+
+    using boost::property_tree::ptree;
+
+    namespace freedm {
+
+    namespace broker {
+
+    namespace your {
+
+    namespace {
+
+    /// This file's logger.
+    CLocalLogger Logger(__FILE__);
+
+    }
+    YourAgent::YourAgent(std::string p_uuid, CBroker &broker)
+        : IPeerNode(p_uuid,broker.GetConnectionManager()),
+        m_broker(broker)
+    {
+        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
+        AddPeer(GetUUID());
+        m_timer = broker.AllocateTimer("yourmodule");
+     
+        PrehandleFunctor f = boost::bind(&YourAgent::Prehandler, this, _1, _2, _3);    
+        RegisterSubhandle("any.PeerList", boost::bind(&YourAgent::HandlePeerList, this, _1, _2));
+        RegisterSubhandle("yourmodule.SomeType", boost::bind(&YourAgent::SomeType, this, _1, _2));
+        RegisterSubhandle("any", boost::bind(&YourAgent::HandleAny, this, _1, _2));
+    }
+    
+    #pragma GCC diagnostic ignored "-Wunused-parameter"
+    void YourAgent::HandleAny(MessagePtr msg, PeerNodePtr peer)
+    {
+        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
+        if(msg->GetHandler().find("yourmodule") == 0)
+        {
+            Logger.Error<<"Unhandled Your Module Message"<<std::endl;
+            msg->Save(Logger.Error);
+            Logger.Error<<std::endl;
+            throw std::runtime_error("Unhandled Your Module Message");
+        }
+    }
+    #pragma GCC diagnostic warning "-Wunused-parameter"
+    
+    void YourAgent::HandlePeerList(MessagePtr msg, PeerNodePtr peer)
+    {
+        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
+       m_UpNodes = ProcessPeerList(msg,GetConnectionManager());
+    }
+    
+    void YourAgent::HandleSomeType(MessagePtr msg, PeerNodePtr peer)
+    {
+        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
+        ptree &pt = msg->GetSubMessages();
+    }
+    
+    int YourAgent::Run()
+    {
+        return 0;
+        return CGlobalPeerList::instance().GetPeer(uuid);
+    }
+
+    } // namespace
+
+    } // namespace broker
+
+    } // namespace freedm
