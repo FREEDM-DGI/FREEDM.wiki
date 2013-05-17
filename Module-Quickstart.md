@@ -191,7 +191,7 @@ Real-Time timers are an abstraction of boost timers, and are allocated using the
 
 Timers are set by providing a boost::posix_time::time_duration and a functor to execute (typically via boost ::bind).
 
-     m_broker.Schedule(m_timer, CHECK_TIMEOUT, 
+     m_broker.Schedule(m_timer, boost::posix_time::milliseconds(600), 
         boost::bind(&YourModule::Method, this, boost::asio::placeholders::error));
 
 Note that the resolved function are the same as for boost's normal implementation of timers: The function that is referenced by the functor takes only one argument which is of type boost::system::error_code. That is they must have a signature of the form:
@@ -200,5 +200,30 @@ Note that the resolved function are the same as for boost's normal implementatio
 
 Timers can also take a special timing value: boost::posix_time::not_a_date_time for the expiration time. That timer will expire immediately after the module loses control of execution (For it to run the next time the phase is available)
 
+TimerHandles only need to be allocated once, and it is recommended to do so in the constructor, although they can be created at any time.
+
 ### Message Handlers
+
+Message handlers select message subtypes for processing. All messages contain a special key that indicates which handler should process a message. (See Messages) A message handler should have a function signature:
+
+    void YourModule::HandleSomeType(MessagePtr msg, PeerNodePtr peer)
+
+msg is a pointer to a CMessage that contains the data payload sent by some DGI process indicated by peer.
+
+We recommend creating a handler for each message type you expect to receive, and a wildcard handler to handle any messages that are not specifically named.
+
+Message handlers are registered with the module in the constructor.
+
+    RegisterSubhandle("Sometype",boost::bind(&YourModule::HandleSomeType, this, _1, _2));
+    RegisterSubhandle("any",boost::bind(&YourModule::HandleAny, this, _1, _2));
+
+The special keyword "any" will match any message. Handlers are tried in the order they are registered with the module. Any should be the last module specified.
+
+### Peers and Peersets
+
+The DGI provides a object for interacting with peers: the PeerNode object. Typically you are provided with a PeerNodePtr, a pointer to a peer object. A PeerNodePtr is a construct to facilitate interacting with other nodes. A PeerNode provides GetUUID() and Send() methods which are used to get the UUID and to send messages to a node.
+
+PeerSets are containers which store a number of PeerNodePtrs. The IAgent class provides several functions for manipulating PeerSets.
+
+GroupManagement provides a static function for processing the "any.PeerList" message it sends when the group status changes. This function, GMAgent::ProcessPeerList takes in a message and a connection manager (Available by the GetConnectionManager() method provided via the PeerNode class your module inherits from) and returns a PeerSet.
 
