@@ -1,3 +1,11 @@
+Here's a checklist for creating a module
+
+1. Create the source files
+2. Implement your handlers and methods
+3. Hook the new module into the execution cycle.
+
+##Template
+
 Here is a sample for creating a module with some examples to help get started. A module can interact with other modules (such as GroupManagement and StateCollection via DGI's Message Passing Interface):
 
 Here is a sample header.
@@ -171,4 +179,26 @@ And here's a .cpp
     } // namespace broker
 
     } // namespace freedm
+
+## Module Components
+
+### Timers
+Timers are objects which set a minimum "deadline" for a function to be executed. A timer specifies some interval after which the specified function will be called. The term minimum is used because a timer may expire during another modules phase and will placed into a ready queue until the module has regained control of the worker.
+
+Real-Time timers are an abstraction of boost timers, and are allocated using the `TimerHandle` type. Timers can be allocated by requesting an allocation from the broker:
+
+    TimerHandle m_timer = broker.AllocateTimer("yourmodule");
+
+Timers are set by providing a boost::posix_time::time_duration and a functor to execute (typically via boost ::bind).
+
+     m_broker.Schedule(m_timer, CHECK_TIMEOUT, 
+        boost::bind(&YourModule::Method, this, boost::asio::placeholders::error));
+
+Note that the resolved function are the same as for boost's normal implementation of timers: The function that is referenced by the functor takes only one argument which is of type boost::system::error_code. That is they must have a signature of the form:
+
+    YourModule::Method( const boost::system::error_code& err)
+
+Timers can also take a special timing value: boost::posix_time::not_a_date_time for the expiration time. That timer will expire immediately after the module loses control of execution (For it to run the next time the phase is available)
+
+### Message Handlers
 
