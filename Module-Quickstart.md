@@ -257,4 +257,6 @@ Here is an example of accessing values from a CMessage:
 
 We get the property_tree by reference because it is faster than making a copy of the entire structure.
 
+## Registering Your Module
+
 
