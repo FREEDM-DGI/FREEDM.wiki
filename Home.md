@@ -44,6 +44,7 @@ Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T 
 ## DGI Design
 
 * [[Keeping it Real Time]] How the real time scheduler works
+* [[Module Quickstart]] How to create modules
 * [[State Collection Interface Documentation]] How state collection works in DGI
 * [[Group Management Interface Documentation]] How modules can query group management instances for their current state
 * [[Simulation Server Overview]] How to configure and extend the simulation server
