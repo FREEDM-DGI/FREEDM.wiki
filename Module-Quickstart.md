@@ -227,3 +227,34 @@ PeerSets are containers which store a number of PeerNodePtrs. The IAgent class p
 
 GroupManagement provides a static function for processing the "any.PeerList" message it sends when the group status changes. This function, GMAgent::ProcessPeerList takes in a message and a connection manager (Available by the GetConnectionManager() method provided via the PeerNode class your module inherits from) and returns a PeerSet.
 
+### Messages
+
+Messages are stored using the CMessage type. CMessages provide various functionality to deliver the contents of messages to remote nodes.
+
+#### Creating Messages
+
+Data is transported in messages using the boost::property_tree container, which allows for a complex key-value structure. Here is an example of creating a message:
+
+    CMessage m_;
+    m_.SetHandler("gm.Invite");
+    m_.m_submessages.put("gm.source", m_GroupLeader);
+    m_.m_submessages.put("gm.groupid",m_GroupID);
+    m_.m_submessages.put("gm.groupleader",m_GroupLeader);
+    m_.m_submessages.put("gm.groupleaderhost",p->GetHostname());
+    m_.m_submessages.put("gm.groupleaderport",p->GetPort());
+
+m_submessages is a public member of the CMessage (The property tree) please refer to the documentation for boost property trees for information on manipulating the tree. Note that you must call SetHandler to specify what should process the message (Module, then message type)
+
+#### Reading Messages
+
+As before, read the boost documentation on manipulating property trees for further documentation on manipulating them.
+
+Here is an example of accessing values from a CMessage:
+
+    ptree &pt = msg->GetSubMessages();
+    unsigned int GroupID = pt.get<unsigned int>("gm.groupid");
+    unsigned int m_GroupLeader = pt.get<std::string>("gm.groupleader");
+
+We get the property_tree by reference because it is faster than making a copy of the entire structure.
+
+
