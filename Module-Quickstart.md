@@ -259,4 +259,21 @@ We get the property_tree by reference because it is faster than making a copy of
 
 ## Registering Your Module
 
+Modules are registered in PosixMain.cpp. First, in PosixMain, make an instance of your class. Find the others:
 
+    gm::GMAgent GM(id, broker);
+    sc::SCAgent SC(id, broker);
+    lb::LBAgent LB(id, broker);
+
+Add your own:
+
+    ym::YourModule YM(id,broker);
+
+Look for the block where the other modules are registered. Here is a sample of registering a module
+
+    broker.RegisterModule("ym",boost::posix_time::milliseconds(EXECUTIONTIME);
+    dispatch.RegisterReadHandler("ym", "ym", &YM);
+
+The first line registers the module with the scheduler. The first parameter is a short string that is used to name the owner of the queues and timers the broker creates. The second is the amount of time that the module is given to execute. The execution time should be sufficient for your module to execute the entirety of its periodic task.
+
+The second line registers the module with the Dispatcher. The first parameter is a string that identifies the module that will receive the messages that the dispatcher delivers. It should be the same as the name given as the first parameter of the first line.  The second parameter specifies the token that the module will ask for (as part of CMessage.SetHandler), typically this should be the same as the first argument. The string "any" will deliver EVERY message received by the DGI to the given module. The third argument is the instance of your module that you created earlier.
