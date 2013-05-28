@@ -10,7 +10,7 @@ What you need:
 * An internet connection on the machine you are building crosstool on
 * g++, gcc, and subversion.
 
-Cross compilation will be possible in FREEDM v1.3.  *Please note that cross compilation of FREEDM v1.2 is not possible.* 
+Cross compilation is supported beginning with FREEDM v1.3.
 
 ## Configuring Crosstool & Building Compilers
 
