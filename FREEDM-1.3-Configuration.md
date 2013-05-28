@@ -9,12 +9,12 @@ This section lists system requirements for the FREEDM simulation.
 
 The DGI and PSCAD Interface are tested on recent versions of popular GNU/Linux distributions and require components that can generally be installed from your package manager:
 
-- ISO-compliant C++98 compiler (such as recent versions of GCC or Clang)
-- CMake 2.6 or higher
-- Boost 1.46 or higher, including binaries
-_--- If you're running development code rather than the stable FREEDM 1.3.x, you'll need at least Boost 1.47._
-- Python 2.7 exactly (not required if only running the PSCAD interface)
-- NTP daemon (not required if only running the PSCAD interface)
+* ISO-compliant C++98 compiler (such as recent versions of GCC or Clang)
+* CMake 2.6 or higher
+* Boost 1.46 or higher, including binaries
+  * _If you're running development code rather than the stable FREEDM 1.3.x, you'll need at least Boost 1.47._
+* Python 2.7 exactly (not required if only running the PSCAD interface)
+* NTP daemon (not required if only running the PSCAD interface)
 
 ### Boost
 
