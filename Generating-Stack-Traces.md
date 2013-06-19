@@ -24,4 +24,4 @@ set logging on
 thread apply all bt full
 ```
 
-Now press enter for a while -- the fully-expanded stack trace is likely to be quite large.  When you're done, quit gdb by typing 'quit' and find the stack trace in _gdb.log_
+Now press enter for a while -- the fully-expanded stack trace is likely to be quite large.  When you're done, quit gdb by typing `quit` and find the stack trace in _gdb.log_
