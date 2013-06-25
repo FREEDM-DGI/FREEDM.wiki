@@ -7,13 +7,7 @@ It is no longer possible to add devices through _freedm.cfg_ in the latest versi
 
 # Define the Adapter
 1. Add the tag `<root>` to the XML file.
-2. Add the tag `<adapter name = "X" type = "Y">` as a child of `<root>`.  The value for _name_ must be unique and cannot be shared by multiple adapters.  The type must correspond to one of the types listed below.
-
-## Type: rtds
-This adapter is defined with `type = "rtds"` where _rtds_ is case sensitive.  It defines an adapter that exchanges byte streams of floating point data with a remote peer.  This is the adapter to use if communicating with the FPGA.
-
-## Type: pscad
-This adapter is defined with `type = "pscad"` where _pscad_ is case sensitive.  It defines an adapter that uses a line protocol to communicate with a remote peer.  All messages begin with a single word request and end with the line feed `\r\n`.  This is the adapter to use if communicating with a PSCAD simulation.
+2. Add the tag `<adapter name = "X" type = "rtds">` as a child of `<root>`.  The value for _name_ must be unique and cannot be shared by multiple adapters.
 
 The file should now resemble:
 
