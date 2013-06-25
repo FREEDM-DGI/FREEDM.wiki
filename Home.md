@@ -11,7 +11,7 @@ Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T 
 * [[New Features in FREEDM 1.3]] Cool new stuff in this release
 * [[FREEDM 1.3 Configuration]] How to install and configure the FREEDM simulation
 * [[Statically Configuring Hostnames for FREEDM]] You can't form groups without consistent hostnames
-* [[Writing the Adapter Specification]] How to configure adapters and their devices
+* [[Writing the RTDS Adapter Specification]] How to configure adapters and their devices
 * [[Multiple DGI per Host]] How to run multiple DGI on a single host
 * [[Generating Stack Traces]] How to get a stack trace if the DGI crashes
 
