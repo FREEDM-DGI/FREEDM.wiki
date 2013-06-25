@@ -92,8 +92,4 @@ be a large number of duplicate "device" "signal" pairs in the specification.  Sp
 writing the device specification file to make sure all of these duplicate entries have the same
 spelling, as otherwise the device table will have an inconsistent state.
 
-Examples for both RTDS adapters (config/samples/rtds.xml) and PSCAD adapters (config/samples/pscad.xml)
-are provided in the PSCAD-Interface folder of the code.  These examples are configured for use with
-the [slider simulation model](https://github.com/scj7t4/FREEDM/downloads) and can be used without
-modification for this simulation file.  Merely note the port numbers specified in the XML files and
-change the DGI and PSCAD configurations to use those port numbers.
+An example (config/samples/rtds.xml) is provided in the PSCAD-Interface folder.  These examples are configured for use with the [slider simulation model](https://github.com/scj7t4/FREEDM/downloads) and can be used without modification for this simulation file.  Merely note the port numbers specified in the XML files and change the DGI and PSCAD configurations to use those port numbers.
