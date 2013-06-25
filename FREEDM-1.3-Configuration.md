@@ -90,7 +90,7 @@ add-host=victory-road:51870
 
 ### adapter.xml
 
-Additionally, `Broker/config/adapter.xml` is required if RTDS or PSCAD devices are desired. (FREEDM will run without devices if this file is not specified in `freedm.cfg`.) Please see [[Writing the Adapter Specification]] for instructions on configuring this file.
+Additionally, `Broker/config/adapter.xml` is required if RTDS devices are desired. (FREEDM will run without devices if this file is not specified in `freedm.cfg`.) Please see [[Writing the RTDS Adapter Specification]] for instructions on configuring this file. Note that the RTDS adapter can now communicate with the PSCAD interface.
 
 ## CMake and make
 
