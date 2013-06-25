@@ -104,7 +104,7 @@ There are a large number of exceptions associated with the adapter specification
 
 The following rules must be followed to avoid exceptions:
 
-1. The **name** attribute of each adapter must be unique.
+1. The **name** attribute of each adapter must be unique. (It is possible to have multiple adapters if plug and play adapters are in use.)
 2. The **type** attribute of each adapter must be one of listed, valid types.
 3. Neither `<state>` nor `<command>` can be omitted.
 4. Entries must begin with index 1 and indexes must be consecutive.
