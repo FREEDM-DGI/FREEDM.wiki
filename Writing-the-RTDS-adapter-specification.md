@@ -112,5 +112,3 @@ The following rules must be followed to avoid exceptions:
 6. The `<signal>` must be a string recognized by its associated device.
 7. A `<device>` + `<signal>` pair must be unique and specified once across all entries in the specification. 
 8. The `<type>` must be recognized by the system as a valid type.  The type should be the name of a device class located in the _Broker/include/device/types/_ folder without the prefix _CDevice_.
-
-The one rule that is not checked when the FREEDM-DGI is initialized is to check if `<signal>` specifies a valid device signal.  An invalid signal identifier will not produce an error until the adapter attempts to send or receive data related to that signal.  For this reason, it is recommended that all of the signals be thoroughly checked after writing a new specification file.
