@@ -3,7 +3,7 @@ If the DGI crashes, you'll need to get a stack trace of the crash before reporti
 First, you need to make sure you've built the DGI with debug symbols:
 
 ```
-cmake -DCMAKE_BUILD_TYPE=DEBUG
+cmake -D CMAKE_BUILD_TYPE=Debug
 make
 ```
 
