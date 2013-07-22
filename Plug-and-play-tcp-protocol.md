@@ -83,7 +83,7 @@ In certain conditions, both sides can be doing everything correctly, so no BadRe
     Error message goes here\r\n
     \r\n
 
-* Duplicate session for <name of controller>
+* Duplicate session for ControllerName
 
 If a controller disconnects and then promptly reconnects, the DGI may still have an adapter open for it.  When the controller receives this error, it shall attempt to reconnect on a regular basis.
 
