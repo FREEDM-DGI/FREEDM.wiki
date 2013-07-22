@@ -77,12 +77,16 @@ If its request to disconnect is rejected, it must send device states at least on
 
 # Defined Errors
 
-In certain conditions, both sides can be doing everything correctly, so no BadRequest is warranted, yet a problem can still occur. In this case an error message shall be sent instead of a BadRequest. All defined errors must be handled as specified. Also, no errors may be sent asides from those specified here - this means you don't have to check every operation for an error, only those operations that could cause one of the specified errors.
-
-Currently only one error is defined. If a controller disconnects and then promptly reconnects, the DGI may still have an adapter open for it. In this case the DGI shall send the following error:
+In certain conditions, both sides can be doing everything correctly, so no BadRequest is warranted, yet a problem can still occur. In this case an error message shall be sent instead of a BadRequest.  Currently only the DGI sends error messages; we can add errors for the controller as needed.
 
     Error\r\n
-    Duplicate session for <name of controller>\r\n
+    Error message goes here\r\n
     \r\n
 
-When the controller receives this error, it shall attempt to reconnect on a regular basis.
+* Duplicate session for <name of controller>
+
+If a controller disconnects and then promptly reconnects, the DGI may still have an adapter open for it.  When the controller receives this error, it shall attempt to reconnect on a regular basis.
+
+* Connection closed due to timeout
+
+You've been unceremoniously disconnected.  Attempt to reconnect immediately.
