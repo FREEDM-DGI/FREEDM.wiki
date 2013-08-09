@@ -11,9 +11,10 @@ The DGI and PSCAD Interface are tested on recent versions of popular GNU/Linux d
 
 * ISO-compliant C++98 compiler (such as recent versions of GCC or Clang)
 * CMake 2.6 or higher
-* Boost 1.46 or higher, including binaries
-  * _If you're running development code rather than the stable FREEDM 1.3.x, you'll need at least Boost 1.47._
-* Python 2.7 exactly (not required if only running the PSCAD interface)
+* Boost 1.42 or higher, including binaries
+  * _If you're running unstable development code rather than the stable FREEDM 1.3.x, you'll need at least Boost 1.47._
+* Python 2.6.x or 2.7.x, but no higher
+  * _If you're running unstable development code rather than the stable FREEDM 1.3.x, you'll need Python 2.7.x.
 * NTP daemon (not required if only running the PSCAD interface)
 
 ### Boost
@@ -44,7 +45,7 @@ Each DGI must have a hostname and each node must be able to reach the host by th
 This section gives an outline of the steps required to install the DGI. It is meant to be used as a reference once the remainder of the tutorial has been understood:
 
     navigate to the base directory (FREEDM/Broker)
-    cmake .
+    cmake -DCMAKE_BUILD_TYPE=Release
     cp config/samples/* config/
     <Edit config files to your needs>
     make
