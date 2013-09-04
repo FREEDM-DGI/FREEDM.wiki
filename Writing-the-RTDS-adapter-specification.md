@@ -65,10 +65,9 @@ At this point the file should resemble:
     </root>
 
 # Define the Construction Data
-Each adapter type has a different set of values it requires to initialize itself.  All of these values are contained inside of an `<info>` tag located under `<adapter>`.  The exact content of the `<info>` tag will depend on the adapter type.
+Each adapter type has a different set of values it requires to initialize itself.  All of these values are contained inside of an `<info>` tag located under `<adapter>`.  The exact content of the `<info>` tag will depend on the adapter type.  Currently the only interesting adapter type is an "RTDS" adapter, which can send state data to both RSCAD (via an FPGA) and PSCAD (via the PSCAD interface distributed with the DGI).
 
-## RTDS and PSCAD Adapters
-These adapters share the same the same construction data and thus the same `<info>` tag.
+## RTDS Adapters
 
 1. Add the tag `<info>` as a child of `<adapter>`.
 2. Add the tag `<host>` as a child of `<info>`.  The value of this tag should be the hostname of the remote peer.  This hostname will be used to initialize a TCP socket connection with the peer when the adapter is constructed.
