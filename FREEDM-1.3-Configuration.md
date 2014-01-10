@@ -1,4 +1,4 @@
-This tutorial covers the installation and use of the [FREEDM DGI version 1.3.2](https://github.com/scj7t4/FREEDM/archive/1.3.2.tar.gz. You should acquire the DGI from this link or the [release](https://github.com/scj7t4/FREEDM/tree/release) branch on GitHub. If you choose to checkout the master branch from GitHub instead of the release branch, you should understand that the code you are pulling is experimental and unsupported.
+This tutorial covers the installation and use of the [FREEDM DGI version 1.5.0](https://github.com/scj7t4/FREEDM/archive/1.5.0.tar.gz. You should acquire the DGI from this link or the [release](https://github.com/scj7t4/FREEDM/tree/release) branch on GitHub. If you choose to checkout the master branch from GitHub instead of the release branch, you should understand that the code you are pulling is experimental and unsupported.
 
 The FREEDM codebase consists of two separate programs: the FREEDM DGI and the PSCAD Interface. A typical simulation environment will include multiple DGI, typically three or five, which may run on the same Linux machine or on different machines. The simulation itself runs on Windows, either in PSCAD, in which case the DGI will communicate with the PSCAD Interface on a Linux machine, or in RSCAD with an RTDS, in which case the DGI will communicate with FPGAs.
 
@@ -11,10 +11,8 @@ The DGI and PSCAD Interface are tested on recent versions of popular GNU/Linux d
 
 * ISO-compliant C++98 compiler (such as recent versions of GCC or Clang)
 * CMake 2.6 or higher
-* Boost 1.42 or higher, including binaries
-  * _If you're running unstable development code rather than the stable FREEDM 1.3.x, you'll need at least Boost 1.47._
-* Python 2.6.x or 2.7.x, but no higher
-  * _If you're running unstable development code rather than the stable FREEDM 1.3.x, you'll need Python 2.7.x.
+* Boost 1.47 or higher, including binaries
+* Python 2.7.x (and not higher)
 * NTP daemon (not required if only running the PSCAD interface)
 
 ### Boost
@@ -23,7 +21,7 @@ The recommended method to install Boost is through your system's package manager
 
 ### Python
 
-FREEDM v1.3 uses Python 2.7 for the time being; newer versions will not work. You must have a binary in your path named `python2`; this is generally `/usr/bin/python2`. If you don't have this binary then `/usr/bin/python` is probably python2 and you can safely create a symlink: `ln -s /usr/bin/python /usr/bin/python2`. The DGI is not tested with Python 2.6.
+FREEDM v1.3 uses Python 2.7 for the time being; newer versions will not work. You must have a binary in your path named `python2`; this is generally `/usr/bin/python2`. If you don't have this binary then `/usr/bin/python` is probably python2 and you can safely create a symlink: `ln -s /usr/bin/python /usr/bin/python2`.
 
 ### NTP
 
