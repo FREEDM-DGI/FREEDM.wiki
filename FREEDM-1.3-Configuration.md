@@ -91,16 +91,5 @@ add-host=victory-road:51870
 
 Additionally, `Broker/config/adapter.xml` is required if RTDS devices are desired. (FREEDM will run without devices if this file is not specified in `freedm.cfg`.) Please see [[Writing the RTDS Adapter Specification]] for instructions on configuring this file. Note that the RTDS adapter can now communicate with the PSCAD interface.
 
-## CMake and make
-
-CMake is used to generate the project makefile. It's pretty simple to use. From the Broker folder:
-
-```
-cmake .
-make
-```
-
-make will produce the PosixBroker executable in the Broker directory. (You will probably want to use make's -j flag to set the number of parallel jobs.) For this release there should not be any need to change any CMake options.
-
 # Obtaining Support
 If there is an issue with the installation or use of the FREEDM DGI software, please contact the DGI developers at freedm-dgi-grp at <spamfree> mst dot edu. The issue tracker should be used only if a software bug is suspected or a new feature required.
