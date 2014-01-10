@@ -1,8 +1,6 @@
 Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T comes first; documentation for devs at Missouri S&T follows.
 
-*5-30-2013* We have made a new release (1.3.2) available immediately which fixes an issue interacting with the RTDS via an FPGA.
-
-[Download the latest FREEDM DGI (Release 1.3.2)](https://github.com/scj7t4/FREEDM/archive/1.3.2.tar.gz)
+[Download the latest FREEDM DGI (Release 1.5.0)](https://github.com/scj7t4/FREEDM/archive/1.5.0.tar.gz)
 
 # User Documentation
 
