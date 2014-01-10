@@ -169,21 +169,6 @@ compiled with the rest of the FREEDM-DGI code base and result in link errors.
 
 # CMake and Compilation
 
-## master branch (2013-05-20)
-It is impossible for cmake to determine when a new device type has been added to the system.
-Therefore, without this next step, cmake will fail to detect the new device type and refuse to
-compile the new file `CDeviceExample.cpp`.
-
-1. Navigate to `Broker/`
-1. Run `cmake .`
-1. Run `make`
-
-Failure to follow this process will result in runtime errors when the code fails to recognize the
-new device type.  The code will never recognize a new device type unless `cmake .` is run before
-the next make command.
-
-## plug and play branch
-
 Add your new device to the `DEVICE_TYPES` list in `src/device/CMakeLists.txt`. The appropriate codegen to add your device will be run the next time you `make`.
 
 # Using the Device Type
