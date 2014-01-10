@@ -1,7 +1,7 @@
 Here is a list of changes since FREEDM 1.4 / 1.3
 
 # FREEDM DGI 1.5 Changelist
-Here is the changelist since our last release (1.4). **This update increases our minimum Boost version to 1.52**
+Here is the changelist since our last release (1.4). **This update increases our minimum Boost version to 1.47**
 
 Also! Be aware that this version disables some of the hostname checks that were present in older versions to allow the DGI to better handle crashed peers. Please be extra careful to make sure your hostnames are configured correctly.
 
