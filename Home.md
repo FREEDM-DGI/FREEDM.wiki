@@ -58,13 +58,8 @@ Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T 
 
 ## Device and Adapter Tutorials
 
-### Master Branch
-
 * [[Using the Device Manager]] How to access and manipulate devices
 * [[Creating a Device Type]] How to create a new device type
 * [[Creating an Adapter]] How to create a new adapter
-
-### Plug and Play Branch
-
 * [[Plug and Play Configuration]] explains how to configure plug and play devices
 * [[Plug and Play TCP Protocol]] explains the packet format used by plug and play devices
