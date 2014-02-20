@@ -1,126 +1,102 @@
-Here's a checklist for creating a module
+Here's a checklist for creating a module:
 
 1. Create the source files
 2. Implement your handlers and methods
 3. Hook the new module into the execution cycle.
+4. Add your new implementation files to Broker/src/CMakeLists.txt
 
-##Template
+## Template
 
-Here is a sample for creating a module with some examples to help get started. A module can interact with other modules (such as GroupManagement and StateCollection via DGI's Message Passing Interface):
+Here is a sample for creating a module with some examples to help get started. A module can interact with other modules (such as GroupManagement and StateCollection) via DGI's Message Passing Interface:
 
 Here is a sample header.
 
-    #ifndef YOURAGENT_HPP_
-    #define YOURAGENT_HPP_
+    #ifndef YOURAGENT_HPP
+    #define YOURAGENT_HPP
 
-    #include "CConnection.hpp"
-    #include "CConnectionManager.hpp"
-    #include "CDispatcher.hpp"
-    #include "CGlobalPeerList.hpp"
     #include "CMessage.hpp"
     #include "IAgent.hpp"
     #include "IHandler.hpp"
     #include "IPeerNode.hpp"
 
-    #include <boost/progress.hpp>
-    #include <boost/property_tree/ptree.hpp>
     #include <boost/shared_ptr.hpp>
 
-    using boost::property_tree::ptree;
+    namespace boost {
+    namespace system {
 
-    using namespace boost::asio;
+    class error_code;
+
+    }
+    }
 
     namespace freedm {
-
     namespace broker {
+    namespace ym {
 
-    namespace your {
-
-    /// Declaration of Garcia-Molina Invitation Leader Election algorithm.
     class YourAgent
       : public IReadHandler, public IPeerNode,
         public IAgent< boost::shared_ptr<IPeerNode> >
     {
-      public:
-        /// Constructor for using this object as a module.
-        YourAgent(std::string uuid_, CBroker &broker);
-        /// Module destructor
-        ~YourAgent();
-    
+    public:
+        /// Constructor
+        YourAgent(std::string uuid);
+
+        /// Called to start the module
+        void Run();
+
+    private:
+        /// Handles recieving peer lists; recommended
+        void HandlePeerList(MessagePtr msg, PeerNodePtr peer);
+
+        /// You want one handler for each type of message you expect to receive
+        void HandleSomeType(MessagePtr msg, PeerNodePtr peer);
+
         /// Default handler for messages with no handler
-        void HandleAny(MessagePtr msg,PeerNodePtr peer);
-        /// Handles recieving peerlists; recommended
-        void HandlePeerList(MessagePtr msg,PeerNodePtr peer);
-        /// Handles recieving a message of type "SomeType"; one for each type of message you expect recieve
-        void HandleSomeType(MessagePtr msg,PeerNodePtr peer);
-        /// Called to start the system
-        int	Run();
-      protected:
-        ///A Timer handle (Example)
+        void HandleAny(MessagePtr msg, PeerNodePtr peer);
+
+        /// An example of how to use timers; called when our timer expires
+        void OnTimerExpired(const boost::system::error_code& ec);
+
+        /// A timer, to run a function at some point in the future
         CBroker::TimerHandle m_timer;
-        ///The broker!
-        CBroker& m_broker;
+
+        /// Set containing all peer DGI
+        PeerSet m_peers;
     };
 
     } // namespace gm
-
     } // namespace broker
-
     } // namespace freedm
 
     #endif
 
 Here are the highlights:
 * **The Run Function:** The start point for your module. It should take no arguments because it is inserted as a scheduled task, which takes no arguments by definition. Any arguments that your object needs should be passed in by the constructor
-* **Message Handlers:** The functions which handle incoming message. Each expected message type should have its own handling function. There is an additional, recommended handler, "Any" which is to handle any message not processed by the other handlers
+* **Message Handlers:** The functions which handle incoming message. Each expected message type should have its own handling function. There is an additional, recommended handler, "any," which is to handle any message not processed by the other handlers
 * **Timer Handle:** (Optional) if you need to run some task(s) periodically, you'll need a timer. This is an example timer handle. You'll need to request the Broker to allocate you one (See the constructor implementation).
-* **Reference to the Broker**: It is handy to have and stuff.
 
 And here's a .cpp
 
     #include "YourModule.hpp"
 
     #include "CBroker.hpp"
-    #include "CConnection.hpp"
     #include "CLogger.hpp"
     #include "CMessage.hpp"
-    #include "SRemoteHost.hpp"
-    #include "CDeviceManager.hpp"
-    #include "PhysicalDeviceTypes.hpp"
-    #include "CTimings.hpp"
+    #include "gm/GroupManagement.hpp"
 
-    #include <algorithm>
-    #include <cassert>
-    #include <cstdlib>
-    #include <exception>
-    #include <fstream>
-    #include <iomanip>
     #include <iostream>
-    #include <string>
-    #include <vector>
-    #include <stack>
+    #include <stdexcept>
 
     #include <boost/asio.hpp>
-    #include <boost/assign/list_of.hpp>
     #include <boost/bind.hpp>
     #include <boost/date_time/posix_time/posix_time.hpp>
-    #include <boost/date_time/posix_time/posix_time_types.hpp>
-    #include <boost/foreach.hpp>
-    #include <boost/function.hpp>
-    #include <boost/functional/hash.hpp>
     #include <boost/property_tree/ptree.hpp>
-    #include <boost/range/adaptor/map.hpp>
-    #include <boost/serialization/string.hpp>
-    #include <boost/serialization/vector.hpp>
-    #include <boost/serialization/shared_ptr.hpp>
-
-    using boost::property_tree::ptree;
+    #include <boost/system/error_code.hpp>
+    #include <boost/system/system_error.hpp>
 
     namespace freedm {
-
     namespace broker {
-
-    namespace your {
+    namespace ym {
 
     namespace {
 
@@ -128,56 +104,148 @@ And here's a .cpp
     CLocalLogger Logger(__FILE__);
 
     }
-    YourAgent::YourAgent(std::string p_uuid, CBroker &broker)
-        : IPeerNode(p_uuid,broker.GetConnectionManager()),
-        m_broker(broker)
+
+    ///////////////////////////////////////////////////////////////////////////////
+    /// Creates a new YourAgent
+    ///
+    /// @param uuid the unique identifier of this DGI
+    ///////////////////////////////////////////////////////////////////////////////
+    YourAgent::YourAgent(std::string uuid)
+        : IPeerNode(uuid)
     {
         Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
-        AddPeer(GetUUID());
-        m_timer = broker.AllocateTimer("yourmodule");
-     
-        PrehandleFunctor f = boost::bind(&YourAgent::Prehandler, this, _1, _2, _3);    
-        RegisterSubhandle("any.PeerList", boost::bind(&YourAgent::HandlePeerList, this, _1, _2));
-        RegisterSubhandle("yourmodule.SomeType", boost::bind(&YourAgent::SomeType, this, _1, _2));
+
+        /* When requesting a timer from the Broker, it is ours forever, so 
+           we store it in a member variable. Be careful not to leak these. */
+        m_timer = CBroker::Instance().AllocateTimer("ym");
+
+        /* Processes messages addressed to any (these are sent to every module) of
+           type PeerList. */
+        RegisterSubhandle("any.PeerList", boost::bind(&YourAgent::HandlePeerList,
+                                                      this, _1, _2));
+
+        /* Process messages addressed to ym (us) of type SomeType. */
+        RegisterSubhandle("ym.SomeType", boost::bind(&YourAgent::HandleSomeType,
+                                                     this, _1, _2));
+
+        /* any with no message type matches every message. This must be registered
+           last, since handlers registered later will match no messages. */
         RegisterSubhandle("any", boost::bind(&YourAgent::HandleAny, this, _1, _2));
     }
-    
-    #pragma GCC diagnostic ignored "-Wunused-parameter"
-    void YourAgent::HandleAny(MessagePtr msg, PeerNodePtr peer)
+
+    ///////////////////////////////////////////////////////////////////////////////
+    /// Runs the module. This function is called the first time the module starts
+    /// because we schedule it using CBroker.Schedule() in main(). It is called
+    /// again in the future because it schedules itself.
+    ///
+    /// The only real work we do here is to send a message to ourself.
+    ///////////////////////////////////////////////////////////////////////////////
+    void YourAgent::Run()
     {
         Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
-        if(msg->GetHandler().find("yourmodule") == 0)
-        {
-            Logger.Error<<"Unhandled Your Module Message"<<std::endl;
-            msg->Save(Logger.Error);
-            Logger.Error<<std::endl;
-            throw std::runtime_error("Unhandled Your Module Message");
-        }
+
+        CMessage msg;
+
+        /* The address we want to send the message to on some unknown DGI.
+           We specify which DGI will receive the message below. */
+        msg.SetHandler("ym.SomeType");
+
+        /* A message can have any number of submessages. Here we add a submessage
+           named data. The content of the submessage is 42. */
+        msg.m_submessages.put("data", "42");
+
+        /* We use PeerNode::Send() to send a message to a peer. Confusingly, we
+           also inherit from PeerNode, so this call sends it to ourself. */
+        Send(msg);
+
+        /* Schedule ourself so that we run again. This will occur almost
+           immediately, unless we have passed the end of our phase, in which case
+           it will happen at the start of our next phase. */
+        CBroker::Instance().Schedule("ym",
+                                     boost::bind(&YourAgent::Run, this),
+                                     false);
     }
-    #pragma GCC diagnostic warning "-Wunused-parameter"
-    
-    void YourAgent::HandlePeerList(MessagePtr msg, PeerNodePtr peer)
+
+    ///////////////////////////////////////////////////////////////////////////////
+    /// Receives an updated list of peers that we are connected to.
+    ///
+    /// @param msg the message containing the list of peers
+    /// @param peer the DGI that sent the message, should be the leader of our
+    ///             group
+    ///////////////////////////////////////////////////////////////////////////////
+    void YourAgent::HandlePeerList(MessagePtr msg, PeerNodePtr /*peer*/)
     {
         Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
-       m_UpNodes = ProcessPeerList(msg,GetConnectionManager());
+
+        /* In this example, we don't do anything with this list of peers,
+           but it's usually pretty important to know who's in your group. */
+        m_peers = gm::GMAgent::ProcessPeerList(msg);
     }
-    
+
+    ///////////////////////////////////////////////////////////////////////////////
+    /// Receives and processes a SomeType message.
+    ///
+    /// @param msg the message containing the list of peers
+    /// @param peer the DGI that sent the message; in this example, that's ourself
+    ///////////////////////////////////////////////////////////////////////////////
     void YourAgent::HandleSomeType(MessagePtr msg, PeerNodePtr peer)
     {
         Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
-        ptree &pt = msg->GetSubMessages();
+
+        Logger.Notice << "Received SomeType message from "
+                      << peer->GetUUID() << ": " 
+                      << msg->GetSubMessages().get<std::string>("data")
+                      << std::endl;
+
+        /* Schedule a function to be called in the future. If this time is past the
+           end of our phase, or is not_a_date_time, then the function will be called
+           during our next phase. */
+        CBroker::Instance().Schedule(m_timer,
+                                     boost::posix_time::seconds(1),
+                                     boost::bind(&YourAgent::OnTimerExpired,
+                                                 this,
+                                                 boost::asio::placeholders::error));
     }
-    
-    int YourAgent::Run()
+
+    ///////////////////////////////////////////////////////////////////////////////
+    /// Receives all messages not processed by any other handler.
+    ///
+    /// @param msg the message
+    /// @param peer the DGI that sent the message, either ourself or a remote peer
+    ///////////////////////////////////////////////////////////////////////////////
+    void YourAgent::HandleAny(MessagePtr msg, PeerNodePtr /*peer*/)
     {
-        return 0;
-        return CGlobalPeerList::instance().GetPeer(uuid);
+        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
+
+        if (msg->GetHandler().find("ym") == 0)
+        {
+            throw std::runtime_error("Unhandled Your Module Message");
+        }
+
+        /* Here we receive and ignore messages addressed to "any," with the
+           exception of PeerList messages, which we registered to receive in
+           HandlePeerList() instead. */
     }
 
-    } // namespace
+    ///////////////////////////////////////////////////////////////////////////////
+    /// Scheduled to run in the future by HandleSomeType()
+    ///
+    /// @param ec used to indicate an asynchronous error has occurred
+    ///////////////////////////////////////////////////////////////////////////////
+    void YourAgent::OnTimerExpired(const boost::system::error_code& ec)
+    {
+        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
 
+        if (ec && ec != boost::asio::error::operation_aborted)
+        {
+            throw boost::system::system_error(ec);
+        }
+
+        Logger.Notice << "Received a message some time ago" << std::endl;
+    }
+
+    } // namespace ym
     } // namespace broker
-
     } // namespace freedm
 
 ## Module Components
@@ -185,7 +253,7 @@ And here's a .cpp
 ### Timers
 Timers are objects which set a minimum "deadline" for a function to be executed. A timer specifies some interval after which the specified function will be called. The term minimum is used because a timer may expire during another modules phase and will placed into a ready queue until the module has regained control of the worker.
 
-Real-Time timers are an abstraction of boost timers, and are allocated using the `TimerHandle` type. Timers can be allocated by requesting an allocation from the broker:
+Real-Time timers are an abstraction of Boost timers, and are allocated using the `TimerHandle` type. Timers can be allocated by requesting an allocation from the broker:
 
     TimerHandle m_timer = broker.AllocateTimer("yourmodule");
 
