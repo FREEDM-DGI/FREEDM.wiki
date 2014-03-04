@@ -248,7 +248,9 @@ And here's a .cpp
     } // namespace broker
     } // namespace freedm
 
-**Note that CBroker::Instance() was added after the DGI 1.5.0 release.** If you are working with 1.5.0 or earlier, you will need to pass a reference to the broker in the constructor and store the reference as a member variable.
+**Note that `CBroker::Instance()` was added after the DGI 1.5 release.** If you are working with 1.5 or earlier, you will need to pass a reference to the broker in the constructor and store the reference as a member variable.
+
+Similarly, **`GMAgent::ProcessPeerList()` requires a second argument in DGI 1.5 and earlier.** For the additional argument, just pass `GetConnectionManager()`.
 
 ## Module Components
 
