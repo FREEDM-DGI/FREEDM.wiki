@@ -42,4 +42,4 @@ In addition, you can use these ports for general purpose connections into the cl
 * Port 3150-3199 -> zapdos.freedm:3000-3049
 * Port 3200-3249 -> raiku.freedm:3000-3049
 * Port 3250-3299 -> thundurus.freedm:3000-3049
-* Port 3300-3349 -> voltorb.freedm:3000-3049
+* Port 3300-3349 -> freddy.freedm:3000-3049
