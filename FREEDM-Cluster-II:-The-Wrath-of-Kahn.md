@@ -14,8 +14,7 @@ The new cluster is composed of 8 nodes:
 * zapdos.freedm (Optiplex 755 - Core 2 Duo)
 * thundurus.freedm (Optiplex 755 - Core 2 Duo)
 * raikou.freedm (Optiplex 755 - Core 2 Duo)
-* chinchou.freedm (Raspberry Pi - ARM 700 MHz)
-* voltorb.freedm (TS-7800 - ARM 700 MHz)
+* freddy.freedm (TS-7800 - ARM 700 MHz)
 
 ## Accessing The Machines
 
@@ -33,8 +32,7 @@ r02scj7t4.device.mst.edu:xxxx
 * Port 2025 -> zapdos.freedm:22
 * Port 2026 -> raikou.freedm:22
 * Port 2027 -> thundurus.freedm:22
-* Port 2028 -> voltorb.freedm:22
-* Port 2029 -> chinchou.freedm:22
+* Port 2028 -> freddy.freedm:22
 
 In addition, you can use these ports for general purpose connections into the cluster
 
@@ -45,4 +43,3 @@ In addition, you can use these ports for general purpose connections into the cl
 * Port 3200-3249 -> raiku.freedm:3000-3049
 * Port 3250-3299 -> thundurus.freedm:3000-3049
 * Port 3300-3349 -> voltorb.freedm:3000-3049
-* Port 3350-3399 -> chinchou.freedm:3000-3049
