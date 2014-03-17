@@ -17,8 +17,7 @@ Whereas the DGI will send:
     ...
     \r\n
 
-The DGI must remember that the device name sent by the device controller is not the same as the device's name in DGI.  The DGI must internally store the device's name as the name of the device sent by the controller prefixed (or postfixed) with the port number of the adapter communicating with that controller.
-The controller must guarantee that its list of devices in its Hello message is unique, and the DGI must refuse a connection from the controller if it sends two duplicate devices in its Hello message.
+The DGI must remember that the device name sent by the device controller is not the same as the device's name in DGI.  (The DGI internally stores the device's name as the name of the device sent by the controller prefixed or postfixed with the port number of the adapter communicating with that controller. This is a DGI implementation detail that the controller need not know about.) The controller must guarantee that its list of devices in its Hello message is unique, and the DGI must refuse a connection from the controller if it sends two duplicate devices in its Hello message.
 
 The state and command messages must explicitly specify state/command values for all devices on the controller.  Absent signals are BadRequests; the values do not default to zero. The DGI may choose to not send a new command for a particular device signal. This signal must still be included in the DeviceCommands message, but its value may be set to NaN (not a number) to indicate that the value should not be changed.
 
