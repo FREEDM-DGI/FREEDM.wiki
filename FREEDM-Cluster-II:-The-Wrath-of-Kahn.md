@@ -6,7 +6,7 @@ TL;DR - New cluster!
 
 ## The New Team
 
-The new cluster is composed of 8 nodes:
+The new cluster is composed of 6 nodes:
 
 * raichu.freedm (Optiplex GX620 - P4)
 * manectric.freedm (Optiplex GX620 - P4)
@@ -40,3 +40,7 @@ In addition, you can use these ports for general purpose connections into the cl
 * Port 3150-3199 -> zapdos.freedm:3000-3049
 * Port 3200-3249 -> raiku.freedm:3000-3049
 * Port 3250-3299 -> thundurus.freedm:3000-3049
+
+# The TS-7800
+
+We also have a TS-7800. It is on the main campus network, not behind the cluster router. Its hostname is `r03msc8cc.device.mst.edu`
