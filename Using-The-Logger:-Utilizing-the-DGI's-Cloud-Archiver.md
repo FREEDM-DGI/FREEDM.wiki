@@ -59,6 +59,8 @@ The logger.cfg in the sample folder looks like this.
 # If a file does not have a logger, you will receive an "Unknown Option" error!!
 ```
 
+Much like the freedm.cfg, and timings.cfg, a logger.cfg is loaded by placing it in the ./configs folder.
+
 Logger levels are specified by setting a specific logger to a specific level. Most files in DGI have their own logger dedicated for their output. Therefore, most .cpps have a logger attached to them that can be used for output. Each module has its own logger.
 
 * StateCollection.cpp - The logger for State Collection
