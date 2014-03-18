@@ -31,3 +31,45 @@ As greater verbosity levels are desired, a sacrifice in performance must be made
 Sometimes you will want more data from a particular source file or module. In this case you should utilize logger.cfg. For example, you may want to run Group Management at greater verbosity in order to pick up AYT and AYC response delays, which are printed at level 6 (Info).
 
 The timestamped cloud structure is the most appropriate for DGI as it coordinates multiple DGIs into a single, centralized, picture of the DGI’s operation.
+
+# Editing logger.cfg
+
+(FREEDM 1.5)
+
+The logger.cfg in the sample folder looks like this.
+```
+# Example of how to set a file's verbosity:
+#
+# StateCollection.cpp=2
+#
+# Note that the path to the file is not included.
+# Any files not added here are set to the verbosity specified in freedm.cfg
+#
+# Valid Verbosity Levels:
+# 8 - Trace
+# 7 - Debug
+# 6 - Info
+# 5 - Notice
+# 4 - Status
+# 3 - Warn
+# 2 - Error
+# 1 - Alert
+# 0 - Fatal
+#
+# If a file does not have a logger, you will receive an "Unknown Option" error!!
+```
+
+Logger levels are specified by setting a specific logger to a specific level. Most files in DGI have their own logger dedicated for their output. Therefore, most .cpps have a logger attached to them that can be used for output. Each module has its own logger.
+
+* StateCollection.cpp - The logger for State Collection
+* GroupManagement.cpp - The logger for Group Management
+* LoadBalance.cpp - The logger for load balancing.
+
+To set a logger for a file, add a line that looks like:
+
+```
+StateCollection.cpp=2
+```
+
+
+
