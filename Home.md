@@ -25,7 +25,7 @@ Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T 
 * [[TS-7800 USB Wi-fi Adapter Installation]] USB Wi-fi driver installation guide for a TS-7800
 * [[Configuring Timings]] Tips on how to adjust the real time parameters
 * [[Reading Group State From CDeviceLogger]] Allows accessing the group status via a device
-* [[Utilizing the DGI's Cloud Archiver]] Information on getting the information
+* [[Using The Logger: Utilizing the DGI's Cloud Archiver]] Information on getting the information
 
 # Developer Documentation
 
