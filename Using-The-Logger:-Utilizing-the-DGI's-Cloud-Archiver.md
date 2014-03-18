@@ -32,9 +32,7 @@ Sometimes you will want more data from a particular source file or module. In th
 
 The timestamped cloud structure is the most appropriate for DGI as it coordinates multiple DGIs into a single, centralized, picture of the DGI’s operation.
 
-# Editing logger.cfg
-
-(FREEDM 1.5)
+## Editing logger.cfg
 
 The logger.cfg in the sample folder looks like this.
 ```
