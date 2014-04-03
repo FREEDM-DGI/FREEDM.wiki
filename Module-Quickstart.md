@@ -325,7 +325,7 @@ Here is an example of accessing values from a CMessage:
 
     ptree &pt = msg->GetSubMessages();
     unsigned int GroupID = pt.get<unsigned int>("gm.groupid");
-    unsigned int m_GroupLeader = pt.get<std::string>("gm.groupleader");
+    std::string m_GroupLeader = pt.get<std::string>("gm.groupleader");
 
 We get the property_tree by reference because it is faster than making a copy of the entire structure.
 
