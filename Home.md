@@ -50,7 +50,7 @@ Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T 
 * [[State Collection Interface Documentation for Multiple Devices]] How state collection works with multiple devices
 * [[Group Management Interface Documentation]] How modules can query group management instances for their current state
 * [[Simulation Server Overview]] How to configure and extend the simulation server
-* [[Cyber Physical Invariant Integration Test Documentation]] How to set up basic test scenario for using cyber and physical invariant guard power migration
+* [[Cyber Physical Invariant Integration Test Documentation]] How to set up basic test scenario for using cyber and physical invariant to guard power migration
 
 ## About the Code
 
