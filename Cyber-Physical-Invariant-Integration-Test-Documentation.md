@@ -23,7 +23,7 @@ The frequency will be considered as a device to DGI. In DGI, two files under con
 # Diagram illustration:
 The following diagram shows how to generate the imbalance power using DGI, simulation server and PSCAD.
  
-![Cyber Physical Invariant Check System Configuration](http://imgur.com/Hriobmc)
+![Cyber Physical Invariant Check System Configuration](http://imgur.com/Hriobmc.jpg)
 
 * DGI 2 has been set power = 138 in fake adapter. 
 * DGI 1 will communicate with PSCAD and be initialized to 0 in PSCAD.
@@ -35,4 +35,8 @@ P.S. The unit migration step has been set to 3 in order to converge faster.
 # Results:
 The following diagram shows DGI with the invariant code will stop power migration when K = 60. It means that the physical invariant won’t be satisfied after K = 60.
 
+![Cyber Physical Invariant Check Code Stop Power Migration at K = 60](http://imgur.com/XacNwaT.jpg)
+
 In contrast with the DGI without the invariant code, the following diagram shows that power migration won’t stop until K reaches the Normal = 69.
+
+![Power Migration Lead to K = 69](http://imgur.com/DT1Btbh.jpg)
