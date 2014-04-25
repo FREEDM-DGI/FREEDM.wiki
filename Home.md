@@ -1,12 +1,12 @@
 Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T comes first; documentation for devs at Missouri S&T follows.
 
-[Download the latest FREEDM DGI (Release 1.5.0)](https://github.com/scj7t4/FREEDM/archive/1.5.0.tar.gz)
+[Download the latest FREEDM DGI (Release 1.6.0)](https://github.com/scj7t4/FREEDM/archive/1.6.0.tar.gz)
 
 # User Documentation
 
 ## General Configuration
 
-* [[New Features in FREEDM 1.5]] Cool new stuff in this release
+* [[New Features in FREEDM 1.6]] Cool new stuff in this release
 * [[FREEDM 1.5 Configuration]] How to install and configure the FREEDM simulation
 * [[Statically Configuring Hostnames for FREEDM]] You can't form groups without consistent hostnames
 * [[Writing the RTDS Adapter Specification]] How to configure adapters and their devices
