@@ -1,14 +1,8 @@
-This article is a quick how to on configuring timings.
-
-TimingsConfig has been merged into master since this article was written and will be available as part of the 1.3.0 release.
-
-A sample timings file is available in the `config/samples` folder. This timing setup is based on the currently established timings in master. I will make more timings available as I figure them out; they will be available as samples in the configs folder. As part of 1.3 I've made a excel sheet for computing these values available as well.
+A sample timings files are available in the `config/samples` folder. There are timings configurations available for several of the commonly used scenarios. Additionally, there is an excel sheet available to help create your own timings.
 
 ## Timing Samples
 
-* timings.cfg -- A timing profile we developed to run on our FREEDM Cluster.
-* timings-ts7800.cfg -- A timing profile developed for an entirely arm based system. Since the performance of freedm depends on the worst node, this should be appropriate for any configuration using a ARM board.
-* timings-mamba.cfg -- (New in 1.3) A timing profile we developed based on the response times we've observed running experiments at FSU. It is slightly slower (??) than timings.cfg
+Timings samples include a header which describes the slowest machine in the group, the number of DGI processes on that machine, and the size of the group that can be formed in those circumstances.
 
 ## Timing Settings
 
@@ -16,60 +10,31 @@ A quick reminder about the real-time scheduler. We currently operate a round rob
 
 **Every DGI instance must have the same timing profile.**
 
-Here is a summary of each parameter and some of my notes about how these values could be derived or related to each other. Note these are suggestions based on my insight into the code base (YMMV)
-
-All times are in milliseconds.
-
-### Group Management Settings
-
-* GM_PHASE_TIME - The time allotted to Group Management as a whole should be greater than max(GM_AYC_RESPONSE_TIMEOUT + GM_PREMERGE_MAX_TIMEOUT + GM_INVITE_RESPONSE_TIMEOUT,GM_AYT_RESPONSE_TIMEOUT)
-* GM_FID_TIMEOUT - The time between checks of the FID. I suggest once per round (GM_PHASE_TIME+10), depending on how long the queries take.
-* GM_PREMERGE_MIN_TIMEOUT - The minimum amount of time that a node should wait before deciding the node with highest priority has crashed. I recommend 1 Round Trip Time (RTT).
-* GM_PREMERGE_GRANULARITY - The step size for the premerge timeout. I recommend 1 RTT.
-* GM_PREMERGE_MAX_TIMEOUT - The maximum amount of time that a node should wait before deciding all other nodes with higher priority have crashed. I recommend N (number of nodes) * RTT.
-* GM_CHECK_TIMEOUT - How often coordinators should check for other coordinators in the system. I suggest once per round (GM_PHASE_TIME+10)
-* GM_AYC_RESPONSE_TIMEOUT - How long nodes have to respond to the coordinator before being removed from the group.
-* GM_INVITE_RESPONSE_TIMEOUT - How long nodes have to respond to invitations from a coordinator If you have trouble establishing groups this is a good parameter to adjust.
-* GM_AYT_RESPONSE_TIMEOUT - How long the coordinator has to respond to keep alive messages from the member nodes. If groups break often, try increasing this parameter.
-* GM_TIMEOUT_TIMEOUT - How long between checks by the group members to see if their coordinator is still alive. I suggest once per round.
-
-### Load Balancing Settings
-* LB_PHASE_TIME - Length of the LB phase. Recommended to be set to (LB_GLOBAL_TIMER * Desired number of migrations). It is also recommended to keep the number of migrations per phase to be low.
-* LB_GLOBAL_TIMER - Length of time in between individual migrations. Should be set to be longer than the time required to do an individual migration.
-* LB_STATE_TIMER - How often the state is collected. Should be set to a value greater than LB_PHASE_TIME
-
-### State Collection Settings
-* SC_PHASE_TIME - The amount of time needed for state collection to run. It should be set to a value large enough that the state can be collected each time.
-
-### Communication Protocols
-* CSRC_RESEND_TIME - The amount of time that the send and wait protocol should wait before considering a packet lost (No ACK). Should be greater than 1 RTT. If this is set too low it will appear that devices are not receiving messages.
-* CSRC_DEFAULT_TIMEOUT - The time that a message should be considered to be worth sending if the module does not specify a TTL.
-* CSUC_RESEND_TIME - See CSRC_RESEND_TIME.
-
-### Clock Synchronization
-* CS_EXCHANGE_TIME - Time duration between clock message exchanges; how often the system should try to synchronize the clocks. Setting this too low can be counter productive.
-
-## Some More Tips For Working Out Timings
-
-* Setting the CSRC_RESEND_TIME too low can make it look like all the modules are broken, when in fact, the receiver is being flooded by resent messages. A good diagnostic is to squelch all output except GM's and watch for the AYC queries and replies to be passed back and forth.
-* Group formation is highly dependent on the GM_INVITE_RESPONSE_TIMEOUT parameter. Setting this value too low will not allow for a sufficient amount of time to collect responses from coordinators and invites. If you see a lot of "Unexpected AYC responses" then this parameter should be increased.
-* Group stability is dependent on the GM_AYT_RESPONSE_TIMEOUT parameter. If this is set to low the member nodes won't give the coordinator enough time to respond to all their requests, and will leave the group. If you see the group membership changing frequently, or the group id constantly changing, try increasing this parameter.
-* There is no hard boundary between modules. If your groups are stable, but state collections are not finishing, then consider reducing the number of LB migrations per phase or increasing state collection's time.
-* Watch the output of the Broker module. It can report how long it is scheduling modules for. If you frequently see modules being schedule for less than their phase time then you should increase the time for other modules; they are plundering another module's time.
+Here is a summary of each parameter and some of my notes about how these values could be derived or related to each other.
 
 ## Using The Excel Sheet And Understanding The Timings
 
-As part of 1.3 we have made an excel sheet available which can be used to compute the timing for various modules. There are three parameters which dictate how the sheet produces values. One (TProc) is computed using experimental data and the others (Nodes and TPTM) are adjustable by the user.
+As part of 1.6 we have done a major overhaul of the excel sheet which can be used to compute the timing for various modules. There are three parameters which dictate how the sheet produces values. One (TProc) is computed using experimental data and the others (Nodes and TPTM) are adjustable by the user.
 
 ### Using The Sheet
 
-To generate a set of timing parameters one must first collect the requisite data. Here are the parameters that must be collected and the techniques that can be used to find them. THE SHEET IS IN SECONDS.
+To generate a set of timing parameters one must first collect the requisite data. Here are the parameters that must be collected and the techniques that can be used to find them.
 
-* TPTM -- Collect this value by performing a ping, preferably with packets of at least the maximum size you intend to send. For 1.3, messages tend to stay at less than 1 MTU so approximately 1400 bytes is sufficient. This value is typically small, but OPNET or other network simulators can drive this value up significantly. Found as named cell TPTM, located at H1
+### Blue Box
 
-* Nodes -- This cell should be the maximum number of nodes you intend to run simultaneously. Located at R2 (Not named)
+In the blue shaded area you can change the user-tuneable parameters for the DGI.
 
-* TProc -- TProc is actually computed using data collected in a run of the system. To capture the requisite data, run a small slice of the system with ONLY two (More nodes will mislead the calculations because of how the processing queue works) nodes and capture a log with the Group Management log level set to 6. From there, grep out the lines containing the phrase "after query sent" and copy the timings from these lines into the excel sheet. There's an example of what you are looking for below. These values can go directly into the A column (it doesn't matter if they are AYC or AYT; the formula is the same). The B column computes TProc. In The H column there are some statistics about the data collected, specifically, how the values are divided into quartiles. 
+* # of DGI -- This value is the size of the largest group you would be able to form.
+
+* In Channel Time (aka TPTM) -- You can collect this value by performing a ping, preferably with packets of at least the maximum size you intend to send. For 1.6, messages tend to stay at less than 1 MTU so approximately 1400 bytes is sufficient. You can also use this to describe the maximum amount of latency the DGI will experience. A higher latency means a higher in channel time.
+
+* # of Migrations -- This value is how many migrations should occur each load-balancing phase. Depending on your circumstances, you may want this to be small (so only one migration happens) or big (so that lots of migrations happen)
+
+* Premerge Intervals -- The number of intervals used to handle the race condition in the leader election algorithm. The idea is that the node with the lowest identifier should be the highest priority for becoming the leader. If that node is slow, the next lowest identifier should have priority and so on. The premerge slots them into an ordering for accomplishing this. Tau is the smallest premerge time of the nodes participating in the election. This parameter changes the number of premerge slots available.
+
+### Pink Box
+
+Values in the pink box are collected in a run of the system. To capture the requisite data, run a small slice of the system with ONLY two (More nodes will mislead the calculations because of how the processing queue works) nodes and capture a log with the Group Management log level set to 6. From there, `grep` out the lines containing the phrase "after query sent" and copy the timings from these lines into the excel sheet. There's an example of what you are looking for below. These values can go directly into the "AYC Resp. Time" column (it doesn't matter if they are AYC or AYT; the formula is the same). The Processing column computes how much time is spent by the DGI packing and unpacking the message. The more data you collect, the more accurate your timings may be.
 
 ```
     AYC response received 00:00:00.038365 after query sent
@@ -82,6 +47,50 @@ To generate a set of timing parameters one must first collect the requisite data
     AYT response received 00:00:00.055169 after query sent
 ```
 
-The large block shows all the timings you can produce, given that you want to accept all messages that arrive within a specific quartile. For example, selecting 4, you would be able to accept all messages since to that node since Q4 is the maximum of all the values collected. Three is the upper quartile and so on.
+### Green Box
 
-Do yourself a favor and round them up a little when entering them into your timing.cfg
+The green box shows how the timings from the pink box are distributed. Q0 is the minimum observed time and Q4 is the maximum. Q2 is the median. If you use timings from Q4, then the processing time allotted is the maximum observed processing time from the values you put in the pink box.
+
+### Orange Box
+
+The orange box shows the individual events in the system. These events are composed together to create the timings parameters in the purple box.
+
+### Purple Box
+
+The purple box has each of the timing parameters. Select the desired quartile and transfer the values to the specified parameters.
+
+## Parameter Descriptions
+
+### Group Management Settings
+
+* GM_PHASE_TIME - The time allotted to Group Management as a whole should be greater than max(GM_AYC_RESPONSE_TIMEOUT + GM_PREMERGE_MAX_TIMEOUT + GM_INVITE_RESPONSE_TIMEOUT,GM_AYT_RESPONSE_TIMEOUT)
+* GM_PREMERGE_MIN_TIMEOUT - The minimum amount of time that a node should wait before deciding the node with highest priority has crashed. 
+* GM_PREMERGE_GRANULARITY - The step size for the premerge timeout.
+* GM_PREMERGE_MAX_TIMEOUT - The maximum amount of time that a node should wait before deciding all other nodes with higher priority have crashed.
+* GM_AYC_RESPONSE_TIMEOUT - How long nodes have to respond to the coordinator before being removed from the group.
+* GM_INVITE_RESPONSE_TIMEOUT - How long nodes have to respond to invitations from a coordinator If you have trouble establishing groups this is a good parameter to adjust.
+* GM_AYT_RESPONSE_TIMEOUT - How long the coordinator has to respond to keep alive messages from the member nodes. If groups break often, try increasing this parameter.
+
+### Load Balancing Settings
+* LB_PHASE_TIME - Length of the LB phase. Recommended to be set to (LB_GLOBAL_TIMER * Desired number of migrations). It is also recommended to keep the number of migrations per phase to be low.
+* LB_GLOBAL_TIMER - Length of time in between individual migrations. Should be set to be longer than the time required to do an individual migration.
+
+### State Collection Settings
+* SC_PHASE_TIME - The amount of time needed for state collection to run. It should be set to a value large enough that the state can be collected each time.
+
+### Special Parameters
+
+* LB_SC_QUERY_TIME - Load Balancing has a special mini-module which collects state collection. This parameter defines how much time is needed to make that request.
+
+### Communication Protocols
+* CSRC_RESEND_TIME - The amount of time that the send and wait protocol should wait before considering a packet lost (No ACK). Should be greater than 1 RTT. If this is set too low it will appear that devices are not receiving messages.
+* CSRC_DEFAULT_TIMEOUT - The time that a message should be considered to be worth sending if the module does not specify a TTL.
+* CSUC_RESEND_TIME - See CSRC_RESEND_TIME.
+
+## Some More Tips For Working Out Timings
+
+* Setting the CSRC_RESEND_TIME too low can make it look like all the modules are broken, when in fact, the receiver is being flooded by resent messages. A good diagnostic is to squelch all output except GM's and watch for the AYC queries and replies to be passed back and forth.
+* Group formation is highly dependent on the GM_INVITE_RESPONSE_TIMEOUT parameter. Setting this value too low will not allow for a sufficient amount of time to collect responses from coordinators and invites. If you see a lot of "Unexpected AYC responses" then this parameter should be increased.
+* Group stability is dependent on the GM_AYT_RESPONSE_TIMEOUT parameter. If this is set to low the member nodes won't give the coordinator enough time to respond to all their requests, and will leave the group. If you see the group membership changing frequently, or the group id constantly changing, try increasing this parameter.
+* There is no hard boundary between modules. If your groups are stable, but state collections are not finishing, then consider reducing the number of LB migrations per phase or increasing state collection's time.
+* Watch the output of the Broker module. It can report how long it is scheduling modules for. If you frequently see modules being schedule for less than their phase time then you should increase the time for other modules; they are plundering another module's time.
