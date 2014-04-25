@@ -24,11 +24,11 @@ To generate a set of timing parameters one must first collect the requisite data
 
 In the blue shaded area you can change the user-tuneable parameters for the DGI.
 
-* # of DGI -- This value is the size of the largest group you would be able to form.
+* No. of DGI -- This value is the size of the largest group you would be able to form.
 
 * In Channel Time (aka TPTM) -- You can collect this value by performing a ping, preferably with packets of at least the maximum size you intend to send. For 1.6, messages tend to stay at less than 1 MTU so approximately 1400 bytes is sufficient. You can also use this to describe the maximum amount of latency the DGI will experience. A higher latency means a higher in channel time.
 
-* # of Migrations -- This value is how many migrations should occur each load-balancing phase. Depending on your circumstances, you may want this to be small (so only one migration happens) or big (so that lots of migrations happen)
+* No. of Migrations -- This value is how many migrations should occur each load-balancing phase. Depending on your circumstances, you may want this to be small (so only one migration happens) or big (so that lots of migrations happen)
 
 * Premerge Intervals -- The number of intervals used to handle the race condition in the leader election algorithm. The idea is that the node with the lowest identifier should be the highest priority for becoming the leader. If that node is slow, the next lowest identifier should have priority and so on. The premerge slots them into an ordering for accomplishing this. Tau is the smallest premerge time of the nodes participating in the election. This parameter changes the number of premerge slots available.
 
