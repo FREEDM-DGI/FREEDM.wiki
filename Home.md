@@ -12,6 +12,7 @@ Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T 
 * [[Writing the RTDS Adapter Specification]] How to configure adapters and their devices
 * [[Multiple DGI per Host]] How to run multiple DGI on a single host
 * [[Generating Stack Traces]] How to get a stack trace if the DGI crashes
+* [[Interacting With Physical Topology]] Describes the physical topology module.
 
 ## PSCAD Tutorials
 
