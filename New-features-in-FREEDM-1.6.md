@@ -6,3 +6,4 @@ Here is what has changed since FREEDM 1.5:
 * Lots of code cleanup in the networking modules.
 * New [[Physical Topology | Interaction With Physical Topology]] Module
 * Added invariant checking code if frequency measurements are available.
+* Major overhaul of the timings generation excel sheet.
