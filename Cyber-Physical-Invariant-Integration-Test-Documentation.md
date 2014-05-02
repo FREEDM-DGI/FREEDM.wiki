@@ -1,5 +1,8 @@
-# Basic Scenario:
-Node with excess generating capacity transfer power to node that have excess load. The communications between two nodes involve messages passing back and forth. Each message can be regarded as one quantum of power δ. If a number of messages K have been sent but not received, the imbalanced power will be δK. This imbalance will tend to make the physical system unstable.
+# Basic Scenario: 
+Two nodes do power migrations. Node with excess generating capacity transfer power to node that have excess load. The communications between two nodes involve messages passing back and forth. Each message can be regarded as one quantum of power δ. If a number of messages K have been sent but not received, the imbalanced power will be δK. This imbalance will tend to make the physical system unstable.
+
+# DGI Configuration for Invariant Check Code
+In config/freedm.cfg, there is an option named check-lb-invariants = 1. It is omitted by default, which means check invariant code won't work. If it is set, invariant code will work. Unfortunately, this will prevent less power migration in Load Balance currently. This issue is still in investigation. 
 
 # Physical Invariant:
 The invariant of physical system (7 SST nodes) has been defined as the following formula:
