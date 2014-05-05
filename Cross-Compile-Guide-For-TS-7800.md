@@ -61,7 +61,7 @@ Now that you have crosstool and boost built, you can compile FREEDM. You will ne
 
     #!/bin/sh
     export PATH=$PATH:${HOME}/x-tools/arm-unknown-linux-gnueabi/bin/
-    export BOOST_ROOT=${HOME}/programming/ts7800/boost_1_49_0
+    export BOOST_ROOT=${HOME}/ts7800/boost_1_49_0
     CC=arm-unknown-linux-gnueabi-gcc CXX=arm-unknown-linux-gnueabi-g++ cmake .
     make -j4
 
