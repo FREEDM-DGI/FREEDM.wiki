@@ -40,6 +40,8 @@ sudo make install
 
 ## Configuring Crosstool & Building Compilers
 
+Download a copy of the source for the TS7800 folder from [this link](ftp://ftp.embeddedarm.com/ts-arm-sbc/ts-7800-linux/sources/linux-2.6.34-ts-src-nov-11-2011.tar.gz). For my convience, I will refer to this tarball at `2.6.34.tar.gz`. I recommend renaming it to match.
+
 1. make a `ts7800` folder in your home directory. This will serve as the staging area for building the cross compiler. Collecting everything takes about 3.5GB, so keep that in mind. 
 1. Put the `2.6.34.tar.gz` file (the source tarball for the TS-7800 kernel) in this folder.
 1. Invoke `ct-ng menuconfig` from inside the ts7800 folder.
