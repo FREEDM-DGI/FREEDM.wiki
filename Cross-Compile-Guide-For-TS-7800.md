@@ -1,4 +1,4 @@
-This article is for crosstool-ng 1.19 on Archlinux. An article for Ubuntu 12.04 LTS is available: [[Cross Compile (Ubuntu) ]]
+This article is for crosstool-ng 1.17 on Archlinux. An article for Ubuntu 12.04 LTS is available: [[Cross Compile (Ubuntu) ]]
 
 ## Introduction
 
