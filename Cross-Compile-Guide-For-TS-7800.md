@@ -48,6 +48,7 @@ Because FREEDM does use some of the compiled boost headers, you'll need to cross
 1. Go into the freshly extracted boost folder.
 1. Invoke `./bootstrap.sh` in that folder, this will build boost jam for you.
 1. Edit `tools/build/v2/user-config.jam` and add `using gcc : arm : arm-unknown-linux-gnueabi-g++ ;` to the top of the file.
+1. Ensure the cross-compilers are on your path: `export PATH=$PATH:${HOME}/x-tools/arm-unknown-linux-gnueabi/bin/`
 1. Invoke `b2` which will build Boost.
 
 You will need to set BOOST_ROOT to point to this particular Boost folder whenever you compile. More details on that below.
