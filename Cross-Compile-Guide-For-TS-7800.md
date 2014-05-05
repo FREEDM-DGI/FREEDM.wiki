@@ -58,10 +58,12 @@ You will need to set BOOST_ROOT to point to this particular Boost folder wheneve
 Now that you have crosstool and boost built, you can compile FREEDM. You will need to feed some additional options to CMake so I recommend preparing a `crosscompile.sh` in your Broker directory. Here is mine:
 
     #!/bin/sh
-    export PATH=$PATH:/home/scj7t4/x-tools/arm-unknown-linux-gnueabi/bin/
-    export BOOST_ROOT=/home/scj7t4/programming/ts7800/boost_1_49_0
+    export PATH=$PATH:${HOME}/x-tools/arm-unknown-linux-gnueabi/bin/
+    export BOOST_ROOT=${HOME}/programming/ts7800/boost_1_49_0
     CC=arm-unknown-linux-gnueabi-gcc CXX=arm-unknown-linux-gnueabi-g++ cmake .
     make -j4
+
+You'll need to change the paths to match your environment, particularly, the location where you built boost and your home directory
 
 This has the advantage of not muddling up your normal environment, since it only sets BOOST_ROOT for the purpose of compiling (environment variables are reset when the script exits) it is safe to use this method when you also need to compile boost natively on the same system.
 
