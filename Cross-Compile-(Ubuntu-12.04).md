@@ -11,6 +11,8 @@ sudo apt-get remove libboost-all-dev
 sudo apt-get autoremove
 ```
 
+You can have the same version of boost installed from source: you just can't have the Ubuntu package installed or things get crazy.
+
 ## Overview of Procedure
 
 - Install packages
