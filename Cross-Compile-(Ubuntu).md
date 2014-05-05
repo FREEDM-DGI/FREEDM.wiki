@@ -63,7 +63,7 @@ sudo make install
     * Select C++ as an additional language
 1. Go into the C-Libray menu
     * Select glibc version 2.13
-1. Go into Companion libraries
+1. Go into Companion libraries (**NEW FROM ORIGINAL GUIDE**
     * Set GMP version to 5.0.2
     * Set MPFR Version to 3.1.0
     * Set PPL version to 0.11.2
