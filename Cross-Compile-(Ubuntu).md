@@ -74,3 +74,7 @@ Download a copy of the source for the TS7800 folder from [this link](ftp://ftp.e
     * If available set libelf version to 0.8.13
 1. Exit and save the configuration. Build to toolchain by invoking `ct-ng build` This part takes awhile.
 1. Unless you changed the prefix from `${HOME}/x-tool/${CT_TARGET}` you should add `${HOME}/x-tools/arm-unknown-linux-gnueabi/bin/` to your PATH. You can do this for one session by doing `export PATH=$PATH:${HOME}/x-tools/arm-unknown-linux-gnueabi/bin/` adding this to `.bashrc` or similar will make it permanent.
+
+## Building Boost
+
+You can now resume following the original tutorial at [Building Boost](https://github.com/FREEDM-DGI/FREEDM/wiki/Cross-Compile-Guide-For-TS-7800#building-boost)
