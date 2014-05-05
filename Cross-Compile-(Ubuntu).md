@@ -1,6 +1,4 @@
-# WORK IN PROGRESS, DO NOT READ.
-
-Ubuntu 12.04 LTS
+This article is for Ubuntu 12.04 LTS
 
 ## Overview of Procedure
 
