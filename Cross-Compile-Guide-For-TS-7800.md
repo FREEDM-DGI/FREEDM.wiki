@@ -72,7 +72,7 @@ This has the advantage of not muddling up your normal environment, since it only
 Here is the procedure for cross compiling, step by step.
 
 1. Ensure that your cross-compiling tool chain is on your path. This is done by setting the path variable.
-1. Ensure that BOOST-ROOT points to the boost you built earlier. BOOST_ROOT has highest priority, so it will override any installations of Boost from your distributions packages (This only works if the distribution's boost package is NOT installed)
+1. Ensure that BOOST-ROOT points to the boost you built earlier. (This only works if the distribution's boost package is NOT installed)
 1. Run CMake with specific compiler targets. The `CC=` and `CCX=` instruct cmake to use the gcc and g++ cross compilers you prepared earlier.
 1. Invoke make.
 1. Copy your new binary to the ARM board. You'll still need to have a config folder with the appropriate config files.
