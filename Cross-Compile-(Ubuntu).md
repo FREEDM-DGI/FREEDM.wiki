@@ -2,7 +2,14 @@ This article is for Ubuntu 12.04 LTS
 
 **Before you start!**
 
-Do not install the Ubuntu boost package on the machine you are cross-compiling on. It makes all sorts of strange things happen. Additionally, I recommend installing any particular boost, and instead rely on BOOST_ROOT to specify your boost version.
+Do not install the Ubuntu boost package (libboost-all-dev) on the machine you are cross-compiling on. It makes all sorts of strange things happen. Additionally, I recommend installing any particular boost, and instead rely on BOOST_ROOT to specify your boost version.
+
+If you did install it, you can remove it by doing
+
+```
+sudo apt-get remove libboost-all-dev
+sudo apt-get autoremove
+```
 
 ## Overview of Procedure
 
