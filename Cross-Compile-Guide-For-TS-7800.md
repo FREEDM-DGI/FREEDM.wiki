@@ -1,3 +1,5 @@
+This article is for crosstool-ng 1.19 on Archlinux. An article for Ubuntu 12.04 LTS is available: [[Cross Compile (Ubuntu) ]]
+
 ## Introduction
 
 Compiling FREEDM on the TS-7800 takes a long time. We can do it faster by cross compiling! Building the enivronment takes a little while but the compile times are much better by a large factor, so It should be worth it.
