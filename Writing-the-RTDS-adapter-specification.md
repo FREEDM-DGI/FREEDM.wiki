@@ -110,4 +110,4 @@ The following rules must be followed to avoid exceptions:
 5. A `<device>` cannot be specified in multiple adapters.  Each `<device>` identifier must be restricted to a single adapter.  Within the adapter, the device can have any number of state variables.
 6. The `<signal>` must be a string recognized by its associated device.
 7. A `<device>` + `<signal>` pair must be unique and specified once across all entries in the specification. 
-8. The `<type>` must be recognized by the system as a valid type.  The type should be the name of a device class located in the _Broker/include/device/types/_ folder without the prefix _CDevice_.
+8. The `<type>` must be recognized by the system as a valid type.  The type should be the `<id>` of a device type located in the [Broker/config/samples/device.xml](https://github.com/FREEDM-DGI/FREEDM/blob/master/Broker/config/samples/device.xml) file.
