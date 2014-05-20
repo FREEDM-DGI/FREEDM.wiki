@@ -87,9 +87,14 @@ add-host=victory-road:51870
 
 `timings.cfg` contains timings for the DGI; we recommend simply pointing to one of the provided timings samples in freedm.cfg; see [[Configuring Timings]] if you want to try generating timings specific to your system. *Each host in the simulation must use the same timings* which must be appropriate for the slowest DGI in the system, so if a system has two Core-2 computers and a TS-7800, all should use the TS-7800 timings.
 
+
+### device.xml
+
+`device.xml` is required if RTDS devices are designed. The DGI will run without physical devices if the path to this file is not specified in `freedm.cfg`. In other words, the load balance algorithm will perform no meaningful work and the DGI will not attempt to control the power system. The sample file is guaranteed to work with its associated version of DGI, and it is not recommended that this sample file be modified.
+
 ### adapter.xml
 
-Additionally, `Broker/config/adapter.xml` is required if RTDS devices are desired. (FREEDM will run without devices if this file is not specified in `freedm.cfg`.) Please see [[Writing the RTDS Adapter Specification]] for instructions on configuring this file. Note that the RTDS adapter can now communicate with the PSCAD interface.
+`Broker/config/adapter.xml` is also required if RTDS devices are desired. Please see [[Writing the RTDS Adapter Specification]] for instructions on configuring this file. Note that the RTDS adapter can now communicate with the PSCAD interface.
 
 # Obtaining Support
 If there is an issue with the installation or use of the FREEDM DGI software, please contact the DGI developers at freedm-dgi-grp at <spamfree> mst dot edu. The issue tracker should be used only if a software bug is suspected or a new feature required.
