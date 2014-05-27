@@ -1,6 +1,6 @@
 Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T comes first; documentation for devs at Missouri S&T follows.
 
-[Download the latest FREEDM DGI (Release 1.6.2)](https://github.com/scj7t4/FREEDM/archive/1.6.2.tar.gz)
+[Download the latest FREEDM DGI (Release 1.6.3)](https://github.com/scj7t4/FREEDM/archive/1.6.3.tar.gz)
 
 # User Documentation
 
