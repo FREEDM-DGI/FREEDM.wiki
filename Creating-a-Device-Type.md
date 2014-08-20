@@ -1,183 +1,73 @@
 This tutorial will demonstrate how to create a new device class within the FREEDM-DGI code base.  To aid
 the explanation, the tutorial will detail an example implementation of a new device class with the name
-`CDeviceExample`.  Each section of the tutorial will outline how to perform a single step of the device
-creation process.  Each section will also contain a list of requirements that must not be violated for
-integration of the device with the code base, and conclude with the logic behind each requirement.
+`DeviceExample`.  The new version of DGI no longer allows devices to be implemented as individual classes.  Instead, devices are specified using an XML configuration file.  A sample configuration file can be found in _config/samples/device.xml_.
 
-**Fundamental Requirements:**
-* The device class name must have the prefix `CDevice`.  Therefore, `CExample` is an invalid class name.
+# Defining the Device Type
 
-The automatic code generation (`Broker/src/device/DeviceRegistrationGenerator.cpp`) assumes that each
-device type uses this prefix.  If this requirement is violated, the string identifier for the device
-type will be some nonsensical string.  As such, it will be impossible to refer to the device by its
-string identifier in the device manager.
+Open the _device.xml_ configuration file and add a new tag `<deviceType>` under root. All of the data in this tag will be used to specify the parameters of the new `DeviceExample` device type. Each `<deviceType>` tag requires a unique identifier that serves as the device name in DGI. Add a tag with the name `<id>` as a child of `<deviceType>` and give it the value of `DeviceExample`. The configuration file should now resemble:
 
-# Write the Class Header
-Each device type is a C++ class that resides in its own header and its own implementation file.  The
-first step is to define the class inside of a header file.  For the example class CDeviceExample:
+```
+<root>
+  <deviceType>
+    <id>DeviceExample</id>
+  </deviceType>
+</root>
+```
 
-1. Create a new header file `Broker/include/device/types/CDeviceExample.hpp`
-1. Define a class `CDeviceExample` that inherits from `public virtual IDevice`
-1. Place the CDeviceExample class inside `namespace freedm::broker::device`
-1. Declare the typedef and constructor in the example code below
-1. Redefine `IDevice::Get` and `IDevice::Set` to the private section of the class
-1. Declare accessors and mutators for each signal associated with the new device
+At this point the device has been defined and can be used inside of DGI. Instances of the device could be added to an adapter (if the adapter had a means to add a device without variables, which is not true for all adapters) and accesses through the device manager using the device type _DeviceExample_. However, the device stores no data that can be read by the DGI and has no settings that can be set by the DGI. These must be added with additional tags.
 
-The CDeviceExample class has a signal `Readable` that it reads from some physical meter.  It also
-has a signal `Writable` that it sends to some controllable device as a command.  Therefore, the
-class definition includes an accessor for Readable and a mutator for Writable.  The following code
-represents the content of `Broker/include/device/types/CDeviceExample.hpp`:
+The `DeviceExample` has a `Readable` state which reads a value from some physical meter for use in the DGI. It uses this state to generate a `Writable` command that is used to control the operation of the meter. These are the only two types of device variables supported by the DGI: states that are read by the DGI, and commands that are issued by the DGI to control the physical system. These variables are defined in the configuration file using the `<state>` and `<command>` tags, followed by a unique identifier that names the state or command. In the example:
 
-    // Broker/include/device/types/CDeviceExample.hpp
+```
+<root>
+  <deviceType>
+    <id>DeviceExample</id>
+    <state>Readable</state>
+    <command>Writable</command>
+  </deviceType>
+</root>
+```
 
-    #ifndef C_DEVICE_EXAMPLE_HPP
-    #define C_DEVICE_EXAMPLE_HPP
+A device can have any number of states and commands. If there is a `SampleDevice` with two states but no commands, it could be specified through repeated use of the `<state>` tag:
 
-    #include "IDevice.hpp"
+```
+  <deviceType>
+    <id>SampleDevice</id>
+    <state>StateA</state>
+    <state>StateB</state>
+  </deviceType>
+```
 
-    #include <string>
-
-    #include <boost/shared_ptr.hpp>
-
-    namespace freedm {
-    namespace broker {
-    namespace device {
-
-    // the class must inherit from IDevice using public virtual
-    class CDeviceExample
-        : public virtual IDevice
-    {
-    public:
-        // this typedef must exist for a boost::shared_ptr<ClassName>
-        typedef boost::shared_ptr<CDeviceExample> Pointer;
-
-        // this constructor must exist for these exact parameters
-        CDeviceExample(const std::string device, IAdapter::Pointer adapter);
-
-        // a virtual destructor is a good idea
-        virtual ~CDeviceExample();
-
-        // each state reading should have an accessor function
-        SignalValue GetReadable() const;
-
-        // each command should have a mutator function
-        void SetWritable(const SignalValue value);
-    private:
-        // these functions should be redefined to private
-        using IDevice::Get;
-        using IDevice::Set;
-    };
-
-    } // namespace device
-    } // namespace broker
-    } // namespace freedm
-
-    #endif
-
-**Requirements:**
-* The header file must be inside the folder `Broker/include/device/types/`
-
-The automatic code generation uses the content of this directory to determine the devices that should be
-included in the code base.  If the header is placed in a different directory, it will not be registered
-as a device type.
-
-* The filename of the header must be identical to the class name
-
-The automatic code generation uses the filename to instantiate templated code.  If the filename differs
-from the class name, the generated code will attempt to use a type that has not been defined for a
-template parameter.  This will cause a number of weird compile errors.
-
-* The header must use the extension `.hpp`
-
-The automatic code generation removes the last four characters from the filename to remove its extension. 
-It does not use a more intelligent method, although one is planned for a future release, and will remove
-the wrong amount of characters if the extension is not four characters long.
-
-* The `typedef Pointer` must be declared in the public space of the class
-
-The devices are stored as `boost::share_ptr` in CDeviceManager and large portions of the code
-will refer to `CDeviceExample::Pointer` when working with instances of the class.  If the typedef is
-omitted, there will be a large number of compile errors.
-
-# Write the Source File
-The source file should be placed in `Broker/src/device/types/` to be consistent with the directory
-structure used for the other device types.  For the example class CDeviceExample:
-
-1. Create a new source file `Broker/src/device/types/CDeviceExample.cpp`
-1. Place the content of the file in the `namespace freedm::broker::device`
-1. Implement the constructor in the example code below
-1. Use `IDevice::Get("signalName")` to implement each accessor function
-1. Use `IDevice::Set("signalName", double)` to implement each mutator
-
-The "signalName" in the `IDevice::Get` and `IDevice::Set` calls refers to the string identifier used
-to refer to that variable in the XML specification files.  For instance, if the specification file
-contained an entry for `<device>ExampleInstance<\device> <signal>Readable<\signal>` in its `<state>`
-specification, then `Readable` would be the identifier for the the `IDevice::Get` function.  The
-following code represents the content of `Broker/src/device/types/CDeviceExample.cpp`:
-
-    // Broker/src/device/types/CDeviceExample.cpp
-
-    #include "CDeviceExample.hpp"
-    #include "CLogger.hpp"
-
-    namespace freedm {
-    namespace broker {
-    namespace device {
-
-    namespace {
-    /// This file's logger.
-    CLocalLogger Logger(__FILE__);
-    }
-
-    // the constructor should call its base class constructor in an initialization list
-    CDeviceExample::CDeviceExample(const std::string device, IAdapter::Pointer adapter)
-        : IDevice(device, adapter)
-    {
-        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
-    }
-
-    // an empty virtual destructor is good practice
-    CDeviceExample::~CDeviceExample()
-    {
-        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
-    }
-
-    // the accessor should call IDevice::Get with the string identifier for its signal name
-    SignalValue CDeviceExample::GetReadable() const
-    {
-        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
-        return Get("Readable");
-    }
-
-    // the mutator should call IDevice::Set with the string identifier for its signal name
-    void CDeviceExample::SetWritable(const SignalValue value)
-    {
-        Logger.Trace << __PRETTY_FUNCTION__ << std::endl;
-        Set("Writable", value);
-    }
-
-    } // namespace device
-    } // namespace broker
-    } // namespace freedm
-
-**Requirements:**
-* The source file must be inside the folder `Broker/src/device/types/`
-
-The file `Broker/src/device/CMakeLists.txt` searches the content of this directory to include new
-device types during compilation.  If the source is placed in a different folder, it will not be
-compiled with the rest of the FREEDM-DGI code base and result in link errors.
-
-# CMake and Compilation
-
-Add your new device to the `DEVICE_TYPES` list in `src/device/CMakeLists.txt`. The appropriate codegen to add your device will be run the next time you `make`.
+There are no other recognized tags for the _device.xml_ configuration file. Once the `<id>`, `<state>`, and `<command>` tags are set, declaration of the device for use within the DGI has been completed.
 
 # Using the Device Type
-The device type can be used in templated function calls through its class name `CDeviceExample`.  A
-pointer to an instance of the device type can be obtained through `CDeviceExample::Pointer`.  This
-is the preferred method to use devices inside the FREEDM-DGI code.
+All devices are accessed in DGI using the _CDeviceManager_. Refer to the wiki page on the device manager to see how to use it to collect a set of devices. In order to access the new device you have defined, use the string identifier in the `<id>` tag (`ExampleDevice`) in the device manager function calls. The following discussion will discuss the various ways in which a `CDevice` pointer can be used once it has been retrieved from the device manager.
 
-If the device name must be stored in a string, and the requirements outlined in the above steps have
-been met, the string identifier will be the class name `Example` without the CDevice prefix.  This
-is also the string that will be used in the adapter specification file to create new instances of the
-device.  No extra code must be included to make use of this short string identifier; it will be provided
-by the code generation when a clean instance of the code is compiled.
+## Reading a Device State
+It is possible to read each value specified as a `<state>` in the _device.xml_ specification using the device pointer. This is done through the `CDevice::GetState` function. To access the current value of `Readable` on a device pointer retrieved from the device manager:
+
+```
+SignalValue value = device->GetState("Readable");
+```
+
+The string passed to the `CDevice::GetState` function must correspond to some value in a `<state>` tag or the code will throw an exception. The function `CDevice::HasState` can be used to check if an exception will be thrown in advance. In general, the following code is safer than the code above:
+
+```
+if( device->HasState("Readable") )
+  value = device->GetState("Readable");
+```
+
+The `CDevice::HasState` function will return false if the state is not recognized (and thus would throw an exception), which will prevent the `CDevice::GetState` function from executing.
+
+## Setting a Device Command
+It is possible to set each value specified as a `<command>` in _device.xml_. These commands cannot be read by the DGI, so it is impossible for the current version of DGI to read the value of a command it has issued to some device. To set a command, the following function calls can be used:
+
+```
+if( device->HasCommand("Writable") )
+  device->SetCommand("Writable", 1.0);
+```
+
+The `CDevice::HasCommand` function works the same as its state counter-part. The `CDevice::SetCommand` function in this instance would set the _Writable_ command of the device object to 1. All commands in the DGI have the type _SignalValue_ which is defined to be a float. It is not possible to set a non-numeric command.
+
+# Devices and Inheritance
+(working on it)
