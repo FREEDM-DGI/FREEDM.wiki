@@ -70,4 +70,4 @@ if( device->HasCommand("Writable") )
 The `CDevice::HasCommand` function works the same as its state counter-part. The `CDevice::SetCommand` function in this instance would set the _Writable_ command of the device object to 1. All commands in the DGI have the type _SignalValue_ which is defined to be a float. It is not possible to set a non-numeric command.
 
 # Devices and Inheritance
-(working on it)
+The device types in _device.xml_ support inheritance in that one device type can inherit all the states and commands of another type. There is no limit on the number of types one device can inherit from, or the depth of the inheritance. Inheritance can be defined using the `<extends>type</extends>` tag.
