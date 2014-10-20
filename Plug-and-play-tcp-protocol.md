@@ -1,5 +1,7 @@
 All communication is ASCII - byte order does not matter. It is expected that both sides will convert the ASCII setting values into architecture-appropriate floats.
 
+![](http://i.imgur.com/ylAYJli.png?1)
+
 # Protocol Overview
 The DGI is a sever and the device controller is its client.  The controller connects to the DGI by sending a Hello message; the DGI responds with a Start message. At this point the session has been established. First the device controller sends a state message to DGI that contains the current values of its attached devices. DGI processes the states, and responds with a set of commands for each device. The format of these packets is virtually identical, although the first line differs depending on whether it is sent by the controller or by DGI. The version sent by the controller is:
 
