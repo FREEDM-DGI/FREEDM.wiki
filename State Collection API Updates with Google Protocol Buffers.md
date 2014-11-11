@@ -23,16 +23,16 @@ State Collection has a protocol buffers named StateCollection.proto [here](https
 * HandleState: Handle **StateMessage** return back from the peer node.
 * StateResponse: Handle collected states and prepare **CollectedStateMessage** back to the requested module. Following are signal types that has been defined by the current protocol buffers for CollectedStateMessage.
 
-
 message CollectedStateMessage
-{
-    repeated double gateway = 1;
-    repeated double generation = 2;
-    repeated double storage = 3;
-    repeated double drain = 4;
-    repeated double state = 5;
-    required int32 num_intransit_accepts = 6;
-}
+
+    {
+        repeated double gateway = 1;
+        repeated double generation = 2;
+        repeated double storage = 3;
+        repeated double drain = 4;
+        repeated double state = 5;
+        required int32 num_intransit_accepts = 6;
+    }
 
 ## State Collection API example:
 Suppose Load Balance (LB) Module requests state collection.
