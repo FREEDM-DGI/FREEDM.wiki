@@ -49,6 +49,7 @@ Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T 
 * [[Module Quickstart]] How to create modules
 * [[State Collection Interface Documentation]] How state collection works in DGI
 * [[State Collection Interface Documentation for Multiple Devices]] How state collection works with multiple devices
+* [[State Collection API Updates with Google Protocol Buffers]] Updates state collection docs with Google Protocol Buffers implementations.
 * [[Group Management Interface Documentation]] How modules can query group management instances for their current state
 * [[Simulation Server Overview]] How to configure and extend the simulation server
 * [[Cyber Physical Invariant Integration Test Documentation]] How to set up basic test scenario for using cyber and physical invariant to guard power migration
