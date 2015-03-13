@@ -34,6 +34,14 @@ HandleAny() will be called to save any in-transit messages during the state coll
     m_.m_submessages.add_child("sc.collects.collect", sub_ptree);
     m_curstate = m_.GetSubMessages();
 
+## Functions in State Collection:
+* Initiate(): The initiator use this function to start a state collection by recording its own states and broadcasting the marker out to all other peers. Currently, the initiator is the leader node chosen by the Group Management module.
+* TakeSnapshot (deviceType, valueType): This function is used to save a local state. Given the type of the device (deviceType) and the type of the value (valueType), request state will be recorded.  
+* SendStateBack(): This function indicates any node except the initiator has completed its local state collection and is called to send its collected states to the initiator.
+* HandleRead(): This function is called upon every incoming message. 
+* StateResponse(): This function is called after the initiator has received states from all other peers and has completed its local state collection. All collected states will be separated into different kinds of strings: for example, string for gateway value, string for channel message. 
+
+
 ## State Collection Interface:
 State Collection is a passive process that won’t be started until it receives a message from other modules. It communicates with other modules through message passing.
 The following example illustrates the Load Balance (LB) calling State Collection (SC) for the gateway value, generation value, storage value and messages passing back and forth:
