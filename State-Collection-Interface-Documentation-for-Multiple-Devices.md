@@ -1,4 +1,9 @@
-This documentation is mainly for some changes in State Collection to work for multiple devices states request from other module.
+This documentation is mainly for documentation State Collection model in DGI. Multiple devices states could be collected by State Collection requested from other module.
+
+## Algorithm in State Collection:
+The DGI State Collection module is implemented based on the Chandy-Lamport algorithm [1], which is used to collect consistent states of all participants in a distributed system. A consistent global state is one corresponding to a consistent cut. A consistent cut is left closed under the causal precedence relation. In another words, if one event is belongs to a cut, and all events happened before this event also belong to the cut, then the cut is considered to be consistent. The algorithm works as follows:
+•The initiator starts state collection by recording its own states and broadcasting a marker out to other peers. At the same time, the initiator starts recording messages from other peers until it receives the marker back from other peers.
+•Upon receiving the marker for the first time, the peer records its own state, forwards the marker to others (include the initiator) and starts recording messages from other peers until it receives the marker back from other peers.
 
 ## Data Structure in State Collection:
 The state of device and channel message will have similar ptree structure.
