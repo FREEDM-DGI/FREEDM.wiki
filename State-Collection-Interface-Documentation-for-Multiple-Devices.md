@@ -119,6 +119,13 @@ LB can print out the states based on the type:
         }
     }
 
+## State Diagram for State Collection:
+* For the initiator:
+![State Diagram for the initiator](http://imgur.com/LbFipy6.jpg)
+
+* For the Peer node:
+![State Diagram for the peer](http://imgur.com/B5OpZyC.jpg)
+
 ## Test Environment Requirement:
 Load_Timeout, State_Timeout in LoadBalance.hpp and phase for State Collection in PosixMain.cpp need increasing as the number of device is increasing.
 
