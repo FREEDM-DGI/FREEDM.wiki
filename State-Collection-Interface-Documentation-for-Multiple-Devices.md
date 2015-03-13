@@ -9,7 +9,7 @@ The DGI State Collection module is implemented based on the Chandy-Lamport algor
 
 The following diagram illustrates the Chandy-Lamport algorithm working on three nodes. The initiator is the leader node chosen by Group Management module in DGI. 
 
-![State Collection Algorithm](http://imgur.com/Tikb3t1)
+![State Collection Algorithm](http://imgur.com/Tikb3t1.jpg)
 
 ## Data Structure in State Collection:
 * Marker: std::pair<std::string, int>. Marker is tracked by the local node’s UUID in addition to a locally incremented integer.
