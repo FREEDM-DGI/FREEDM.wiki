@@ -2,10 +2,19 @@ This documentation is mainly for documentation State Collection model in DGI. Mu
 
 ## Algorithm in State Collection:
 The DGI State Collection module is implemented based on the Chandy-Lamport algorithm [1], which is used to collect consistent states of all participants in a distributed system. A consistent global state is one corresponding to a consistent cut. A consistent cut is left closed under the causal precedence relation. In another words, if one event is belongs to a cut, and all events happened before this event also belong to the cut, then the cut is considered to be consistent. The algorithm works as follows:
-•The initiator starts state collection by recording its own states and broadcasting a marker out to other peers. At the same time, the initiator starts recording messages from other peers until it receives the marker back from other peers.
-•Upon receiving the marker for the first time, the peer records its own state, forwards the marker to others (include the initiator) and starts recording messages from other peers until it receives the marker back from other peers.
+
+* The initiator starts state collection by recording its own states and broadcasting a marker out to other peers. At the same time, the initiator starts recording messages from other peers until it receives the marker back from other peers.
+
+* Upon receiving the marker for the first time, the peer records its own state, forwards the marker to others (include the initiator) and starts recording messages from other peers until it receives the marker back from other peers.
+
+The following diagram illustrates the Chandy-Lamport algorithm working on three nodes. The initiator is the leader node chosen by Group Management module in DGI. 
+
+![State Collection Algorithm](http://imgur.com/Tikb3t1)
 
 ## Data Structure in State Collection:
+* Marker: std::pair<std::string, int>. Marker is tracked by the local node’s UUID in addition to a locally incremented integer.
+* Collected states: multimap <Marker, ptree>. Collected states use the ptree structure and are recorded in multimap with marker’s version. A Ptree is a data structure in Boost that stores an arbitrarily deeply nested tree of values, indexed at each level by some key [2]. Each node of the tree stores its own value, plus an ordered list of its subnodes and their keys. The tree allows easy access to any of its nodes by means of a path, which is a concatenation of multiple keys. 
+
 The state of device and channel message will have similar ptree structure.
 TakeSnapshot() will be called to obtain the states of various devices through function provided by physical device manager. The state of each device will be added as a sub ptree. 
 
