@@ -62,21 +62,26 @@ Protocol buffers require the protocol buffers library to be installed on the tar
 1. Verify the version of protocol buffers installed on your system using `protoc --version`
 1. Download the source of the protocol buffers version you have installed and extract it.
 1. Ensure the cross-compilers are on your path: `export PATH=$PATH:${HOME}/x-tools/arm-unknown-linux-gnueabi/bin/`
-1. Inside the source folder invoke `./configure CC=arm-unknown-linux-gnueabi-gcc  CXX=arm-unknown-linux-gnueabi-g++ --host=arm-linux --with-protoc=protoc --prefix=/home/scj7t4/x-tools/arm-unknown-linux-gnueabi/protobuf/`. `prefix` should be a folder where the resulting libraries can be placed after compilation.
+1. Inside the source folder invoke `./configure CC=arm-unknown-linux-gnueabi-gcc  CXX=arm-unknown-linux-gnueabi-g++ --host=arm-linux --with-protoc=protoc --prefix=${HOME}/x-tools/arm-unknown-linux-gnueabi/protobuf/`. `prefix` should be a folder where the resulting libraries can be placed after compilation.
+1. Build the protocol buffers library with `make`.
+1. Invoke `make install` to place the compiled libraries in the folder you specified with `prefix`
+1. Copy the contents of the lib folder in your prefix directory to the TS7800 `${HOME}/x-tools/arm-unknown-linux-gnueabi/protobuf/lib` to your TS7800's `/usr/lib` folder. You should be copying several libprotobuf files.
 
-
+Make note of the prefix directory you put the files in, you'll need it to compile FREEDM.
 
 ## Cross compiling FREEDM
 
 Now that you have crosstool and boost built, you can compile FREEDM. You will need to feed some additional options to CMake so I recommend preparing a `crosscompile.sh` in your Broker directory. Here is mine:
 
+    
     #!/bin/sh
-    export PATH=$PATH:${HOME}/x-tools/arm-unknown-linux-gnueabi/bin/
-    export BOOST_ROOT=${HOME}/ts7800/boost_1_49_0
-    CC=arm-unknown-linux-gnueabi-gcc CXX=arm-unknown-linux-gnueabi-g++ cmake .
+    export PATH=$PATH:/home/scj7t4/x-tools/arm-unknown-linux-gnueabi/bin/
+    export BOOST_ROOT=/home/scj7t4/programming/ts7800/boost_1_49_0
+    CC=arm-unknown-linux-gnueabi-gcc CXX=arm-unknown-linux-gnueabi-g++ cmake -DPROTOBUF_LIBRARY=/home/scj7t4/x-tools/arm-unknown-linux-gnueabi/protobuf/lib/libprotobuf.so -DPROTOBUF_INCLUDE_DIR=/home/scj7t4/x-tools/arm-unknown-linux-gnueabi/protobuf/include/
     make -j4
 
-You'll need to change the paths to match your environment, particularly, the location where you built boost and your home directory
+
+You'll need to change the paths to match your environment, particularly, the location where you built boost, the path to where you placed the protocol buffers, and your home directory
 
 This has the advantage of not muddling up your normal environment, since it only sets BOOST_ROOT for the purpose of compiling (environment variables are reset when the script exits) it is safe to use this method when you also need to compile boost natively on the same system.
 
