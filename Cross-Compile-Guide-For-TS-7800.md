@@ -55,6 +55,17 @@ Because FREEDM does use some of the compiled boost headers, you'll need to cross
 
 You will need to set BOOST_ROOT to point to this particular Boost folder whenever you compile. More details on that below.
 
+## Building protocol buffers
+
+Protocol buffers require the protocol buffers library to be installed on the target system. It is important to have the same version of protocol buffers on your build system as on the target system. On my system the protocol buffers version was 2.6.1
+
+1. Verify the version of protocol buffers installed on your system using `protoc --version`
+1. Download the source of the protocol buffers version you have installed and extract it.
+1. Ensure the cross-compilers are on your path: `export PATH=$PATH:${HOME}/x-tools/arm-unknown-linux-gnueabi/bin/`
+1. Inside the source folder invoke `./configure CC=arm-unknown-linux-gnueabi-gcc  CXX=arm-unknown-linux-gnueabi-g++ --host=arm-linux --with-protoc=protoc --prefix=/home/scj7t4/x-tools/arm-unknown-linux-gnueabi/protobuf/`. `prefix` should be a folder where the resulting libraries can be placed after compilation.
+
+
+
 ## Cross compiling FREEDM
 
 Now that you have crosstool and boost built, you can compile FREEDM. You will need to feed some additional options to CMake so I recommend preparing a `crosscompile.sh` in your Broker directory. Here is mine:
