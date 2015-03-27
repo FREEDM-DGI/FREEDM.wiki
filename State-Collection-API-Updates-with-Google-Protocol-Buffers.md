@@ -100,5 +100,90 @@ Suppose Load Balance (LB) Module requests state collection.
         }
     }
 
-In summary, state collection is used if you want to get the values for the devices (defined in the protocol buffer with corresponding signal type) located at each node in the group. Currently, the supported devices types in State Collection are **SST, DRER, DESD, LOAD and FID**. If you want to collect other devices or different signal for the device, first you have to figure out how the device will communicate with the DGI. Once the DGI could read the state of the device, State Collection could be extended to collect the new state by updating the protocol buffer message, request message.
+In summary, state collection is used if you want to get the values for the devices (defined in the protocol buffer with corresponding signal type) located at each node in the group. Currently, the supported devices types in State Collection are **SST, DRER, DESD, LOAD** and **FID**. If you want to collect other devices or different signal for the device, first you have to figure out how the device will communicate with the DGI. Once the DGI could read the state of the device, State Collection could be extended to collect the new state by updating the protocol buffer message, request message and received state message.
+
+## State Collection API for collecting an extra new device **OMEGA** with signal type **frequency**
+In StateCollection.proto file under /src/messages, one line related with device OMEGA should be added as follows:
+
+message CollectedStateMessage
+
+    {
+        repeated double gateway = 1;
+        repeated double generation = 2;
+        repeated double storage = 3;
+        repeated double drain = 4;
+        repeated double state = 5;
+        **repeated double frequency = 6:**
+        required int32 num_intransit_accepts = 7;
+    }
+
+If LB requests the state of the OMEGA device with (**SST, DESD, DRER**), requested message will need to add following code in LoadBalance.cpp file:
+
+    sc::StateCollectionMessage msg;
+    sc::RequestMessage * state_request = msg.mutable_request_message();
+    state_request->set_module("lb");
+
+    sc::DeviceSignalRequestMessage * device_state;
+    device_state = state_request->add_device_signal_request_message();
+    device_state->set_type("Sst");
+    device_state->set_signal("gateway");
+
+    device_state = state_request->add_device_signal_request_message();
+    device_state->set_type("Desd");
+    device_state->set_signal("storage");
+
+    device_state = state_request->add_device_signal_request_message();
+    device_state->set_type("Drer");
+    device_state->set_signal("generation");
+
+    device_state = state_request->add_device_signal_request_message();
+    device_state->set_type("Omega");
+    device_state->set_signal("frequency");
+
+In StateCollection.cpp, function StateResponse() will need to add following code to include the state of the device OMEGA:
+
+    if (dssm.type() == "Sst")
+    {
+        if(dssm.count()>0)
+        {
+            csm->add_gateway(dssm.value());
+        }
+        else
+        {
+            csm->clear_gateway();
+        }
+    }
+    else if (dssm.type() == "Drer")
+    {
+        if(dssm.count()>0)
+        {
+            csm->add_generation(dssm.value());
+        }
+        else
+        {
+            csm->clear_generation();
+        }
+    }
+    else if (dssm.type() == "Desd")
+    {
+        if(dssm.count()>0)
+        {
+           csm->add_storage(dssm.value());
+        }
+        else
+        {
+           csm->clear_storage();
+        }
+    }
+    else if (dssm.type() == "Omega")
+    {
+        if(dssm.count()>0)
+        {
+            csm->add_frequency(dssm.value());
+        }
+        else
+        {
+            csm->clear_frequency();
+        }
+    }
 
