@@ -100,4 +100,5 @@ Suppose Load Balance (LB) Module requests state collection.
         }
     }
 
-In summary, state collection is used if you want to get the values for the devices (defined in the protocol buffer with corresponding signal type) located at each node in the group. If you want to collect other devices or different signal for the device, first you have to figure out how the device will communicate with the DGI and then update protocol buffer with the signal type.
+In summary, state collection is used if you want to get the values for the devices (defined in the protocol buffer with corresponding signal type) located at each node in the group. Currently, the supported devices types in State Collection are SST, DRER, DESD, LOAD and FID. If you want to collect other devices or different signal for the device, first you have to figure out how the device will communicate with the DGI. Once the DGI could then update protocol buffer with the signal type.
+
