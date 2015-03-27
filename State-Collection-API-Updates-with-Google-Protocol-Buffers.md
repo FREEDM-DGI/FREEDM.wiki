@@ -113,11 +113,11 @@ message CollectedStateMessage
         repeated double storage = 3;
         repeated double drain = 4;
         repeated double state = 5;
-        **repeated double frequency = 6:**
+        repeated double frequency = 6;
         required int32 num_intransit_accepts = 7;
     }
 
-If LB requests the state of the OMEGA device with (**SST, DESD, DRER**), requested message will need to add following code in LoadBalance.cpp file:
+If LB requests the state of the **OMEGA** device with (**SST, DESD, DRER**), requested message will need to add following code in LoadBalance.cpp file:
 
     sc::StateCollectionMessage msg;
     sc::RequestMessage * state_request = msg.mutable_request_message();
@@ -187,3 +187,36 @@ In StateCollection.cpp, function StateResponse() will need to add following code
         }
     }
 
+When LB handles received states back in LoadBalance.cpp file, the following code related with OMEGA should be added:
+
+    HandleCollectedState(const sc::CollectedStateMessage &m)
+    {
+        ...
+        //for SST device
+        BOOST_FOREACH(float v, m.gateway())
+        {
+            //print out each gateway value from collected message
+            Logger.Info << "Gateway value is " << v << std::endl;
+        }
+
+        //for DRER device
+        BOOST_FOREACH(float v, m.generation())
+        {
+            //print out each generation value from collected message
+            Logger.Info << "Generation value is " << v << std::endl;
+        }
+
+        //for DESD device
+        BOOST_FOREACH(float v, m.storage())
+        {
+            //print out each storage value from collected message
+            Logger.Info << "Storage value is " << v << std::endl;
+        }
+
+        //for OMEGA device
+        BOOST_FOREACH(float v, m.frequency())
+        {
+            //print out each frequency value from collected message
+            Logger.Info << "Frequency value is " << v << std::endl;
+        }
+    }
