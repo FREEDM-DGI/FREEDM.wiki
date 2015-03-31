@@ -1,5 +1,3 @@
-Welcome to the FREEDM DGI wiki! Documentation for users outside of Missouri S&T comes first; documentation for devs at Missouri S&T follows.
-
 FREEDM DOCUMENTATION FOR END USERS IS NOW ON READTHEDOCS:
 
 http://freedm.readthedocs.org/
