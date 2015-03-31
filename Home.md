@@ -1,6 +1,6 @@
 FREEDM DOCUMENTATION FOR END USERS IS NOW ON READTHEDOCS:
 
-http://freedm.readthedocs.org/
+http://freedm.readthedocs.org/en/2.0.0/
 
 The newest version is 2.0.0
 
