@@ -46,3 +46,4 @@ The remaining material is for developer reference.
 * [[Creating an Adapter]] How to create a new adapter
 * [[Plug and Play Configuration]] explains how to configure plug and play devices
 * [[Plug and Play TCP Protocol]] explains the packet format used by plug and play devices
+* [[MQTT Adapter]] details the implementation of MQTT in the DGI
