@@ -45,10 +45,10 @@ JSON-DGI contains the device specification and is sent with the format `DEVTYPE/
 + All string properties except DEV_CHAR/Dev_Name are ignored and not stored in the DGI.
 
 ## AOUT
-AOUT contains the value for a single analog state and has the format DEVTYPE/DeviceName/AOUT/Index. The payload for this message is a floating point number that corresponds to the most recent value of this state.
+AOUT contains the value for a single analog state and has the format `DEVTYPE/DeviceName/AOUT/Index`. The payload for this message is a floating point number that corresponds to the most recent value of this state.
 
 ## DOUT
-DOUT contains the value for a single digital state and has the format DEVTYPE/DeviceName/DOUT/Index. The payload for this message is a floating point number that corresponds to the most recent value of this state.
+DOUT contains the value for a single digital state and has the format `DEVTYPE/DeviceName/DOUT/Index`. The payload for this message is a floating point number that corresponds to the most recent value of this state.
 
 # Implementation Details
 The DGI client is asynchronous and utilizes at least one additional hidden thread that is managed by the Paho MQTT implementation. When the DGI starts with MQTT enabled, it attempts to connect to the MQTT broker and will throw and exception if the broker is not running. An exception will also be thrown if the DGI loses connection with the broker during runtime.
