@@ -27,7 +27,7 @@ The remaining material is for developer reference.
 
 * [[CMake Tutorial]] Compilation and configuration of the FREEDM DGI
 
-## MST Resources
+## S&T Resources
 
 * [[FREEDM Cluster II: The-Wrath of Kahn]] Stuff about the cluster
 * [[Using Fabric]] How to use Python's Fabric to launch DGI networks quickly
