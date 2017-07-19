@@ -76,6 +76,8 @@ All commands are just test cases to simulate the process.
 
 # Implementation Details
 
+![opendss arch](FREEDM/OtherDocs/opendss.png)
+
 **On The DGI.**
 The OpenDss adapter handles all communication with the opendss-interface (device server).
 The OpenDss adapter expects CSV data to be sent from the opendss-interface when first run. Using this data the 
