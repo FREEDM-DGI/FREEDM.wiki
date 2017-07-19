@@ -63,8 +63,8 @@
      </adapter>`
 
 * Lastly, For the OpenDSS, an edit to the HI:7NodesSystem.dss script is required to call the command prompt and run the python script. Here is what the edit to the script looks like.
- `Export Voltages 
-  DOScmd /k FilePath`
+ `Export Voltages` 
+  `DOScmd /k FilePath`
  (file path is the path to the python.py script typically this is opendss-interface/scripts/python.py)
 
 # How to Run
