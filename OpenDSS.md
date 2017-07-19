@@ -5,6 +5,7 @@
 # Configuration Options
 * On the DGI, in the config/adapter.xml file. An adapter has to be added with the type = "opendss".
  here is an example.
+
    ` <adapter name = "simulation" type = "opendss">
         <info>
             <host>localhost</host>
@@ -28,6 +29,7 @@
 
 * On the Device Server, in the config/rtds.xml file an adapter for both the DGI and opendss application have to be added with the respective types and ports. Here is an example.
     - For the DGI
+
 ` <adapter type = "dgi" port = "1888">
         <state>
             <entry index = "1">
@@ -44,6 +46,7 @@
 </adapter>`  
     
       - For the OpenDSS app.
+
 `<adapter type = "opendss" port = "1887">
         <state>
             <entry index = "1">
