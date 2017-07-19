@@ -30,7 +30,7 @@
 * On the Device Server, in the config/rtds.xml file an adapter for both the DGI and opendss application have to be added with the respective types and ports. Here is an example.
     - For the DGI
 
-` <adapter type = "dgi" port = "1888">
+    `<adapter type = "dgi" port = "1888">
         <state>
             <entry index = "1">
                 <device>SST1</device>
@@ -43,11 +43,11 @@
                 <signal>gateway</signal>
             </entry>
         </command>
-</adapter>`  
+      </adapter>`  
     
-      - For the OpenDSS app.
+     - For the OpenDSS app.
 
-`<adapter type = "opendss" port = "1887">
+     `<adapter type = "opendss" port = "1887">
         <state>
             <entry index = "1">
                 <device>SST1</device>
@@ -60,14 +60,15 @@
                 <signal>gateway</signal>
             </entry>
         </command>
-</adapter>`
+     </adapter>`
 
 * Lastly, For the OpenDSS, an edit to the HI:7NodesSystem.dss script is required to call the command prompt and run the python script. Here is what the edit to the script looks like.
  `Export Voltages 
-  DOScmd /k FilePath` (file path is the path to the python.py script typically this is opendss-interface/scripts/python.py)
+  DOScmd /k FilePath`
+ (file path is the path to the python.py script typically this is opendss-interface/scripts/python.py)
 
 # How to Run
-1. After all configurations are set, Run the opendss-interface (Device server).
+1. After all the configurations are set, Run the opendss-interface (Device server).
 2. Run the OpenDSS application in Windows to generate CSV data and call the python script.
 3. Run the DGI.
 
@@ -76,15 +77,15 @@ All commands are just test cases to simulate the process.
 
 # Implementation Details
 
-![opendss arch](FREEDM/OtherDocs/opendss.png)
+![OpenDss Arch](https://github.com/FREEDM-DGI/FREEDM/blob/master/OtherDocs/opendss.png)
 
 **On The DGI.**
 The OpenDss adapter handles all communication with the opendss-interface (device server).
-The OpenDss adapter expects CSV data to be sent from the opendss-interface when first run. Using this data the 
+The OpenDss adapter expects CSV data to be sent from the opendss-interface on start. Using this data the 
 DGI can set up openDSS devices and then send commands to the opendss-interface. More functionality can be added to the DGI opendss module but due to lack of a good understanding of OpenDSS as an application, this is all the functionality available so far.
 
 **On the Device Server/ opendss-interface**
-This acts as an relay of messages between the openDSS application and DGI.
+This acts as a relay of messages between the openDSS application and DGI.
 The opendsss-interface uses the DGI adapter to communicate with the DGI and the OpenDSS adapter to communicate with the OpenDSS python script.
 
 **On the OpenDSS application side**
